@@ -392,6 +392,7 @@
         state.hum = p.hum;
         save(LS.temp, state.temp);
         save(LS.hum, state.hum);
+        syncInputs();
         render();
       });
       el.presetRow.appendChild(b);
