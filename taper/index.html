@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>테이퍼링 · 주간 증량(10% 룰) 플래너 | 데일리 툴 허브</title>
+<meta name="description" content="대회 날짜와 피크 주간 거리로 2~3주 테이퍼링 계획을, 현재 주간 거리로 10% 룰에 따른 4·6·8주 안전 증량표를 만드는 무료 플래너입니다.">
+<meta name="keywords" content="테이퍼링, 10% 룰, 마라톤 테이퍼링, 주간 거리 증량, 대회 준비, 부상 예방">
+<meta name="theme-color" content="#0f9d6b">
+<link rel="canonical" href="https://collegeedang.github.io/taper/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리 툴 허브">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="테이퍼링 · 주간 증량(10% 룰) 플래너 | 데일리 툴 허브">
+<meta property="og:description" content="대회 날짜와 피크 주간 거리로 2~3주 테이퍼링 계획을, 현재 주간 거리로 10% 룰에 따른 4·6·8주 안전 증량표를 만드는 무료 플래너입니다.">
+<meta property="og:url" content="https://collegeedang.github.io/taper/">
+<meta name="twitter:card" content="summary">
+<script src="../assets/site.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "테이퍼링 · 주간 증량(10% 룰) 플래너",
+  "url": "https://collegeedang.github.io/taper/",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "대회 전 테이퍼링과 10% 룰 주간 증량 계획을 계산하는 무료 플래너",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "테이퍼링 중 거리를 줄이면 체력이 떨어지지 않나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2~3주 볼륨 감소로 유산소 능력이 의미 있게 떨어지지 않습니다. 피로가 풀리면서 같은 페이스의 심박수가 낮아집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "10K도 3주 테이퍼링이 필요한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "보통 2주면 충분합니다. 10K는 회복이 빠르고 3주는 자극이 부족할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "10% 룰을 꼭 지켜야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "10%는 안전한 상한선입니다. 부상 이력이나 피로가 있으면 5%씩 늘리고, 3주 연속 증량 후에는 회복 주를 넣으세요."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      <span class="brand-text">데일리 툴 허브<small>Daily Tool Hub</small></span>
+    </a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="../">홈</a>
+      <a href="../#tools" aria-current="page">도구</a>
+      <a href="../guides/">가이드</a>
+      <a href="../about/">소개</a>
+      <a href="../contact/">문의</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 전환">🌙</button>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="container">
+    <ol class="breadcrumb">
+      <li><a href="../">홈</a></li><li>테이퍼링·증량</li>
+    </ol>
+    <h1>테이퍼링 · 주간 증량(10% 룰) 플래너</h1>
+    <p class="lede">대회 날짜와 피크 주간 거리를 넣으면 대회 전 2~3주 테이퍼링 계획을, 현재 주간 거리를 넣으면 10% 룰에 따른 향후 4주 안전 증량표를 만듭니다. 두 계획을 탭으로 오가며 확인하세요.</p>
+    <div class="meta-row"><span class="tag">테이퍼링</span><span class="tag">10% 룰</span><span class="tag">부상 예방</span></div>
+  </div>
+</section>
+  <section class="section" style="padding-top:26px">
+    <div class="container">
+      <div class="calc-layout">
+
+        <div class="card">
+          <div class="field">
+            <div class="label">계산할 계획</div>
+            <div class="seg" role="group" aria-label="계산할 계획">
+              <button type="button" data-tab="taper">테이퍼링</button>
+              <button type="button" data-tab="build">10% 증량</button>
+            </div>
+          </div>
+
+          <div id="panel-taper">
+            <div class="field">
+              <div class="label">대회 날짜</div>
+              <div class="num-grid two">
+                <div class="num-box" style="grid-column:span 2">
+                  <input type="date" id="race-date" aria-label="대회 날짜">
+                </div>
+              </div>
+              <p class="field-note">대회까지 3주 이상 남아 있으면 3주 테이퍼링을, 2주면 2주 계획을 제안합니다.</p>
+            </div>
+
+            <div class="field">
+              <div class="label">피크 주간 거리 <span class="hint">가장 많이 뛴 주</span></div>
+              <div class="num-grid two">
+                <div class="num-box">
+                  <input type="number" id="peak-km" inputmode="numeric" min="10" max="250" step="5" value="50" aria-label="피크 주간 거리">
+                  <span>km / 주</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="label">종목</div>
+              <div class="seg" role="group" aria-label="종목">
+                <button type="button" data-race="10k">10K</button>
+                <button type="button" data-race="half">하프</button>
+                <button type="button" data-race="full">풀코스</button>
+              </div>
+            </div>
+
+            <div class="callout">
+              <strong>테이퍼링은 ‘거리’를 줄이는 것이지 ‘강도’를 버리는 것이 아닙니다.</strong> 볼륨은 40~60% 줄이되,
+              짧은 인터벌이나 레이스 페이스 자극은 남겨 두세요. 3주 계획은 75% → 50% → 30%를 기본으로 합니다.
+            </div>
+          </div>
+
+          <div id="panel-build" class="hidden">
+            <div class="field">
+              <div class="label">현재 주간 거리</div>
+              <div class="num-grid two">
+                <div class="num-box">
+                  <input type="number" id="current-km" inputmode="numeric" min="5" max="150" step="5" value="30" aria-label="현재 주간 거리">
+                  <span>km / 주</span>
+                </div>
+              </div>
+              <p class="field-note">최근 4주 평균 주간 거리를 넣으세요. 일시적으로 많이 뛴 주보다 꾸준히 유지한 값이 기준입니다.</p>
+            </div>
+
+            <div class="field">
+              <div class="label">계획 기간</div>
+              <div class="seg" role="group" aria-label="계획 기간">
+                <button type="button" data-weeks="4">4주</button>
+                <button type="button" data-weeks="6">6주</button>
+                <button type="button" data-weeks="8">8주</button>
+              </div>
+            </div>
+
+            <div class="callout">
+              <strong>10% 룰은 ‘상한선’입니다.</strong> 매주 정확히 10%를 채우라는 뜻이 아니라, 한 주에 10% 이상
+              늘리지 말라는 뜻입니다. 3주 연속 증량 후에는 20~30% 줄인 회복 주를 넣는 것이 부상 예방에 좋습니다.
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card" aria-live="polite">
+            <div class="result-hero">
+              <div class="result-label" id="hero-label">대회까지</div>
+              <div class="result-value" id="hero-value">3<span class="unit" id="hero-unit">주</span></div>
+              <div class="result-sub" id="hero-sub">3주 테이퍼링 · 피크 50km</div>
+            </div>
+            <div class="metric-grid three" id="metric-wrap">
+              <div class="metric">
+                <div class="m-label">레이스 주</div>
+                <div class="m-val" id="m-race">15 <small>km</small></div>
+              </div>
+              <div class="metric">
+                <div class="m-label">피크 대비</div>
+                <div class="m-val" id="m-cut">-70 <small>%</small></div>
+              </div>
+              <div class="metric">
+                <div class="m-label">권장 기간</div>
+                <div class="m-val" id="m-len">3 <small>주</small></div>
+              </div>
+            </div>
+            <p class="field-note mb-0" id="mode-note">마지막 2주는 수면과 식사를 훈련만큼 챙기세요.</p>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">
+              <span>주차별 계획</span>
+              <small id="table-sub">테이퍼링</small>
+            </h2>
+            <div class="table-wrap">
+              <table class="data">
+                <thead id="table-head"></thead>
+                <tbody id="plan-body"></tbody>
+              </table>
+            </div>
+            <p class="field-note" id="table-note">거리는 권장 상한선입니다. 컨디션이 나쁘면 더 줄여도 됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="prose">
+        <h2>테이퍼링: 덜 뛰어서 더 빨라지는 2~3주</h2>
+        <p>
+          테이퍼링은 대회 전에 훈련량을 의도적으로 줄여 피로를 풀고, 그동안 쌓인 적응을 끌어올리는 과정입니다.
+          많은 러너가 “줄이면 체력이 떨어진다”는 불안에 마지막까지 뛰다가, 대회 당일 무거운 다리로 출발합니다.
+          연구들은 2~3주간 볼륨을 40~60% 줄여도 최대산소섭취량과 근력은 거의 유지된다고 보고합니다.
+        </p>
+
+        <h3>3주 테이퍼링 예시 (피크 50km 기준)</h3>
+        <div class="table-wrap" style="margin:16px 0 22px">
+          <table class="data">
+            <thead><tr><th>주차</th><th class="num">주간 거리</th><th class="num">피크 대비</th><th>핵심 훈련</th></tr></thead>
+            <tbody>
+              <tr><td>대회 3주 전</td><td class="num mono">37.5km</td><td class="num mono">75%</td><td>템포런 20분 + 롱런 18~20km</td></tr>
+              <tr><td>대회 2주 전</td><td class="num mono">25km</td><td class="num mono">50%</td><td>레이스 페이스 5km + 롱런 12~14km</td></tr>
+              <tr><td>대회 주</td><td class="num mono">15km</td><td class="num mono">30%</td><td>짧은 자극 3~4회 (200m~1km)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          10K나 하프처럼 짧은 종목은 2주 테이퍼링(65% → 35%)으로도 충분합니다. 풀코스는 3주가 일반적이며,
+          훈련량이 많았던 러너는 3주, 처음 도전하는 러너는 2주로 조금 짧게 잡아도 됩니다. 중요한 것은
+          <strong>대회 주에 새로운 훈련을 하지 않는 것</strong>입니다.
+        </p>
+
+        <h3>10% 룰: 늘리는 것보다 멈추는 것이 어렵습니다</h3>
+        <p>
+          주간 거리를 한 번에 10% 이상 늘리면 힘줄·뼈·근육이 적응할 시간이 부족해 부상 위험이 커집니다.
+          이 계산기는 현재 거리에서 매주 10%씩 늘린 4·6·8주 계획과, 주간 거리의 약 32%에 해당하는
+          장거리런 거리를 함께 보여 줍니다. 예를 들어 주 30km에서 시작하면 4주 뒤 44km가 됩니다.
+        </p>
+
+        <h3>증량과 테이퍼링을 함께 쓸 때</h3>
+        <ul>
+          <li><strong>대회 8~12주 전:</strong> 10% 룰로 볼륨을 쌓고, 3주마다 회복 주를 넣습니다.</li>
+          <li><strong>대회 3주 전:</strong> 피크 주간 거리의 75%로 줄이고, 품질 훈련은 유지합니다.</li>
+          <li><strong>대회 2주 전:</strong> 50%로 줄이고, 레이스 페이스 감각만 짧게 확인합니다.</li>
+          <li><strong>대회 주:</strong> 30% 이하. 잠을 충분히 자고, 탄수화물 비중을 높입니다.</li>
+        </ul>
+
+        <div class="callout warn">
+          <strong>통증은 계획보다 우선합니다.</strong> 증량 중 통증이 3일 이상 이어지거나 걸을 때도 아프면,
+          계획을 지키지 말고 거리를 줄이세요. 테이퍼링 중 새로운 훈련을 추가하는 것도 금물입니다.
+        </div>
+      </div>
+    </div>
+  </section>
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">FAQ</span>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+        <details open>
+          <summary>테이퍼링 중에 거리를 줄이면 체력이 떨어지지 않나요?</summary>
+          <div class="faq-body"><p>2~3주 정도의 볼륨 감소로 유산소 능력이 의미 있게 떨어지지는 않습니다. 오히려 피로가 풀리면서 같은 페이스의 심박수가 낮아지고 다리 감각이 좋아지는 것을 느낄 수 있습니다. 불안해서 추가 훈련을 하는 것이 더 큰 위험입니다.</p></div>
+        </details>
+        <details>
+          <summary>10K도 3주 테이퍼링이 필요한가요?</summary>
+          <div class="faq-body"><p>보통 2주면 충분합니다. 10K는 피로 회복이 빠르고, 3주를 줄이면 자극이 부족해질 수 있습니다. 이 계산기는 남은 주수에 따라 3주 또는 2주 계획을 자동으로 제안합니다.</p></div>
+        </details>
+        <details>
+          <summary>10% 룰을 꼭 지켜야 하나요?</summary>
+          <div class="faq-body"><p>10%는 절대 법칙이 아니라 안전한 상한선입니다. 최근 부상 이력이 있거나 수면·영양이 부족하면 5%씩 늘리는 것이 낫습니다. 3주 연속 증량 후에는 20~30% 줄인 회복 주를 넣으세요.</p></div>
+        </details>
+        <details>
+          <summary>대회 주에는 완전히 쉬어야 하나요?</summary>
+          <div class="faq-body"><p>완전 휴식보다 짧은 자극이 낫습니다. 대회 3~4일 전에 200m~1km 반복을 3~4회, 레이스 페이스보다 약간 빠르게 달리면 신경계를 깨우고 다리의 무거움을 줄일 수 있습니다. 총 거리는 5km를 넘기지 마세요.</p></div>
+        </details>
+        <details>
+          <summary>테이퍼링 중 체중이 늘어도 괜찮나요?</summary>
+          <div class="faq-body"><p>글리코겐과 수분이 저장되면서 1~2kg 늘어나는 것은 정상입니다. 이는 대회 당일 에너지원이 된다는 뜻이므로 체중계 숫자보다 컨디션과 수면을 보세요. 탄수화물 섭취를 과도하게 줄이면 오히려 손해입니다.</p></div>
+        </details>
+    </div>
+  </div>
+</section><section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>함께 쓰면 좋은 도구</h2>
+    </div>
+    <div class="related-grid">
+        <a class="related-card" href="../guides/taper-carboloading/">
+          <span class="rc-icon" aria-hidden="true">📖</span>
+          <span class="rc-title">테이퍼링·카보로딩 가이드</span>
+          <span class="rc-desc">대회 2주 전 식단과 보급표</span>
+        </a><a class="related-card" href="../fuel/">
+          <span class="rc-icon" aria-hidden="true">🍌</span>
+          <span class="rc-title">보급 플래너</span>
+          <span class="rc-desc">대회 당일 젤·수분 계획</span>
+        </a><a class="related-card" href="../checklist/">
+          <span class="rc-icon" aria-hidden="true">🎒</span>
+          <span class="rc-title">준비물 체크리스트</span>
+          <span class="rc-desc">대회 주 챙길 것</span>
+        </a><a class="related-card" href="../vdot/">
+          <span class="rc-icon" aria-hidden="true">📈</span>
+          <span class="rc-title">VDOT 훈련 존</span>
+          <span class="rc-desc">테이퍼링 중 강도 유지</span>
+        </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand"><span aria-hidden="true">🧰</span> 데일리 툴 허브</div>
+        <p>일상에 꼭 필요한 계산기·플래너를 카테고리별로 모으는 도구 허브입니다. 러닝·마라톤 도구 10종과 가이드 칼럼을 운영 중이며, 모든 계산은 브라우저에서 바로 끝납니다.</p>
+        <nav class="footer-links" aria-label="사이트 정보">
+          <a href="../about/">사이트 소개</a>
+          <a href="../privacy/">개인정보처리방침</a>
+          <a href="../contact/">문의</a>
+          <a href="mailto:eogkr960@naver.com">eogkr960@naver.com</a>
+        </nav>
+      </div>
+      <div>
+        <p><strong>도구 바로가기</strong></p>
+        <nav class="footer-links" aria-label="도구 목록">
+          <a href="../pace/">페이스 계산기</a>
+          <a href="../vdot/">VDOT 훈련 존</a>
+          <a href="../hr-zone/">심박수 존</a>
+          <a href="../cadence/">케이던스·보폭</a>
+          <a href="../weather-pace/">날씨 페이스 보정</a>
+          <a href="../shoe-life/">러닝화 수명</a>
+          <a href="../taper/">테이퍼링·증량</a>
+          <a href="../fuel/">보급 플래너</a>
+          <a href="../split/">스플릿 전략표</a>
+          <a href="../checklist/">준비물 체크리스트</a>
+        </nav>
+        <p><strong>가이드</strong></p>
+        <nav class="footer-links" aria-label="가이드 목록">
+          <a href="../guides/sub4-training/">서브4 12주 훈련 로드맵</a>
+          <a href="../guides/shoe-rotation/">러닝화 로테이션·교체 기준</a>
+          <a href="../guides/taper-carboloading/">테이퍼링·카보로딩 실전</a>
+          <a href="../guides/weather-running/">기온별 페이스·수분 보급</a>
+        </nav>
+      </div>
+    </div>
+    <p class="copyright">© 2026 데일리 툴 허브 · 모든 계산은 사용자의 브라우저에서 실행되며, 입력한 기록은 서버로 전송되지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="../assets/calc.js"></script>
+<script>
+
+(function () {
+  'use strict';
+  var LS = { tab: 'rh-taper-tab', peak: 'rh-taper-peak', race: 'rh-taper-race', current: 'rh-taper-current', weeks: 'rh-taper-weeks' };
+  function loadNum(key, def) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (raw === null || raw === '') return def;
+      var n = Number(raw);
+      return isFinite(n) ? n : def;
+    } catch (e) { return def; }
+  }
+  function save(key, v) { try { localStorage.setItem(key, String(v)); } catch (e) {} }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dateStr(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayStr() { return dateStr(new Date()); }
+  function parseDay(s) { return new Date(s + 'T00:00:00'); }
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function md(d) { return (d.getMonth() + 1) + '/' + d.getDate(); }
+
+  var def = new Date();
+  def.setDate(def.getDate() + 21);
+
+  var state = { tab: 'taper', peak: 50, race: 'full', current: 30, weeks: 4, raceDate: dateStr(def) };
+  try {
+    var t = localStorage.getItem(LS.tab);
+    if (t === 'taper' || t === 'build') state.tab = t;
+    var r = localStorage.getItem(LS.race);
+    if (r === '10k' || r === 'half' || r === 'full') state.race = r;
+    var rd = localStorage.getItem('rh-taper-date');
+    if (rd) state.raceDate = rd;
+  } catch (e) {}
+  state.peak = RH.clamp(loadNum(LS.peak, 50), 10, 250);
+  state.current = RH.clamp(loadNum(LS.current, 30), 5, 150);
+  state.weeks = RH.clamp(loadNum(LS.weeks, 4), 4, 8);
+
+  var el = {
+    tabs: Array.prototype.slice.call(document.querySelectorAll('[data-tab]')),
+    raceBtns: Array.prototype.slice.call(document.querySelectorAll('[data-race]')),
+    weekBtns: Array.prototype.slice.call(document.querySelectorAll('[data-weeks]')),
+    panelTaper: document.getElementById('panel-taper'),
+    panelBuild: document.getElementById('panel-build'),
+    raceDate: document.getElementById('race-date'),
+    peak: document.getElementById('peak-km'),
+    current: document.getElementById('current-km'),
+    heroLabel: document.getElementById('hero-label'),
+    heroValue: document.getElementById('hero-value'),
+    heroUnit: document.getElementById('hero-unit'),
+    heroSub: document.getElementById('hero-sub'),
+    mRace: document.getElementById('m-race'),
+    mCut: document.getElementById('m-cut'),
+    mLen: document.getElementById('m-len'),
+    modeNote: document.getElementById('mode-note'),
+    tableSub: document.getElementById('table-sub'),
+    tableHead: document.getElementById('table-head'),
+    body: document.getElementById('plan-body'),
+    tableNote: document.getElementById('table-note')
+  };
+
+  function renderTaper() {
+    var weeks = RH.weeksUntilRace(state.raceDate, todayStr());
+    var planWeeks = weeks >= 3 ? 3 : weeks;
+    var rows = RH.taperPlan(state.peak, planWeeks);
+    var raceLabels = { '10k': '10K', 'half': '하프', 'full': '풀코스' };
+    var raceDay = parseDay(state.raceDate);
+
+    el.heroLabel.textContent = '대회까지';
+    el.heroValue.firstChild.nodeValue = String(weeks);
+    el.heroUnit.textContent = '주';
+    el.heroSub.textContent = (rows.length ? rows.length + '주 테이퍼링' : '테이퍼링 없음') +
+      ' · 피크 ' + state.peak + 'km · ' + raceLabels[state.race];
+
+    el.tableSub.textContent = '테이퍼링 · ' + raceLabels[state.race];
+    el.tableHead.innerHTML = '<tr><th>주차</th><th>기간</th><th class="num">거리</th><th class="num">비중</th></tr>';
+
+    if (!rows.length) {
+      el.body.innerHTML = '<tr><td colspan="4" class="muted">대회 날짜가 지났거나 이미 대회 주입니다. 날짜를 다시 확인하세요.</td></tr>';
+      el.mRace.innerHTML = '--'; el.mCut.innerHTML = '--'; el.mLen.innerHTML = '--';
+      el.modeNote.textContent = '대회 날짜를 미래로 설정하면 계획이 표시됩니다.';
+      return;
+    }
+
+    el.body.innerHTML = rows.map(function (r) {
+      var end = addDays(raceDay, -(r.weeksBefore - 1) * 7);
+      var start = addDays(end, -6);
+      var label = r.weeksBefore === 1 ? '대회 주' : '대회 ' + r.weeksBefore + '주 전';
+      return '<tr><td>' + label + '</td><td class="mono">' + md(start) + '~' + md(end) + '</td>' +
+        '<td class="num mono">' + r.km + 'km</td><td class="num mono">' + r.pct + '%</td></tr>';
+    }).join('');
+
+    var last = rows[rows.length - 1];
+    el.mRace.innerHTML = last.km + ' <small>km</small>';
+    el.mCut.innerHTML = '-' + (100 - last.pct) + ' <small>%</small>';
+    el.mLen.innerHTML = rows.length + ' <small>주</small>';
+    el.modeNote.textContent = weeks > 3
+      ? '대회까지 ' + weeks + '주 남았습니다. 3주 테이퍼링이면 충분하니, 남은 기간은 피크 훈련에 쓰세요.'
+      : '마지막 2주는 수면과 식사를 훈련만큼 챙기세요.';
+    el.tableNote.textContent = '거리는 권장 상한선입니다. 컨디션이 나쁘면 더 줄여도 됩니다.';
+  }
+
+  function renderBuild() {
+    var rows = RH.buildProgression(state.current, state.weeks, 10);
+    var last = rows[rows.length - 1];
+    var total = last ? Math.round((last.km / state.current - 1) * 1000) / 10 : 0;
+
+    el.heroLabel.textContent = state.weeks + '주 후 주간 거리';
+    el.heroValue.firstChild.nodeValue = last ? String(last.km) : '--';
+    el.heroUnit.textContent = 'km';
+    el.heroSub.textContent = '현재 ' + state.current + 'km · +' + total + '%';
+
+    el.tableSub.textContent = '10% 증량 · ' + state.weeks + '주';
+    el.tableHead.innerHTML = '<tr><th>주차</th><th class="num">주간 거리</th><th class="num">장거리런</th><th class="num">증가</th></tr>';
+    var prev = state.current;
+    el.body.innerHTML = rows.map(function (r) {
+      var inc = Math.round((r.km / prev - 1) * 1000) / 10;
+      prev = r.km;
+      return '<tr><td>' + r.week + '주차</td><td class="num mono">' + r.km + 'km</td>' +
+        '<td class="num mono">' + r.longRunKm + 'km</td><td class="num mono">+' + inc + '%</td></tr>';
+    }).join('');
+
+    el.mRace.innerHTML = last ? last.km + ' <small>km</small>' : '--';
+    el.mCut.innerHTML = '+' + total + ' <small>%</small>';
+    el.mLen.innerHTML = state.weeks + ' <small>주</small>';
+    el.modeNote.textContent = '장거리런은 주간 거리의 약 32%로 잡았습니다. 3주 연속 증량 후에는 회복 주를 넣으세요.';
+    el.tableNote.textContent = '10% 룰은 상한선입니다. 컨디션이 나쁘면 5%씩만 늘려도 됩니다.';
+  }
+
+  function render() {
+    el.tabs.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tab === state.tab ? 'true' : 'false'); });
+    el.panelTaper.classList.toggle('hidden', state.tab !== 'taper');
+    el.panelBuild.classList.toggle('hidden', state.tab !== 'build');
+    el.raceBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.race === state.race ? 'true' : 'false'); });
+    el.weekBtns.forEach(function (b) { b.setAttribute('aria-pressed', Number(b.dataset.weeks) === state.weeks ? 'true' : 'false'); });
+
+    if (state.tab === 'taper') renderTaper(); else renderBuild();
+
+    el.raceDate.value = state.raceDate;
+    el.peak.value = state.peak;
+    el.current.value = state.current;
+  }
+
+  el.tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.tab = b.dataset.tab;
+      save(LS.tab, state.tab);
+      render();
+    });
+  });
+  el.raceBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.race = b.dataset.race;
+      save(LS.race, state.race);
+      render();
+    });
+  });
+  el.weekBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.weeks = Number(b.dataset.weeks);
+      save(LS.weeks, state.weeks);
+      render();
+    });
+  });
+  el.raceDate.addEventListener('input', function () {
+    if (!el.raceDate.value) return;
+    state.raceDate = el.raceDate.value;
+    try { localStorage.setItem('rh-taper-date', state.raceDate); } catch (e) {}
+    render();
+  });
+
+  function bindNum(input, key, lo, hi) {
+    input.addEventListener('input', function () {
+      var v = parseInt(input.value, 10);
+      state[key] = isFinite(v) ? RH.clamp(v, lo, hi) : lo;
+      save(LS[key], state[key]);
+      render();
+    });
+    input.addEventListener('blur', function () { input.value = state[key]; });
+  }
+  bindNum(el.peak, 'peak', 10, 250);
+  bindNum(el.current, 'current', 5, 150);
+
+  render();
+})();
+
+</script>
+</body>
+</html>

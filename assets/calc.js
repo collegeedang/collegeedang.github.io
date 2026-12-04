@@ -513,6 +513,325 @@
     return (Math.abs(rounded - 21.1) < 0.01 ? '21.1K' : rounded + 'K');
   }
 
+  /* ---------------- 심박수 존 (HR Zone) ---------------- */
+
+  // Tanaka 등(2001)의 나이 기반 최대심박수 추정식. 220−나이보다 오차가 작습니다.
+  function hrMaxFromAge(age) {
+    if (!isNum(age) || age <= 0) return 0;
+    return 208 - 0.7 * age;
+  }
+
+  // 여유심박수(HRR) = 최대심박수 − 안정시심박수
+  function hrReserve(hrMax, rhr) {
+    if (!isNum(hrMax) || !isNum(rhr) || hrMax <= rhr) return 0;
+    return hrMax - rhr;
+  }
+
+  var HR_ZONE_DEFS = [
+    {
+      key: 1, name: 'Zone 1 · 회복', en: 'Recovery', lo: 50, hi: 60,
+      purpose: '회복주·워밍업·쿨다운', guide: '대화가 편안하고 코로 숨쉴 수 있는 강도. 피로를 풀면서 혈류를 돕습니다.'
+    },
+    {
+      key: 2, name: 'Zone 2 · 유산소', en: 'Aerobic', lo: 60, hi: 70,
+      purpose: '기초 지구력·지방 대사', guide: '대화가 가능한 가장 빠른 강도. 주간 볼륨의 대부분을 여기에 두는 것이 좋습니다.'
+    },
+    {
+      key: 3, name: 'Zone 3 · 템포', en: 'Tempo', lo: 70, hi: 80,
+      purpose: '지구력·페이스 감각', guide: '짧은 문장은 말할 수 있지만 대화는 어려운 강도. 마라톤 페이스 훈련에 씁니다.'
+    },
+    {
+      key: 4, name: 'Zone 4 · 역치', en: 'Threshold', lo: 80, hi: 90,
+      purpose: '젖산 역치 향상', guide: '20~40분 유지 가능한 “편안하게 힘든” 강도. 템포런·크루즈 인터벌에 씁니다.'
+    },
+    {
+      key: 5, name: 'Zone 5 · 최대', en: 'VO2max', lo: 90, hi: 100,
+      purpose: '최대산소섭취량·스피드', guide: '3~5분만 유지 가능한 강도. 인터벌 반복으로 짧게 자극합니다.'
+    }
+  ];
+
+  // Karvonen(HRR) 방식과 %HRmax 방식을 함께 계산해 돌려줍니다.
+  function hrZones(opts) {
+    opts = opts || {};
+    var hrMax = opts.hrMax;
+    var rhr = isNum(opts.rhr) ? clamp(opts.rhr, 30, 120) : 0;
+    var zones = [];
+    if (!isNum(hrMax) || hrMax <= 0) return zones;
+    var hrr = hrReserve(hrMax, rhr);
+
+    HR_ZONE_DEFS.forEach(function (z) {
+      var maxLo = (hrMax * z.lo) / 100;
+      var maxHi = (hrMax * z.hi) / 100;
+      var karvLo = hrr > 0 ? rhr + (hrr * z.lo) / 100 : maxLo;
+      var karvHi = hrr > 0 ? rhr + (hrr * z.hi) / 100 : maxHi;
+      zones.push({
+        key: z.key,
+        name: z.name,
+        en: z.en,
+        pctLo: z.lo,
+        pctHi: z.hi,
+        pctLabel: z.lo + '~' + z.hi + '%',
+        purpose: z.purpose,
+        guide: z.guide,
+        karvLo: karvLo,
+        karvHi: karvHi,
+        maxLo: maxLo,
+        maxHi: maxHi
+      });
+    });
+    return zones;
+  }
+
+  /* ---------------- 러닝화 수명 ---------------- */
+
+  var SHOE_BASE_KM = { daily: 700, cushion: 800, carbon: 350 };
+
+  var SHOE_TYPES = {
+    daily: { label: '데일리 트레이너', baseKm: 700, note: '일상 훈련의 주력화. EVA·복합 폼이 많아 수명이 가장 깁니다.' },
+    cushion: { label: '쿠션화 (맥스 쿠션)', baseKm: 800, note: '두꺼운 폼으로 충격 흡수가 좋아 장거리 훈련에 유리합니다.' },
+    carbon: { label: '카본 레이싱화', baseKm: 350, note: 'PEBA 폼과 카본 플레이트는 가볍지만 폼이 빨리 눌립니다.' }
+  };
+
+  var SHOE_WEIGHTS = [
+    { max: 60, factor: 1.1, label: '60kg 미만' },
+    { max: 75, factor: 1.0, label: '60~75kg' },
+    { max: 90, factor: 0.9, label: '75~90kg' },
+    { max: 999, factor: 0.8, label: '90kg 이상' }
+  ];
+
+  var SHOE_SURFACES = {
+    asphalt: { factor: 1.0, label: '아스팔트·도로' },
+    track: { factor: 1.05, label: '트랙·우레탄' },
+    trail: { factor: 0.9, label: '트레일·비포장' }
+  };
+
+  function shoeWeightFactor(weightKg) {
+    if (!isNum(weightKg) || weightKg <= 0) return 1.0;
+    for (var i = 0; i < SHOE_WEIGHTS.length; i++) {
+      if (weightKg < SHOE_WEIGHTS[i].max) return SHOE_WEIGHTS[i].factor;
+    }
+    return 0.8;
+  }
+
+  function shoeLife(opts) {
+    opts = opts || {};
+    var type = SHOE_TYPES[opts.type] ? opts.type : 'daily';
+    var surface = SHOE_SURFACES[opts.surface] ? opts.surface : 'asphalt';
+    var weekly = isNum(opts.weeklyKm) && opts.weeklyKm > 0 ? opts.weeklyKm : 0;
+    var current = isNum(opts.currentKm) && opts.currentKm > 0 ? opts.currentKm : 0;
+    var base = SHOE_TYPES[type].baseKm;
+    var wf = shoeWeightFactor(opts.weightKg);
+    var sf = SHOE_SURFACES[surface].factor;
+    var total = Math.round((base * wf * sf) / 10) * 10;
+    var remaining = Math.max(0, total - current);
+    var weeks = weekly > 0 ? remaining / weekly : 0;
+    var months = (weeks * 7) / 30.4375;
+    var pctUsed = total > 0 ? clamp((current / total) * 100, 0, 100) : 0;
+    return {
+      type: type,
+      typeLabel: SHOE_TYPES[type].label,
+      surface: surface,
+      surfaceLabel: SHOE_SURFACES[surface].label,
+      baseKm: base,
+      weightFactor: wf,
+      surfaceFactor: sf,
+      totalKm: total,
+      remainingKm: remaining,
+      weeks: weeks,
+      months: months,
+      pctUsed: pctUsed,
+      weeklyKm: weekly,
+      currentKm: current,
+      replaceBy: current >= total
+    };
+  }
+
+  /* ---------------- 케이던스 · 보폭 · 페이스 ---------------- */
+
+  // 케이던스(spm)와 페이스(초/km) → 1보당 보폭(cm)
+  function strideCmFromCadence(spm, paceSecPerKm) {
+    if (!isNum(spm) || spm <= 0 || !isNum(paceSecPerKm) || paceSecPerKm <= 0) return 0;
+    return ((60000 / paceSecPerKm) / spm) * 100;
+  }
+
+  // 케이던스(spm)와 보폭(cm) → 페이스(초/km)
+  function paceFromCadenceStride(spm, strideCm) {
+    if (!isNum(spm) || spm <= 0 || !isNum(strideCm) || strideCm <= 0) return 0;
+    var metersPerMin = (spm * strideCm) / 100;
+    if (metersPerMin <= 0) return 0;
+    return 60000 / metersPerMin;
+  }
+
+  function cadenceSummary(opts) {
+    opts = opts || {};
+    var spm = isNum(opts.spm) ? opts.spm : 0;
+    var strideCm = isNum(opts.strideCm) ? opts.strideCm : 0;
+    var paceSec = isNum(opts.paceSecPerKm) ? opts.paceSecPerKm : 0;
+    if (strideCm <= 0 && paceSec > 0) strideCm = strideCmFromCadence(spm, paceSec);
+    if (paceSec <= 0 && strideCm > 0) paceSec = paceFromCadenceStride(spm, strideCm);
+    var speedKmh = paceSec > 0 ? 3600 / paceSec : 0;
+    var heightCm = isNum(opts.heightCm) ? opts.heightCm : 0;
+    var ratio = heightCm > 0 && strideCm > 0 ? (strideCm / heightCm) * 100 : 0;
+    return {
+      spm: spm,
+      strideCm: strideCm,
+      paceSec: paceSec,
+      speedKmh: speedKmh,
+      heightCm: heightCm,
+      ratio: ratio,
+      times: [
+        { key: '10k', label: '10K', seconds: paceSec * 10 },
+        { key: 'half', label: '하프', seconds: paceSec * 21.0975 },
+        { key: 'full', label: '풀코스', seconds: paceSec * 42.195 }
+      ]
+    };
+  }
+
+  /* ---------------- 기온 · 습도 페이스 보정 ---------------- */
+
+  // Magnus 공식 기반 이슬점(℃)
+  function dewPoint(tempC, rh) {
+    if (!isNum(tempC) || !isNum(rh) || rh <= 0) return 0;
+    var r = clamp(rh, 1, 100);
+    var a = 17.27;
+    var b = 237.7;
+    var alpha = (a * tempC) / (b + tempC) + Math.log(r / 100);
+    return (b * alpha) / (a - alpha);
+  }
+
+  // 미국 기상청(NWS) 열지수 근사 (℃). 26.7℃ 미만이면 기온을 그대로 돌려줍니다.
+  function heatIndex(tempC, rh) {
+    if (!isNum(tempC) || !isNum(rh)) return 0;
+    if (tempC < 26.7) return tempC;
+    var t = tempC * 9 / 5 + 32;
+    var r = clamp(rh, 1, 100);
+    var hi = -42.379 + 2.04901523 * t + 10.14333127 * r - 0.22475541 * t * r
+      - 0.00683783 * t * t - 0.05481717 * r * r + 0.00122874 * t * t * r
+      + 0.00085282 * t * r * r - 0.00000199 * t * t * r * r;
+    return ((hi - 32) * 5) / 9;
+  }
+
+  // 이슬점·기온으로 추정한 페이스 저하율(%). 쾌적 기준은 10~15℃.
+  function heatPenalty(tempC, rh) {
+    var t = isNum(tempC) ? tempC : 15;
+    var r = isNum(rh) ? clamp(rh, 1, 100) : 50;
+    var dew = dewPoint(t, r);
+    var tempPen = t > 15 ? (t - 15) * 0.4 : 0;
+    var dewPen = 0;
+    if (dew > 26) dewPen = 8;
+    else if (dew > 24) dewPen = 7;
+    else if (dew > 21) dewPen = 5;
+    else if (dew > 18) dewPen = 3.5;
+    else if (dew > 15) dewPen = 2;
+    else if (dew > 10) dewPen = 1;
+    var coldPen = t < 0 ? Math.min(2, -t * 0.2) : 0;
+    var pct = Math.min(12, Math.max(tempPen, dewPen, coldPen));
+
+    var level = '쾌적';
+    var advice = '보정 없이 평소 페이스로 달려도 좋습니다.';
+    if (t < 0) {
+      level = '한파';
+      advice = '충분히 몸을 데우고, 첫 1~2km는 평소보다 천천히 출발하세요.';
+    } else if (pct >= 6) {
+      level = '매우 위험';
+      advice = '페이스를 크게 낮추고, 15~20분마다 물을 마시세요. 어지러우면 즉시 중단합니다.';
+    } else if (pct >= 4) {
+      level = '위험';
+      advice = '목표 기록보다 완주를 우선하세요. 그늘·수분 지점을 미리 확인합니다.';
+    } else if (pct >= 2) {
+      level = '주의';
+      advice = '페이스를 2~4% 낮추고 수분을 조금 더 챙기세요.';
+    } else if (pct > 0) {
+      level = '약간 더움';
+      advice = '호흡과 심박수를 보며 무리하지 않는 선에서 조절하세요.';
+    }
+
+    return {
+      pct: pct,
+      dewPoint: dew,
+      heatIndex: heatIndex(t, r),
+      tempPenalty: tempPen,
+      dewPenalty: dewPen,
+      coldPenalty: coldPen,
+      level: level,
+      advice: advice
+    };
+  }
+
+  function weatherPace(basePaceSec, tempC, rh) {
+    var adj = heatPenalty(tempC, rh);
+    var base = isNum(basePaceSec) && basePaceSec > 0 ? basePaceSec : 0;
+    var adjusted = base * (1 + adj.pct / 100);
+    return {
+      basePace: base,
+      adjustedPace: adjusted,
+      penaltyPct: adj.pct,
+      dewPoint: adj.dewPoint,
+      heatIndex: adj.heatIndex,
+      level: adj.level,
+      advice: adj.advice,
+      times: [
+        { key: '10k', label: '10K', base: base * 10, adjusted: adjusted * 10 },
+        { key: 'half', label: '하프', base: base * 21.0975, adjusted: adjusted * 21.0975 },
+        { key: 'full', label: '풀코스', base: base * 42.195, adjusted: adjusted * 42.195 }
+      ]
+    };
+  }
+
+  /* ---------------- 테이퍼링 · 10% 증량 ---------------- */
+
+  // 대회까지 남은 주수에 따른 주차별 볼륨 비율
+  function taperRatios(weeksToRace) {
+    if (!isNum(weeksToRace)) return [];
+    if (weeksToRace >= 3) return [0.75, 0.5, 0.3];
+    if (weeksToRace === 2) return [0.65, 0.35];
+    if (weeksToRace === 1) return [0.3];
+    return [];
+  }
+
+  function taperPlan(peakKm, weeksToRace) {
+    var ratios = taperRatios(weeksToRace);
+    if (!isNum(peakKm) || peakKm <= 0) return [];
+    return ratios.map(function (r, i) {
+      return {
+        weeksBefore: ratios.length - i,
+        pct: Math.round(r * 100),
+        km: Math.round(peakKm * r * 10) / 10
+      };
+    });
+  }
+
+  // 10% 룰: 현재 주간 거리에서 매주 10%씩 늘린 계획(4주 기본)
+  function buildProgression(currentKm, weeks, pct) {
+    var w = isNum(weeks) && weeks > 0 ? Math.floor(weeks) : 4;
+    var p = isNum(pct) ? pct : 10;
+    if (!isNum(currentKm) || currentKm <= 0) return [];
+    var rows = [];
+    for (var i = 1; i <= w; i++) {
+      var km = currentKm * Math.pow(1 + p / 100, i);
+      rows.push({
+        week: i,
+        km: Math.round(km * 2) / 2,
+        longRunKm: Math.round(km * 0.32 * 2) / 2
+      });
+    }
+    return rows;
+  }
+
+  // 두 날짜(YYYY-MM-DD) 사이 일수. today 를 생략하면 오늘.
+  function daysBetween(dateStr, todayStr) {
+    var a = new Date(dateStr + 'T00:00:00');
+    var b = todayStr ? new Date(todayStr + 'T00:00:00') : new Date();
+    if (isNaN(a.getTime()) || isNaN(b.getTime())) return 0;
+    return Math.round((a.getTime() - b.getTime()) / 86400000);
+  }
+
+  function weeksUntilRace(dateStr, todayStr) {
+    var days = daysBetween(dateStr, todayStr);
+    if (days < 0) return 0;
+    return Math.ceil(days / 7);
+  }
+
   /* ---------------- 기타 ---------------- */
 
   function sum(arr) {
@@ -553,6 +872,26 @@
     buildFuelPlan: buildFuelPlan,
     buildSplitPlan: buildSplitPlan,
     formatKmLabel: formatKmLabel,
+    hrMaxFromAge: hrMaxFromAge,
+    hrReserve: hrReserve,
+    hrZones: hrZones,
+    HR_ZONE_DEFS: HR_ZONE_DEFS,
+    SHOE_TYPES: SHOE_TYPES,
+    SHOE_WEIGHTS: SHOE_WEIGHTS,
+    SHOE_SURFACES: SHOE_SURFACES,
+    shoeLife: shoeLife,
+    strideCmFromCadence: strideCmFromCadence,
+    paceFromCadenceStride: paceFromCadenceStride,
+    cadenceSummary: cadenceSummary,
+    dewPoint: dewPoint,
+    heatIndex: heatIndex,
+    heatPenalty: heatPenalty,
+    weatherPace: weatherPace,
+    taperRatios: taperRatios,
+    taperPlan: taperPlan,
+    buildProgression: buildProgression,
+    daysBetween: daysBetween,
+    weeksUntilRace: weeksUntilRace,
     sum: sum,
     DEFAULT_GEL_CARBS: DEFAULT_GEL_CARBS
   };

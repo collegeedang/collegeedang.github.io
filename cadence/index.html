@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>케이던스 · 보폭 · 페이스 계산기 (180spm 바로 알기) | 데일리 툴 허브</title>
+<meta name="description" content="케이던스(spm)와 페이스로 필요 보폭을 계산하거나, 케이던스와 보폭으로 예상 페이스와 10K·하프 기록을 계산합니다. 키 대비 보폭과 180spm의 진실을 확인하세요.">
+<meta name="keywords" content="케이던스 계산기, 보폭 계산, 180spm, 러닝 케이던스, 스트라이드, 오버스트라이딩">
+<meta name="theme-color" content="#0f9d6b">
+<link rel="canonical" href="https://collegeedang.github.io/cadence/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리 툴 허브">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="케이던스 · 보폭 · 페이스 계산기 (180spm 바로 알기) | 데일리 툴 허브">
+<meta property="og:description" content="케이던스(spm)와 페이스로 필요 보폭을 계산하거나, 케이던스와 보폭으로 예상 페이스와 10K·하프 기록을 계산합니다. 키 대비 보폭과 180spm의 진실을 확인하세요.">
+<meta property="og:url" content="https://collegeedang.github.io/cadence/">
+<meta name="twitter:card" content="summary">
+<script src="../assets/site.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "케이던스 · 보폭 · 페이스 계산기",
+  "url": "https://collegeedang.github.io/cadence/",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "케이던스와 페이스·보폭을 양방향으로 계산하고 키 대비 보폭을 확인하는 무료 도구",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "케이던스 180spm이 정말 정답인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "180spm은 엘리트 러너의 관찰 평균입니다. 키와 페이스에 따라 자연스러운 케이던스는 다르며, 목표는 숫자가 아니라 착지 충격을 줄이는 것입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "케이던스를 올리면 빨라지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "보폭이 그대로라면 빨라지지만 실제로는 보폭이 줄어 속도가 유지될 수 있습니다. 케이던스 훈련의 목적은 러닝 이코노미와 충격 분산입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "보폭이 길면 나쁜가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "발이 몸 중심보다 앞에 착지하는 오버스트라이딩이 문제입니다. 엉덩이로 밀어낸 긴 보폭은 괜찮습니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      <span class="brand-text">데일리 툴 허브<small>Daily Tool Hub</small></span>
+    </a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="../">홈</a>
+      <a href="../#tools" aria-current="page">도구</a>
+      <a href="../guides/">가이드</a>
+      <a href="../about/">소개</a>
+      <a href="../contact/">문의</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 전환">🌙</button>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="container">
+    <ol class="breadcrumb">
+      <li><a href="../">홈</a></li><li>케이던스·보폭</li>
+    </ol>
+    <h1>케이던스 · 보폭 · 페이스 계산기</h1>
+    <p class="lede">케이던스(spm)와 목표 페이스로 필요한 보폭을 계산하거나, 케이던스와 보폭으로 예상 페이스와 10K·하프·풀 시간을 계산합니다. 키 대비 보폭과 180spm에 대한 오해도 정리했습니다.</p>
+    <div class="meta-row"><span class="tag">양방향 계산</span><span class="tag">키 대비 보폭</span><span class="tag">180spm 바로 알기</span></div>
+  </div>
+</section>
+  <section class="section" style="padding-top:26px">
+    <div class="container">
+      <div class="calc-layout">
+
+        <div class="card">
+          <div class="field">
+            <div class="label">계산 방향</div>
+            <div class="seg" role="group" aria-label="계산 방향">
+              <button type="button" data-cadmode="pace">페이스 → 보폭</button>
+              <button type="button" data-cadmode="stride">보폭 → 페이스</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label">케이던스 <span class="hint">분당 발걸음 수</span></div>
+            <div class="num-grid two">
+              <div class="num-box">
+                <input type="number" id="spm" inputmode="numeric" min="120" max="240" step="1" value="180" aria-label="케이던스">
+                <span>spm</span>
+              </div>
+              <div class="num-box">
+                <input type="number" id="height" inputmode="numeric" min="130" max="210" step="1" value="170" aria-label="키">
+                <span>키 cm</span>
+              </div>
+            </div>
+            <p class="field-note">케이던스는 양발을 합쳐 1분 동안의 총 발걸음 수입니다. 시계가 한쪽 발만 세면 2배로 계산하세요.</p>
+          </div>
+
+          <div class="field" id="field-pace">
+            <div class="label">목표 페이스 <span class="hint">1km 기준</span></div>
+            <div class="num-grid two">
+              <div class="num-box">
+                <input type="number" id="pace-m" inputmode="numeric" min="2" max="15" step="1" value="5" aria-label="페이스 분">
+                <span>분</span>
+              </div>
+              <div class="num-box">
+                <input type="number" id="pace-s" inputmode="numeric" min="0" max="59" step="1" value="30" aria-label="페이스 초">
+                <span>초</span>
+              </div>
+            </div>
+            <p class="field-note">현재 페이스나 목표 페이스를 넣으면 그 속도에 필요한 1보 보폭이 나옵니다.</p>
+          </div>
+
+          <div class="field hidden" id="field-stride">
+            <div class="label">1보 보폭 <span class="hint">발끝에서 다음 발끝까지</span></div>
+            <div class="num-grid two">
+              <div class="num-box">
+                <input type="number" id="stride" inputmode="numeric" min="40" max="250" step="1" value="110" aria-label="보폭">
+                <span>cm</span>
+              </div>
+            </div>
+            <p class="field-note">보폭은 양발 사이 거리가 아니라, 같은 발이 다시 땅에 닿을 때까지의 거리(2보)로 재는 경우도 있습니다. 이 계산기는 1보 기준입니다.</p>
+          </div>
+
+          <div class="callout">
+            <strong>보폭은 ‘얼마나 앞으로 뻗는가’가 아니라 ‘얼마나 멀리 나아가는가’입니다.</strong>
+            발을 몸 앞으로 멀리 내디디면 오버스트라이딩이 되어 제동이 걸립니다. 케이던스를 올리면 같은 속도에서
+            보폭이 줄고, 착지점이 몸 아래로 가까워집니다.
+          </div>
+        </div>
+
+        <div>
+          <div class="card" aria-live="polite">
+            <div class="result-hero">
+              <div class="result-label" id="main-label">필요 보폭</div>
+              <div class="result-value" id="main-value">101<span class="unit" id="main-unit">cm</span></div>
+              <div class="result-sub" id="main-sub">180spm · 5:30/km · 10.9km/h</div>
+            </div>
+            <div class="metric-grid three">
+              <div class="metric">
+                <div class="m-label">속도</div>
+                <div class="m-val" id="m-speed">10.9 <small>km/h</small></div>
+              </div>
+              <div class="metric">
+                <div class="m-label">10K 예상</div>
+                <div class="m-val" id="m-10k">55:00</div>
+              </div>
+              <div class="metric">
+                <div class="m-label">하프 예상</div>
+                <div class="m-val" id="m-half">1:56:02</div>
+              </div>
+            </div>
+            <p class="field-note mb-0" id="ratio-note">키 170cm 대비 보폭 59%입니다. 이지 페이스의 일반적인 범위(55~70%) 안에 있습니다.</p>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">
+              <span>거리별 예상 기록</span>
+              <small>같은 페이스 가정</small>
+            </h2>
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr><th>거리</th><th class="num">페이스</th><th class="num">예상 기록</th></tr></thead>
+                <tbody id="time-body"></tbody>
+              </table>
+            </div>
+            <p class="field-note">보폭과 케이던스가 일정하다고 가정한 값입니다. 실제 기록은 지구력과 코스에 따라 달라집니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="prose">
+        <h2>케이던스·보폭·페이스는 하나의 삼각형입니다</h2>
+        <p>
+          페이스는 속도의 다른 표현이고, 속도는 <strong>케이던스 × 보폭</strong>입니다. 세 값 중 두 개를 알면 나머지 하나가
+          자동으로 정해집니다. 그래서 “케이던스를 180으로 올려라”라는 조언은 절반만 맞습니다. 같은 180spm이라도 보폭이
+          90cm면 6:10/km이고, 120cm면 4:37/km입니다.
+        </p>
+
+        <h3>계산 원리</h3>
+        <div class="callout">
+          <strong>보폭(cm) = (60,000 ÷ 페이스 초) ÷ 케이던스 × 100</strong><br>
+          예: 5:30/km(330초), 180spm → (60,000 ÷ 330) ÷ 180 × 100 = 101cm<br>
+          <strong>페이스(초/km) = 60,000 ÷ (케이던스 × 보폭 ÷ 100)</strong>
+        </div>
+        <p>
+          분당 이동 거리(m/min)는 60,000을 페이스 초로 나눈 값입니다. 여기서 케이던스를 나누면 1보당 이동 거리,
+          즉 보폭이 나옵니다. 단위를 cm로 바꾸려면 100을 곱합니다.
+        </p>
+
+        <h3>키 대비 보폭은 어느 정도가 적당한가</h3>
+        <p>
+          절대적인 정답은 없지만, 이지 페이스에서 보폭이 키의 55~70% 안에 있으면 무리한 오버스트라이딩은 아닙니다.
+          키 170cm 러너라면 94~119cm가 이 범위입니다. 75%를 넘으면 발이 몸 중심보다 앞에 착지할 가능성이 커지고,
+          50% 아래로 떨어지면 같은 속도를 내기 위해 케이던스를 과도하게 올려야 합니다.
+        </p>
+
+        <div class="table-wrap" style="margin:16px 0 22px">
+          <table class="data">
+            <caption>케이던스 180spm 기준 페이스별 보폭 (키 170cm 예시)</caption>
+            <thead><tr><th class="num">페이스</th><th class="num">속도</th><th class="num">보폭</th><th class="num">키 대비</th></tr></thead>
+            <tbody>
+              <tr><td class="num mono">6:30/km</td><td class="num mono">9.2km/h</td><td class="num mono">85cm</td><td class="num mono">50%</td></tr>
+              <tr><td class="num mono">6:00/km</td><td class="num mono">10.0km/h</td><td class="num mono">93cm</td><td class="num mono">55%</td></tr>
+              <tr><td class="num mono">5:30/km</td><td class="num mono">10.9km/h</td><td class="num mono">101cm</td><td class="num mono">59%</td></tr>
+              <tr><td class="num mono">5:00/km</td><td class="num mono">12.0km/h</td><td class="num mono">111cm</td><td class="num mono">65%</td></tr>
+              <tr><td class="num mono">4:30/km</td><td class="num mono">13.3km/h</td><td class="num mono">123cm</td><td class="num mono">72%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>180spm 신화</h3>
+        <p>
+          180spm은 잭 대니얼스가 1984년 올림픽 엘리트 러너들을 관찰하며 기록한 값입니다. 엘리트의 평균이지
+          모든 러너의 목표가 아닙니다. 키가 작은 러너는 190~200spm이 자연스럽고, 키가 큰 러너는 160~170spm에서
+          효율이 좋을 수 있습니다. 중요한 것은 숫자 자체보다 <strong>착지점이 몸 아래에 있는지, 상체가 흔들리지 않는지</strong>입니다.
+        </p>
+
+        <h3>케이던스를 올리는 현실적인 순서</h3>
+        <ol>
+          <li><strong>현재 케이던스를 측정합니다.</strong> 시계의 평균 케이던스를 보거나, 1분간 한쪽 발 디딤 수를 세어 2배로 합니다.</li>
+          <li><strong>한 번에 5~10%만 올립니다.</strong> 160spm이라면 168~176을 4~6주에 걸쳐 목표로 합니다.</li>
+          <li><strong>짧은 구간에서 연습합니다.</strong> 1분 달리고 1분 걷기를 8회 반복하며 팔을 조금 더 빠르게 흔듭니다.</li>
+          <li><strong>보폭은 억지로 줄이지 않습니다.</strong> 케이던스를 올리면 같은 속도에서 보폭은 자연히 줄어듭니다.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">FAQ</span>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+        <details open>
+          <summary>케이던스 180spm이 정말 정답인가요?</summary>
+          <div class="faq-body"><p>아닙니다. 180spm은 엘리트 러너의 관찰 평균입니다. 키·다리 길이·페이스에 따라 자연스러운 케이던스는 다릅니다. 목표는 숫자를 맞추는 것이 아니라 착지 충격을 줄이고 리듬을 안정시키는 것입니다. 현재보다 5~10% 올리는 것을 4~6주 목표로 잡으세요.</p></div>
+        </details>
+        <details>
+          <summary>케이던스를 올리면 무조건 빨라지나요?</summary>
+          <div class="faq-body"><p>같은 보폭에서 케이던스를 올리면 빨라지지만, 실제로는 보폭이 줄어 속도가 그대로일 수 있습니다. 케이던스 훈련의 목적은 속도 향상보다 러닝 이코노미와 충격 분산입니다. 속도를 높이려면 보폭과 근력을 함께 키워야 합니다.</p></div>
+        </details>
+        <details>
+          <summary>보폭이 길면 무조건 나쁜가요?</summary>
+          <div class="faq-body"><p>길다는 것 자체가 나쁜 것은 아닙니다. 문제는 발이 몸 중심보다 멀리 앞에 착지하는 오버스트라이딩입니다. 같은 보폭이라도 엉덩이·햄스트링으로 밀어낸 결과라면 괜찮지만, 정강이를 뻗어 내디디면 제동과 충격이 커집니다.</p></div>
+        </details>
+        <details>
+          <summary>키가 크면 케이던스가 낮아도 되나요?</summary>
+          <div class="faq-body"><p>네. 다리가 길면 1보당 이동 거리가 길어 같은 속도에서 케이던스가 낮게 나옵니다. 키 185cm 러너가 170spm으로 5:30/km를 달리는 것은 자연스러운 일입니다. 키 대비 보폭 비율과 착지 위치를 함께 보세요.</p></div>
+        </details>
+        <details>
+          <summary>케이던스는 어떻게 측정하나요?</summary>
+          <div class="faq-body"><p>GPS 시계의 평균 케이던스 값을 쓰는 것이 가장 편합니다. 없다면 30초 동안 한쪽 발이 땅에 닿는 횟수를 세어 2배로 하고, 다시 2배 해 분당 값을 구합니다. 트레드밀에서는 벨트 속도와 무관하게 측정됩니다.</p></div>
+        </details>
+    </div>
+  </div>
+</section><section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>함께 쓰면 좋은 도구</h2>
+    </div>
+    <div class="related-grid">
+        <a class="related-card" href="../hr-zone/">
+          <span class="rc-icon" aria-hidden="true">❤️</span>
+          <span class="rc-title">심박수 존 계산기</span>
+          <span class="rc-desc">케이던스와 함께 보는 강도</span>
+        </a><a class="related-card" href="../vdot/">
+          <span class="rc-icon" aria-hidden="true">📈</span>
+          <span class="rc-title">VDOT 훈련 존</span>
+          <span class="rc-desc">페이스별 훈련 강도</span>
+        </a><a class="related-card" href="../shoe-life/">
+          <span class="rc-icon" aria-hidden="true">👟</span>
+          <span class="rc-title">러닝화 수명</span>
+          <span class="rc-desc">보폭·착지와 신발 마모</span>
+        </a><a class="related-card" href="../guides/sub4-training/">
+          <span class="rc-icon" aria-hidden="true">📖</span>
+          <span class="rc-title">서브4 12주 로드맵</span>
+          <span class="rc-desc">케이던스와 볼륨을 함께 키우는 법</span>
+        </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand"><span aria-hidden="true">🧰</span> 데일리 툴 허브</div>
+        <p>일상에 꼭 필요한 계산기·플래너를 카테고리별로 모으는 도구 허브입니다. 러닝·마라톤 도구 10종과 가이드 칼럼을 운영 중이며, 모든 계산은 브라우저에서 바로 끝납니다.</p>
+        <nav class="footer-links" aria-label="사이트 정보">
+          <a href="../about/">사이트 소개</a>
+          <a href="../privacy/">개인정보처리방침</a>
+          <a href="../contact/">문의</a>
+          <a href="mailto:eogkr960@naver.com">eogkr960@naver.com</a>
+        </nav>
+      </div>
+      <div>
+        <p><strong>도구 바로가기</strong></p>
+        <nav class="footer-links" aria-label="도구 목록">
+          <a href="../pace/">페이스 계산기</a>
+          <a href="../vdot/">VDOT 훈련 존</a>
+          <a href="../hr-zone/">심박수 존</a>
+          <a href="../cadence/">케이던스·보폭</a>
+          <a href="../weather-pace/">날씨 페이스 보정</a>
+          <a href="../shoe-life/">러닝화 수명</a>
+          <a href="../taper/">테이퍼링·증량</a>
+          <a href="../fuel/">보급 플래너</a>
+          <a href="../split/">스플릿 전략표</a>
+          <a href="../checklist/">준비물 체크리스트</a>
+        </nav>
+        <p><strong>가이드</strong></p>
+        <nav class="footer-links" aria-label="가이드 목록">
+          <a href="../guides/sub4-training/">서브4 12주 훈련 로드맵</a>
+          <a href="../guides/shoe-rotation/">러닝화 로테이션·교체 기준</a>
+          <a href="../guides/taper-carboloading/">테이퍼링·카보로딩 실전</a>
+          <a href="../guides/weather-running/">기온별 페이스·수분 보급</a>
+        </nav>
+      </div>
+    </div>
+    <p class="copyright">© 2026 데일리 툴 허브 · 모든 계산은 사용자의 브라우저에서 실행되며, 입력한 기록은 서버로 전송되지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="../assets/calc.js"></script>
+<script>
+
+(function () {
+  'use strict';
+  var LS = { mode: 'rh-cad-mode', spm: 'rh-cad-spm', height: 'rh-cad-height', m: 'rh-cad-pace-m', s: 'rh-cad-pace-s', stride: 'rh-cad-stride' };
+  function loadNum(key, def) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (raw === null || raw === '') return def;
+      var n = Number(raw);
+      return isFinite(n) ? n : def;
+    } catch (e) { return def; }
+  }
+  function save(key, v) { try { localStorage.setItem(key, String(v)); } catch (e) {} }
+
+  var state = { mode: 'pace', spm: 180, height: 170, m: 5, s: 30, stride: 110 };
+  try {
+    var m = localStorage.getItem(LS.mode);
+    if (m === 'pace' || m === 'stride') state.mode = m;
+  } catch (e) {}
+  state.spm = RH.clamp(loadNum(LS.spm, 180), 120, 240);
+  state.height = RH.clamp(loadNum(LS.height, 170), 130, 210);
+  state.m = RH.clamp(loadNum(LS.m, 5), 2, 15);
+  state.s = RH.clamp(loadNum(LS.s, 30), 0, 59);
+  state.stride = RH.clamp(loadNum(LS.stride, 110), 40, 250);
+
+  var el = {
+    modeBtns: Array.prototype.slice.call(document.querySelectorAll('[data-cadmode]')),
+    fieldPace: document.getElementById('field-pace'),
+    fieldStride: document.getElementById('field-stride'),
+    spm: document.getElementById('spm'),
+    height: document.getElementById('height'),
+    paceM: document.getElementById('pace-m'),
+    paceS: document.getElementById('pace-s'),
+    stride: document.getElementById('stride'),
+    label: document.getElementById('main-label'),
+    value: document.getElementById('main-value'),
+    unit: document.getElementById('main-unit'),
+    sub: document.getElementById('main-sub'),
+    speed: document.getElementById('m-speed'),
+    t10: document.getElementById('m-10k'),
+    half: document.getElementById('m-half'),
+    ratioNote: document.getElementById('ratio-note'),
+    timeBody: document.getElementById('time-body')
+  };
+
+  function ratioText(ratio) {
+    if (!ratio) return '키를 입력하면 키 대비 보폭 비율을 보여 줍니다.';
+    var hint = ratio > 75 ? '오버스트라이딩 가능성이 있습니다. 착지점을 몸 아래로 당겨 보세요.'
+      : ratio < 50 ? '보폭이 짧습니다. 케이던스가 과도하게 높거나 페이스가 느린 구간일 수 있습니다.'
+      : '이지~템포 페이스의 일반적인 범위(50~75%) 안에 있습니다.';
+    return '키 ' + state.height + 'cm 대비 보폭 ' + ratio.toFixed(0) + '%입니다. ' + hint;
+  }
+
+  function render() {
+    el.modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cadmode === state.mode ? 'true' : 'false'); });
+    el.fieldPace.classList.toggle('hidden', state.mode !== 'pace');
+    el.fieldStride.classList.toggle('hidden', state.mode !== 'stride');
+
+    var paceSec = state.m * 60 + state.s;
+    var summary;
+    if (state.mode === 'pace') {
+      summary = RH.cadenceSummary({ spm: state.spm, paceSecPerKm: paceSec, heightCm: state.height });
+      el.label.textContent = '필요 보폭';
+      el.value.firstChild.nodeValue = summary.strideCm > 0 ? String(Math.round(summary.strideCm)) : '--';
+      el.unit.textContent = 'cm';
+    } else {
+      summary = RH.cadenceSummary({ spm: state.spm, strideCm: state.stride, heightCm: state.height });
+      el.label.textContent = '예상 페이스';
+      el.value.firstChild.nodeValue = summary.paceSec > 0 ? RH.formatPace(summary.paceSec) : '--:--';
+      el.unit.textContent = '/km';
+    }
+
+    el.sub.textContent = state.spm + 'spm · ' +
+      (state.mode === 'pace' ? state.m + ':' + RH.pad2(state.s) + '/km' : Math.round(state.stride) + 'cm 보폭') +
+      ' · ' + summary.speedKmh.toFixed(1) + 'km/h';
+    el.speed.innerHTML = summary.speedKmh.toFixed(1) + ' <small>km/h</small>';
+    el.t10.textContent = RH.formatTime(summary.times[0].seconds);
+    el.half.textContent = RH.formatTime(summary.times[1].seconds);
+    el.ratioNote.textContent = ratioText(summary.ratio);
+
+    el.timeBody.innerHTML = summary.times.map(function (t) {
+      return '<tr><td>' + t.label + '</td><td class="num mono">' + RH.formatPace(summary.paceSec) +
+        '</td><td class="num mono">' + RH.formatTime(t.seconds) + '</td></tr>';
+    }).join('');
+
+    el.spm.value = state.spm;
+    el.height.value = state.height;
+    el.paceM.value = state.m;
+    el.paceS.value = state.s;
+    el.stride.value = state.stride;
+  }
+
+  el.modeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.mode = b.dataset.cadmode;
+      save(LS.mode, state.mode);
+      render();
+    });
+  });
+
+  function bindNum(input, key, lo, hi) {
+    input.addEventListener('input', function () {
+      var v = parseInt(input.value, 10);
+      state[key] = isFinite(v) ? RH.clamp(v, lo, hi) : lo;
+      save(LS[key], state[key]);
+      render();
+    });
+    input.addEventListener('blur', function () { input.value = state[key]; });
+  }
+  bindNum(el.spm, 'spm', 120, 240);
+  bindNum(el.height, 'height', 130, 210);
+  bindNum(el.paceM, 'm', 2, 15);
+  bindNum(el.paceS, 's', 0, 59);
+  bindNum(el.stride, 'stride', 40, 250);
+
+  render();
+})();
+
+</script>
+</body>
+</html>

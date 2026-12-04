@@ -1,7 +1,7 @@
 # 데일리 툴 허브 (Daily Tool Hub)
 
 일상에 꼭 필요한 계산기·플래너를 카테고리별로 모으는 정적 도구 허브입니다.
-첫 번째 카테고리로 러닝·마라톤 도구 5종(페이스, VDOT 훈련 존, 보급 플래너, 스플릿 전략표, 준비물 체크리스트)을 운영하고 있습니다.
+첫 번째 카테고리로 러닝·마라톤 도구 10종(페이스, VDOT, 심박수 존, 케이던스, 날씨 보정, 신발 수명, 테이퍼링, 보급, 스플릿, 준비물)과 가이드 칼럼 4편을 운영하고 있습니다.
 폴더 이름은 초기 `running-hub` 그대로이지만, 사이트 브랜드는 `데일리 툴 허브`입니다. 이 폴더의 내용이 그대로
 `https://collegeedang.github.io/` (GitHub Pages 사용자 사이트 루트)에 배포되는 구조입니다.
 
@@ -9,12 +9,22 @@
 
 ```
 running-hub/
-├── index.html            메인 허브 (카테고리 소개, 러닝 도구 5종, 가이드)
+├── index.html            메인 허브 (러닝 도구 10종, 가이드 4편)
 ├── pace/index.html       러닝 페이스 · 마라톤 완주 계산기
 ├── vdot/index.html       VDOT 훈련 페이스 계산기
+├── hr-zone/index.html    심박수 존(HR Zone) 계산기
+├── cadence/index.html    케이던스·보폭·페이스 계산기
+├── weather-pace/index.html 기온·습도 페이스 보정 계산기
+├── shoe-life/index.html  러닝화 수명·교체 주기 계산기
+├── taper/index.html      테이퍼링·10% 증량 플래너
 ├── fuel/index.html       에너지젤 · 수분 보급 플래너
 ├── split/index.html      레이스 스플릿 전략표 생성기
 ├── checklist/index.html  대회 준비물 체크리스트
+├── guides/index.html     가이드 칼럼 목록
+├── guides/sub4-training/index.html      서브4 12주 로드맵
+├── guides/shoe-rotation/index.html      러닝화 로테이션·교체
+├── guides/taper-carboloading/index.html 테이퍼링·카보로딩
+├── guides/weather-running/index.html    기온별 페이스·수분
 ├── about/index.html      사이트 소개 (계산 기준)
 ├── privacy/index.html    개인정보처리방침 (+ AdSense/쿠키 안내)
 ├── contact/index.html    문의 (이메일 eogkr960@naver.com, 보조로 GitHub Issues)
@@ -60,3 +70,8 @@ python3 -m http.server 8000
 - 훈련 존: 이지 59~74%, 마라톤 75~84%, 역치 83~88%, 인터벌 95~100%, 리피티션은 100% 속도의 105~110%
 - 보급: 탄수화물 30~90g/h(지속 시간 기준), 수분 = 체중 × 7ml × 기온 계수, 나트륨 500~600mg/L
 - 스플릿: 네거티브 n% → 전반 페이스 = 평균 × (1 + n/100), 후반 = 평균 × (1 − n/100)
+- 심박수 존: Tanaka HRmax(208 − 0.7×나이), Karvonen = RHR + (HRmax − RHR) × 강도%, %HRmax 병행
+- 케이던스: 보폭(cm) = (60,000 ÷ 페이스초) ÷ spm × 100
+- 날씨: Magnus 이슬점, 기온 15℃ 초과 0.4%/℃ · 이슬점 구간 1~8% 중 큰 값
+- 신발: 유형 기준(700/800/350km) × 체중(0.8~1.1) × 노면(0.9~1.05)
+- 테이퍼링: 3주 75/50/30%, 2주 65/35%, 10% 룰 복리 증량

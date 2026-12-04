@@ -1533,3 +1533,16 @@ table.data tr.is-key td {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- 도구 10종·가이드 카드 정렬 ---------- */
+
+.tool-grid.two-col { grid-template-columns: 1fr; }
+
+@media (min-width: 700px) {
+  .tool-grid.two-col { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1000px) {
+  .tool-grid.two-col { grid-template-columns: repeat(2, 1fr); }
+  .tool-card.wide { grid-column: 1 / -1; }
+}
