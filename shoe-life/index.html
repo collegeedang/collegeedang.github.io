@@ -420,6 +420,9 @@
       el.note.textContent = '주간 주행거리를 입력하면 교체 예상 시점을 계산합니다.';
     }
 
+  }
+
+  function syncInputs() {
     el.weekly.value = state.weekly;
     el.current.value = state.current;
   }
@@ -453,11 +456,12 @@
       save(LS[key], state[key]);
       render();
     });
-    input.addEventListener('blur', function () { input.value = state[key]; });
+    input.addEventListener('blur', function () { syncInputs(); });
   }
   bindNum(el.weekly, 'weekly', 0, 300);
   bindNum(el.current, 'current', 0, 3000);
 
+  syncInputs();
   render();
 })();
 

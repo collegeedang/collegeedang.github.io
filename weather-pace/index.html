@@ -421,6 +421,9 @@
         '</td><td class="num mono">' + deltaText(diff) + '</td></tr>';
     }).join('');
 
+  }
+
+  function syncInputs() {
     el.m.value = state.m;
     el.s.value = state.s;
     el.temp.value = state.temp;
@@ -434,13 +437,14 @@
       save(LS[key === 'hum' ? 'hum' : key], state[key]);
       render();
     });
-    input.addEventListener('blur', function () { input.value = state[key]; });
+    input.addEventListener('blur', function () { syncInputs(); });
   }
   bindNum(el.m, 'm', 2, 12);
   bindNum(el.s, 's', 0, 59);
   bindNum(el.temp, 'temp', -20, 45);
   bindNum(el.hum, 'hum', 10, 100);
 
+  syncInputs();
   renderPresets();
   render();
 })();

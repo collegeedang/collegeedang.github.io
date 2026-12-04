@@ -460,6 +460,9 @@
       }).join('');
     }
 
+  }
+
+  function syncInputs() {
     el.age.value = state.age;
     el.hrmax.value = state.hrmax;
     el.rhr.value = state.rhr;
@@ -481,13 +484,14 @@
       save(LS[key === 'hrmax' ? 'max' : key], state[key]);
       render();
     });
-    input.addEventListener('blur', function () { input.value = state[key]; });
+    input.addEventListener('blur', function () { syncInputs(); });
   }
   bindNum(el.age, 'age', 10, 90);
   bindNum(el.hrmax, 'hrmax', 120, 230);
   bindNum(el.rhr, 'rhr', 30, 120);
   bindNum(el.rhr2, 'rhr', 30, 120);
 
+  syncInputs();
   render();
 })();
 

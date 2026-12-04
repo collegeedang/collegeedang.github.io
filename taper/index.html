@@ -511,6 +511,9 @@
 
     if (state.tab === 'taper') renderTaper(); else renderBuild();
 
+  }
+
+  function syncInputs() {
     el.raceDate.value = state.raceDate;
     el.peak.value = state.peak;
     el.current.value = state.current;
@@ -551,11 +554,12 @@
       save(LS[key], state[key]);
       render();
     });
-    input.addEventListener('blur', function () { input.value = state[key]; });
+    input.addEventListener('blur', function () { syncInputs(); });
   }
   bindNum(el.peak, 'peak', 10, 250);
   bindNum(el.current, 'current', 5, 150);
 
+  syncInputs();
   render();
 })();
 
