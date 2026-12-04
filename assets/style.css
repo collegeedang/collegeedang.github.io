@@ -395,7 +395,7 @@ strong { color: var(--text-strong); font-weight: 700; }
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 12px;
-  max-width: 720px;
+  max-width: 920px;
   margin: 0;
 }
 
