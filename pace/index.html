@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>러닝 페이스 계산기 · 마라톤 완주 시간·구간 스플릿 | 데일리 툴 허브</title>
+<meta name="description" content="5K·10K·하프·풀코스 목표 기록으로 km당 페이스, 마일 페이스, 5km 구간 통과 시간을 바로 계산합니다. 페이스에서 완주 시간을 역산하고 훈련 존까지 확인하세요.">
+<meta name="keywords" content="러닝 페이스 계산기, 마라톤 완주 시간, 페이스 계산, 10K 페이스, 하프 마라톤, 서브3, 스플릿">
+<meta name="theme-color" content="#0f9d6b">
+<link rel="canonical" href="https://collegeedang.github.io/pace/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리 툴 허브">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="러닝 페이스 계산기 · 마라톤 완주 시간 계산">
+<meta property="og:description" content="목표 기록에 맞는 km당 페이스와 구간 스플릿을 바로 계산합니다. 5K·10K·하프·풀코스 지원.">
+<meta property="og:url" content="https://collegeedang.github.io/pace/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="러닝 페이스 계산기 · 마라톤 완주 시간">
+<meta name="twitter:description" content="목표 기록에 맞는 km당 페이스와 구간 스플릿을 바로 계산합니다.">
+<script src="../assets/site.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "러닝 페이스 · 마라톤 완주 계산기",
+  "url": "https://collegeedang.github.io/pace/",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko-KR",
+  "description": "목표 완주 기록으로 km당 페이스와 구간별 통과 시간을 계산하는 무료 러닝 페이스 계산기",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "isPartOf": { "@type": "WebSite", "name": "데일리 툴 허브", "url": "https://collegeedang.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "풀코스 4시간 목표라면 km당 페이스는 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "4시간은 14,400초이고 42.195km로 나누면 km당 341.3초, 즉 5분 41초입니다. 이 페이스로 5km를 28분 26초, 하프 지점(21.0975km)을 2시간 0분 0초에 통과해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "러닝 시계의 페이스와 계산기 페이스가 다른 이유는 무엇인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "GPS 거리 오차와 정지 시간 때문입니다. 대회 코스는 42.195km로 측정되지만 GPS는 42.4~42.6km까지 기록되기도 하고, 보급소에서 멈춘 시간도 시계에는 포함됩니다. 계산기는 코스 거리와 순수 이동 시간을 기준으로 하므로 시계보다 조금 빠르게 보이는 것이 정상입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "트레드밀에서는 페이스 계산기를 어떻게 쓰나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "트레드밀은 km/h 단위로 속도를 표시합니다. 계산기가 보여 주는 평균 속도(예: 12.0km/h)를 그대로 트레드밀에 맞추면 같은 페이스가 됩니다. 실내는 바람 저항이 없어 같은 속도가 야외보다 조금 쉽게 느껴질 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "오르내리막이 있는 코스는 어떻게 보정하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "오르막 1%당 페이스가 약 2~4% 느려지고 내리막에서는 그만큼 빨라지지만 내리막의 이득은 오르막 손실보다 작습니다. 코스가 구릉지라면 목표 페이스에 1~3%의 여유를 두고, 평지 구간에서 그만큼을 회복하는 계획을 세우세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "5K 기록으로 하프나 풀코스 기록을 예상해도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "가능하지만 거리가 길수록 오차가 커집니다. 리겔(Riegel) 공식은 t2 = t1 × (d2/d1)^1.06으로 예상 기록을 계산하며, 지구력이 아직 길지 않은 러너는 이 값보다 느리게 나오는 경우가 많습니다. 정확도가 필요하다면 최근에 실제로 뛴 가장 긴 기록을 기준으로 삼으세요." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">🧰</span>
+      <span class="brand-text">데일리 툴 허브<small>Daily Tool Hub</small></span>
+    </a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="../">홈</a>
+      <a href="../#tools">도구</a>
+      <a href="../about/">소개</a>
+      <a href="../contact/">문의</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 전환">🌙</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-head">
+    <div class="container">
+      <ol class="breadcrumb">
+        <li><a href="../">홈</a></li>
+        <li>페이스 계산기</li>
+      </ol>
+      <h1>러닝 페이스 · 마라톤 완주 계산기</h1>
+      <p class="lede">
+        목표 완주 기록을 넣으면 km당 평균 페이스와 구간별 통과 시간이 나옵니다.
+        반대로 페이스를 넣어 완주 시간을 역산할 수도 있습니다. 5K부터 풀코스까지, 이븐 페이스 기준으로 계산합니다.
+      </p>
+      <div class="meta-row">
+        <span class="tag">5K · 10K · 하프 · 풀코스</span>
+        <span class="tag">구간 스플릿</span>
+        <span class="tag">훈련 존 참고</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:26px">
+    <div class="container">
+      <div class="calc-layout">
+
+        <!-- 입력 -->
+        <div class="card">
+          <div class="field">
+            <div class="label">계산 방향 <span class="hint">탭을 눌러 전환</span></div>
+            <div class="seg" role="group" aria-label="계산 방향">
+              <button type="button" id="mode-goal" aria-pressed="true">목표 기록 → 페이스</button>
+              <button type="button" id="mode-pace" aria-pressed="false">페이스 → 완주 시간</button>
+            </div>
+          </div>
+
+          <div id="panel-goal">
+            <div class="field">
+              <div class="label">거리</div>
+              <div class="seg" role="group" aria-label="거리 선택">
+                <button type="button" data-km-key="5k">5K</button>
+                <button type="button" data-km-key="10k">10K</button>
+                <button type="button" data-km-key="half">하프 21.1K</button>
+                <button type="button" data-km-key="full">풀코스 42.2K</button>
+                <button type="button" data-km-key="custom">직접 입력</button>
+              </div>
+              <div class="custom-row" id="custom-row">
+                <div class="num-box small">
+                  <input type="number" id="custom-km" inputmode="decimal" step="0.1" min="0.1" max="300" value="15" aria-label="직접 입력 거리(km)">
+                  <span>km</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="label">목표 완주 기록 <span class="hint">시 · 분 · 초</span></div>
+              <div class="num-grid">
+                <div class="num-box">
+                  <input type="number" id="goal-h" inputmode="numeric" min="0" max="23" step="1" value="0" aria-label="목표 시간(시)">
+                  <span>시간</span>
+                </div>
+                <div class="num-box">
+                  <input type="number" id="goal-m" inputmode="numeric" min="0" max="59" step="1" value="50" aria-label="목표 시간(분)">
+                  <span>분</span>
+                </div>
+                <div class="num-box">
+                  <input type="number" id="goal-s" inputmode="numeric" min="0" max="59" step="1" value="0" aria-label="목표 시간(초)">
+                  <span>초</span>
+                </div>
+              </div>
+              <div class="quick-row" id="preset-row"></div>
+              <p class="field-note">최근에 실제로 뛴 기록이나 이번 대회 목표 기록을 넣어 보세요. 기록이 없으면 아래 프리셋으로 시작할 수 있습니다.</p>
+            </div>
+          </div>
+
+          <div id="panel-pace" class="hidden">
+            <div class="field">
+              <div class="label">목표 페이스 <span class="hint">1km당</span></div>
+              <div class="num-grid two">
+                <div class="num-box">
+                  <input type="number" id="pace-m" inputmode="numeric" min="1" max="20" step="1" value="5" aria-label="페이스(분)">
+                  <span>분</span>
+                </div>
+                <div class="num-box">
+                  <input type="number" id="pace-s" inputmode="numeric" min="0" max="59" step="1" value="0" aria-label="페이스(초)">
+                  <span>초</span>
+                </div>
+              </div>
+              <div class="quick-row">
+                <button type="button" data-adj="-10">-10초</button>
+                <button type="button" data-adj="-5">-5초</button>
+                <button type="button" data-adj="5">+5초</button>
+                <button type="button" data-adj="10">+10초</button>
+                <button type="button" data-set="4:00">4:00</button>
+                <button type="button" data-set="4:30">4:30</button>
+                <button type="button" data-set="5:00">5:00</button>
+                <button type="button" data-set="5:30">5:30</button>
+                <button type="button" data-set="6:00">6:00</button>
+              </div>
+              <p class="field-note">평소 훈련 페이스를 넣으면 5K·10K·하프·풀코스 예상 기록을 한 번에 볼 수 있습니다.</p>
+            </div>
+          </div>
+
+          <div class="callout" style="margin-top:6px">
+            <strong>이븐 페이스 기준</strong>으로 계산합니다. 대회에서 전반을 조금 느리게, 후반을 조금 빠르게 달리는 계획은
+            <a href="../split/">스플릿 전략표</a>에서 만들 수 있습니다.
+          </div>
+        </div>
+
+        <!-- 결과 -->
+        <div>
+          <div class="card" aria-live="polite">
+            <div class="result-hero">
+              <div class="result-label" id="res-label">필요 평균 페이스</div>
+              <div class="result-value" id="res-value">5:00<span class="unit" id="res-unit">/km</span></div>
+              <div class="result-sub" id="res-sub">10K · 50:00 기준</div>
+            </div>
+            <div class="metric-grid three">
+              <div class="metric">
+                <div class="m-label" id="m1-label">마일 페이스</div>
+                <div class="m-val" id="m1">8:03</div>
+              </div>
+              <div class="metric">
+                <div class="m-label" id="m2-label">평균 속도</div>
+                <div class="m-val" id="m2">12.0</div>
+              </div>
+              <div class="metric">
+                <div class="m-label" id="m3-label">VDOT</div>
+                <div class="m-val" id="m3">47</div>
+              </div>
+            </div>
+            <div class="btn-row mt-16">
+              <button class="btn ghost small" type="button" id="copy-btn">결과 복사</button>
+            </div>
+            <p class="field-note" id="copy-status" aria-live="polite"></p>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">
+              <span id="table-title">구간별 통과 시간</span>
+              <small id="table-sub">이븐 페이스 기준</small>
+            </h2>
+            <div class="table-wrap">
+              <table class="data">
+                <thead id="table-head"></thead>
+                <tbody id="table-body"></tbody>
+              </table>
+            </div>
+            <p class="field-note" id="table-note">대회 코스는 42.195km로 측정되지만 GPS 시계는 42.4km 이상을 기록하기도 합니다. 표의 누적 시간은 코스 기준입니다.</p>
+          </div>
+
+          <div class="card" id="zone-card">
+            <h2 class="card-title">
+              <span>이 기록의 훈련 존</span>
+              <small id="zone-sub">VDOT 기준</small>
+            </h2>
+            <div class="zone-list" id="zone-list"></div>
+            <p class="field-note">
+              잭 대니얼스의 VDOT 모델을 근사한 값입니다. 같은 기록이라도 훈련 상태에 따라 실제 적정 페이스는 달라질 수 있으니
+              <a href="../vdot/">VDOT 계산기</a>에서 존별 설명과 활용법을 함께 확인하세요.
+            </p>
+          </div>
+
+          <div class="card hidden" id="vdot-cta">
+            <h2 class="card-title">훈련 페이스가 필요하신가요?</h2>
+            <p class="muted" style="margin-bottom:14px">
+              훈련 존은 ‘최근 기록’에서 출발합니다. 5K·10K·하프·풀코스 기록을 넣고 VDOT을 구하면 이지·마라톤·역치·인터벌·리피티션
+              다섯 구간의 페이스를 정확히 확인할 수 있습니다.
+            </p>
+            <a class="btn secondary small" href="../vdot/">VDOT 계산기로 이동</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="prose">
+        <h2>이븐 페이스 계산 원리</h2>
+        <p>
+          페이스 계산은 어렵지 않습니다. 목표 기록을 초로 바꾸고 거리로 나누면 끝입니다.
+          식으로 쓰면 <strong>페이스(초/km) = 완주 기록(초) ÷ 거리(km)</strong>이고, 다시 분·초로 바꾸면 우리가 쓰는
+          ‘5분 41초’ 같은 숫자가 됩니다.
+        </p>
+        <div class="callout">
+          <strong>예시 · 풀코스 3시간 30분</strong><br>
+          3시간 30분 = 12,600초 → 12,600 ÷ 42.195 = 298.6초 → <strong>4분 59초/km</strong><br>
+          5km마다 24분 53초, 10km 49분 46초, 하프 지점(21.0975km) 1시간 45분 00초에 통과하는 계산입니다.
+        </div>
+        <p>
+          누적 시간은 페이스에 거리를 곱해서 구합니다. 그래서 표의 숫자는 항상
+          <strong>페이스 × 거리</strong>라는 같은 규칙을 따릅니다. 다만 실제 대회에서는 보급소에서 멈추거나
+          줄을 서는 시간, 코스의 좁은 구간, 화장실 정지 시간이 더해집니다. 4시간 목표에서 정지 시간이 3분이면
+          실제 기록은 4시간 3분이 됩니다. 목표가 딱 맞아떨어져야 하는 기록이라면 정지 시간만큼 페이스를 조금 당겨 잡으세요.
+        </p>
+        <h3>계산기 숫자와 시계 숫자가 다른 이유</h3>
+        <p>
+          대회 코스는 국제육상경기연맹 기준으로 최단 경로를 따라 42.195km로 측정됩니다. 반면 GPS 시계는 실제로 달린
+          경로를 재기 때문에 차선을 피하거나 보급소를 들락날락하면 42.4~42.6km가 찍히기 쉽습니다.
+          코스 거리 대비 1%만 길어져도 5분 페이스는 5분 3초로 보입니다. 시계가 보여 주는 페이스가 계산기보다
+          2~4초 느린 것은 오차가 아니라 정상입니다.
+        </p>
+        <p>
+          트레드밀은 더 단순합니다. 계산기의 <strong>평균 속도(km/h)</strong>를 그대로 기계에 맞추면 됩니다.
+          예를 들어 5분 페이스는 12.0km/h입니다. 다만 실내는 바람 저항이 없어 같은 속도가 조금 쉽게 느껴지므로,
+          대회 대비 훈련이라면 0.5~1% 정도 경사를 주는 것도 방법입니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="prose">
+        <h2>거리별 목표 페이스 설정 팁</h2>
+        <p>
+          목표 기록은 ‘희망’이 아니라 ‘현재 체력에서 가능한 범위’로 잡아야 대회에서 무너지지 않습니다.
+          아래 표는 자주 쓰는 목표 기록을 페이스로 바꾼 것이고, 그 아래에는 거리별로 목표를 정할 때의 기준을 정리했습니다.
+        </p>
+
+        <div class="table-wrap" style="margin:18px 0 26px">
+          <table class="data">
+            <caption>목표 기록별 필요 페이스 (이븐 페이스 기준)</caption>
+            <thead>
+              <tr><th>종목</th><th>목표 기록</th><th class="num">페이스</th><th class="num">5km 구간</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>5K</td><td class="mono">20:00</td><td class="num mono">4:00</td><td class="num mono">20:00</td></tr>
+              <tr><td>5K</td><td class="mono">25:00</td><td class="num mono">5:00</td><td class="num mono">25:00</td></tr>
+              <tr><td>5K</td><td class="mono">30:00</td><td class="num mono">6:00</td><td class="num mono">30:00</td></tr>
+              <tr><td>10K</td><td class="mono">40:00</td><td class="num mono">4:00</td><td class="num mono">20:00</td></tr>
+              <tr><td>10K</td><td class="mono">45:00</td><td class="num mono">4:30</td><td class="num mono">22:30</td></tr>
+              <tr><td>10K</td><td class="mono">50:00</td><td class="num mono">5:00</td><td class="num mono">25:00</td></tr>
+              <tr><td>10K</td><td class="mono">60:00</td><td class="num mono">6:00</td><td class="num mono">30:00</td></tr>
+              <tr><td>하프</td><td class="mono">1:30:00</td><td class="num mono">4:16</td><td class="num mono">21:20</td></tr>
+              <tr><td>하프</td><td class="mono">1:45:00</td><td class="num mono">4:59</td><td class="num mono">24:53</td></tr>
+              <tr><td>하프</td><td class="mono">2:00:00</td><td class="num mono">5:41</td><td class="num mono">28:26</td></tr>
+              <tr><td>하프</td><td class="mono">2:15:00</td><td class="num mono">6:24</td><td class="num mono">32:00</td></tr>
+              <tr><td>풀코스</td><td class="mono">3:00:00</td><td class="num mono">4:16</td><td class="num mono">21:20</td></tr>
+              <tr><td>풀코스</td><td class="mono">3:15:00</td><td class="num mono">4:37</td><td class="num mono">23:06</td></tr>
+              <tr><td>풀코스</td><td class="mono">3:30:00</td><td class="num mono">4:59</td><td class="num mono">24:53</td></tr>
+              <tr><td>풀코스</td><td class="mono">3:45:00</td><td class="num mono">5:20</td><td class="num mono">26:40</td></tr>
+              <tr><td>풀코스</td><td class="mono">4:00:00</td><td class="num mono">5:41</td><td class="num mono">28:26</td></tr>
+              <tr><td>풀코스</td><td class="mono">4:30:00</td><td class="num mono">6:24</td><td class="num mono">32:00</td></tr>
+              <tr><td>풀코스</td><td class="mono">5:00:00</td><td class="num mono">7:07</td><td class="num mono">35:33</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>5K · 10K: 짧을수록 ‘출발’이 함정입니다</h3>
+        <p>
+          5K와 10K는 기록을 노리기 좋은 거리지만, 스타트 직후의 들뜸 때문에 첫 1km가 목표보다 10~15초 빨라지기 쉽습니다.
+          첫 1km는 목표 페이스보다 5~8초 느리게 들어가고, 중반에 리듬을 잡은 뒤 마지막 2km에서 밀어붙이는 편이
+          결과가 좋습니다. 10K 목표는 최근 5K 기록의 페이스에 <strong>12~18초/km를 더한 값</strong>에서 시작해 보세요.
+        </p>
+
+        <h3>하프: 10K 기록에서 한 단계 내려오기</h3>
+        <p>
+          하프마라톤은 10K 페이스에 <strong>10~15초/km를 더한</strong> 속도가 현실적인 출발점입니다. 기록으로 환산하면
+          대략 10K 기록 × 2.1에 3~6분을 더한 값입니다. 예를 들어 10K 45분 러너의 하프 목표는 대략 1시간 37분 30초~1시간 40분 30초가 됩니다.
+          훈련량이 충분하다면 이 범위의 앞쪽, 부족하다면 뒤쪽을 잡으세요.
+        </p>
+
+        <h3>풀코스: 하프 기록 × 2 + 여유</h3>
+        <p>
+          풀코스는 하프 기록 × 2에 <strong>8~15분</strong>을 더하는 것이 경험자 기준입니다. 첫 풀코스라면 15~25분을 더 잡으세요.
+          페이스로 보면 하프 페이스보다 20~30초 느린 셈입니다. ‘서브3’처럼 벽이 있는 목표는 최근 하프 1시간 25분 이내,
+          주 60km 이상의 훈련이 받쳐 줄 때 현실성이 생깁니다. 목표가 있다면
+          <a href="../vdot/">VDOT 계산기</a>에서 같은 VDOT으로 풀코스 예상 기록이 얼마인지 먼저 확인해 보세요.
+        </p>
+
+        <div class="callout warn">
+          <strong>날씨는 페이스에 반영하세요.</strong> 기온이 10℃를 넘어가면 같은 노력으로도 페이스가 느려집니다.
+          20℃ 이상에서는 2~3%, 25℃ 이상에서는 4~6% 정도 여유를 두는 것이 안전합니다. 추운 날은 반대로 몸이 풀리기까지
+          첫 2~3km가 느리게 나오는 것이 정상입니다.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">FAQ</span>
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>풀코스 4시간 목표라면 km당 페이스는 얼마인가요?</summary>
+          <div class="faq-body">
+            <p>4시간은 14,400초이고, 42.195km로 나누면 km당 341.3초 — <strong>5분 41초</strong>입니다.
+              이 페이스라면 5km를 28분 26초, 10km를 56분 53초, 하프 지점을 2시간 0분 0초에 통과하게 됩니다.
+              위 계산기에서 거리를 풀코스로 고르고 4:00:00을 넣으면 전체 구간 표가 바로 나옵니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>러닝 시계의 페이스와 계산기 페이스가 다른 이유는 무엇인가요?</summary>
+          <div class="faq-body">
+            <p>GPS 거리 오차와 정지 시간 때문입니다. 대회 코스는 42.195km로 측정되지만 GPS는 42.4~42.6km까지 기록되기도 하고,
+              보급소에서 멈춘 시간도 시계에는 포함됩니다. 계산기는 코스 거리와 순수 이동 시간을 기준으로 하므로
+              시계보다 조금 빠르게 보이는 것이 정상입니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>트레드밀에서는 페이스 계산기를 어떻게 쓰나요?</summary>
+          <div class="faq-body">
+            <p>트레드밀은 km/h 단위로 속도를 표시합니다. 계산기가 보여 주는 평균 속도(예: 12.0km/h)를 그대로 맞추면 같은 페이스입니다.
+              실내는 바람 저항이 없어 같은 속도가 조금 쉽게 느껴질 수 있으니, 대회 대비 훈련이라면 경사를 0.5~1% 주는 것도 좋습니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>오르내리막이 있는 코스는 어떻게 보정하나요?</summary>
+          <div class="faq-body">
+            <p>오르막 1%당 페이스가 약 2~4% 느려지고 내리막에서는 그만큼 빨라지지만, 내리막의 이득은 오르막의 손실보다 작습니다.
+              코스가 구릉지라면 목표 페이스에 1~3%의 여유를 두고, 평지 구간에서 그만큼을 회복하는 계획을 세우세요.
+              구간별 전략은 <a href="../split/">스플릿 전략표</a>로 만들 수 있습니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>5K 기록으로 하프나 풀코스 기록을 예상해도 되나요?</summary>
+          <div class="faq-body">
+            <p>가능하지만 거리가 길수록 오차가 커집니다. 리겔(Riegel) 공식은 t2 = t1 × (d2/d1)^1.06으로 예상 기록을 계산하며,
+              지구력이 아직 길지 않은 러너는 이 값보다 느리게 나오는 경우가 많습니다. 정확도가 필요하다면 최근에 실제로 뛴
+              가장 긴 기록을 기준으로 삼으세요. VDOT 계산기는 이 환산을 거리별로 보여 줍니다.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>함께 쓰면 좋은 도구</h2>
+      </div>
+      <div class="related-grid">
+        <a class="related-card" href="../vdot/">
+          <span class="rc-icon" aria-hidden="true">📈</span>
+          <span class="rc-title">VDOT 훈련 존</span>
+          <span class="rc-desc">최근 기록으로 다섯 구간 페이스</span>
+        </a>
+        <a class="related-card" href="../split/">
+          <span class="rc-icon" aria-hidden="true">📋</span>
+          <span class="rc-title">스플릿 전략표</span>
+          <span class="rc-desc">네거티브 스플릿 구간 표</span>
+        </a>
+        <a class="related-card" href="../fuel/">
+          <span class="rc-icon" aria-hidden="true">🍌</span>
+          <span class="rc-title">보급 플래너</span>
+          <span class="rc-desc">젤 개수와 수분 타이밍</span>
+        </a>
+        <a class="related-card" href="../checklist/">
+          <span class="rc-icon" aria-hidden="true">🎒</span>
+          <span class="rc-title">준비물 체크리스트</span>
+          <span class="rc-desc">종목·계절별 대회 준비물</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand"><span aria-hidden="true">🧰</span> 데일리 툴 허브</div>
+        <p>일상에 꼭 필요한 계산기·플래너를 카테고리별로 모으는 도구 허브입니다. 첫 카테고리인 러닝·마라톤 도구 5종을 운영 중이며, 모든 계산은 브라우저에서 바로 끝납니다.</p>
+        <nav class="footer-links" aria-label="사이트 정보">
+          <a href="../about/">사이트 소개</a>
+          <a href="../privacy/">개인정보처리방침</a>
+          <a href="../contact/">문의</a>
+          <a href="mailto:eogkr960@naver.com">eogkr960@naver.com</a>
+        </nav>
+      </div>
+      <div>
+        <p><strong>도구 바로가기</strong></p>
+        <nav class="footer-links" aria-label="도구 목록">
+          <a href="../pace/">페이스 계산기</a>
+          <a href="../vdot/">VDOT 훈련 존</a>
+          <a href="../fuel/">보급 플래너</a>
+          <a href="../split/">스플릿 전략표</a>
+          <a href="../checklist/">준비물 체크리스트</a>
+        </nav>
+      </div>
+    </div>
+    <p class="copyright">© 2026 데일리 툴 허브 · 모든 계산은 사용자의 브라우저에서 실행되며, 입력한 기록은 서버로 전송되지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="../assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var DIST = RH.DISTANCES;
+  var LS = {
+    mode: 'rh-pace-mode',
+    dist: 'rh-pace-dist',
+    custom: 'rh-pace-custom',
+    h: 'rh-pace-h',
+    m: 'rh-pace-m',
+    s: 'rh-pace-s',
+    pm: 'rh-pace-pm',
+    ps: 'rh-pace-ps'
+  };
+
+  function loadNum(key, def) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (raw === null || raw === '') return def;
+      var n = Number(raw);
+      return isFinite(n) ? n : def;
+    } catch (e) { return def; }
+  }
+
+  function save(key, value) {
+    try { localStorage.setItem(key, String(value)); } catch (e) { /* 무시 */ }
+  }
+
+  var state = {
+    mode: 'goal',
+    distKey: '10k',
+    customKm: 15,
+    h: 0, m: 50, s: 0,
+    pm: 5, ps: 0
+  };
+
+  try {
+    var savedMode = localStorage.getItem(LS.mode);
+    if (savedMode === 'goal' || savedMode === 'pace') state.mode = savedMode;
+    var savedDist = localStorage.getItem(LS.dist);
+    if (savedDist && (DIST[savedDist] || savedDist === 'custom')) state.distKey = savedDist;
+  } catch (e) { /* 무시 */ }
+
+  state.customKm = RH.clamp(loadNum(LS.custom, 15), 0.1, 300);
+  state.h = RH.clamp(loadNum(LS.h, 0), 0, 23);
+  state.m = RH.clamp(loadNum(LS.m, 50), 0, 59);
+  state.s = RH.clamp(loadNum(LS.s, 0), 0, 59);
+  state.pm = RH.clamp(loadNum(LS.pm, 5), 1, 20);
+  state.ps = RH.clamp(loadNum(LS.ps, 0), 0, 59);
+
+  var el = {
+    modeGoal: document.getElementById('mode-goal'),
+    modePace: document.getElementById('mode-pace'),
+    panelGoal: document.getElementById('panel-goal'),
+    panelPace: document.getElementById('panel-pace'),
+    distButtons: Array.prototype.slice.call(document.querySelectorAll('[data-km-key]')),
+    customRow: document.getElementById('custom-row'),
+    customKm: document.getElementById('custom-km'),
+    goalH: document.getElementById('goal-h'),
+    goalM: document.getElementById('goal-m'),
+    goalS: document.getElementById('goal-s'),
+    presetRow: document.getElementById('preset-row'),
+    paceM: document.getElementById('pace-m'),
+    paceS: document.getElementById('pace-s'),
+    resLabel: document.getElementById('res-label'),
+    resValue: document.getElementById('res-value'),
+    resUnit: document.getElementById('res-unit'),
+    resSub: document.getElementById('res-sub'),
+    m1Label: document.getElementById('m1-label'),
+    m2Label: document.getElementById('m2-label'),
+    m3Label: document.getElementById('m3-label'),
+    m1: document.getElementById('m1'),
+    m2: document.getElementById('m2'),
+    m3: document.getElementById('m3'),
+    tableTitle: document.getElementById('table-title'),
+    tableSub: document.getElementById('table-sub'),
+    tableHead: document.getElementById('table-head'),
+    tableBody: document.getElementById('table-body'),
+    tableNote: document.getElementById('table-note'),
+    zoneCard: document.getElementById('zone-card'),
+    zoneSub: document.getElementById('zone-sub'),
+    zoneList: document.getElementById('zone-list'),
+    vdotCta: document.getElementById('vdot-cta'),
+    copyBtn: document.getElementById('copy-btn'),
+    copyStatus: document.getElementById('copy-status')
+  };
+
+  var PRESETS = {
+    '5k': [
+      { label: '20:00', h: 0, m: 20, s: 0 },
+      { label: '25:00', h: 0, m: 25, s: 0 },
+      { label: '30:00', h: 0, m: 30, s: 0 }
+    ],
+    '10k': [
+      { label: '40:00', h: 0, m: 40, s: 0 },
+      { label: '45:00', h: 0, m: 45, s: 0 },
+      { label: '50:00', h: 0, m: 50, s: 0 },
+      { label: '60:00', h: 1, m: 0, s: 0 }
+    ],
+    'half': [
+      { label: '1:30:00', h: 1, m: 30, s: 0 },
+      { label: '1:45:00', h: 1, m: 45, s: 0 },
+      { label: '2:00:00', h: 2, m: 0, s: 0 },
+      { label: '2:15:00', h: 2, m: 15, s: 0 }
+    ],
+    'full': [
+      { label: 'Sub-3', h: 3, m: 0, s: 0 },
+      { label: '3:30:00', h: 3, m: 30, s: 0 },
+      { label: 'Sub-4', h: 4, m: 0, s: 0 },
+      { label: '4:30:00', h: 4, m: 30, s: 0 },
+      { label: '5:00:00', h: 5, m: 0, s: 0 }
+    ],
+    'custom': []
+  };
+
+  function selectedKm() {
+    if (state.distKey === 'custom') return state.customKm;
+    return DIST[state.distKey] ? DIST[state.distKey].km : 10;
+  }
+
+  function distanceLabel(km) {
+    if (state.distKey === 'custom') return km.toFixed(1).replace(/\.0$/, '') + 'K';
+    return DIST[state.distKey].label;
+  }
+
+  function totalGoalSec() {
+    return RH.hmsToSec(state.h, state.m, state.s);
+  }
+
+  // 거리를 바꿨을 때 터무니없는 시간이 남지 않도록 보정
+  function normalizeTime() {
+    var cur = RH.hmsToSec(state.h, state.m, state.s);
+    var fixed = RH.secToHms(RH.adjustTimeForDistance(state.distKey, cur));
+    state.h = fixed.h;
+    state.m = fixed.m;
+    state.s = fixed.s;
+    save(LS.h, state.h);
+    save(LS.m, state.m);
+    save(LS.s, state.s);
+  }
+
+  function renderPresets() {
+    var list = PRESETS[state.distKey] || [];
+    el.presetRow.innerHTML = '';
+    list.forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = p.label;
+      b.addEventListener('click', function () {
+        state.h = p.h; state.m = p.m; state.s = p.s;
+        el.goalH.value = p.h; el.goalM.value = p.m; el.goalS.value = p.s;
+        save(LS.h, p.h); save(LS.m, p.m); save(LS.s, p.s);
+        render();
+      });
+      el.presetRow.appendChild(b);
+    });
+  }
+
+  function syncInputs() {
+    el.distButtons.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.kmKey === state.distKey ? 'true' : 'false');
+    });
+    el.customRow.classList.toggle('show', state.distKey === 'custom');
+    el.customKm.value = state.customKm;
+    el.goalH.value = state.h;
+    el.goalM.value = state.m;
+    el.goalS.value = state.s;
+    el.paceM.value = state.pm;
+    el.paceS.value = state.ps;
+
+    var isGoal = state.mode === 'goal';
+    el.modeGoal.setAttribute('aria-pressed', isGoal ? 'true' : 'false');
+    el.modePace.setAttribute('aria-pressed', isGoal ? 'false' : 'true');
+    el.panelGoal.classList.toggle('hidden', !isGoal);
+    el.panelPace.classList.toggle('hidden', isGoal);
+    el.zoneCard.classList.toggle('hidden', !isGoal);
+    el.vdotCta.classList.toggle('hidden', isGoal);
+  }
+
+  function goalSplits(km) {
+    var points = [];
+    if (km <= 5.5) {
+      for (var d = 1; d < km - 0.01; d += 1) points.push({ km: d, label: d + 'K' });
+    } else if (km <= 12) {
+      [1, 3, 5, 7, 10].forEach(function (d) { if (d < km - 0.01) points.push({ km: d, label: d + 'K' }); });
+    } else if (km <= 25) {
+      [5, 10, 15, 20].forEach(function (d) { if (d < km - 0.01) points.push({ km: d, label: d + 'K' }); });
+    } else {
+      [5, 10, 15, 20, 25, 30, 35, 40].forEach(function (d) {
+        if (d < km - 0.01) points.push({ km: d, label: d + 'K' });
+      });
+      if (km > 21.5) points.push({ km: 21.0975, label: '하프 21.1K' });
+    }
+    points.sort(function (a, b) { return a.km - b.km; });
+    if (state.distKey === 'half') points.push({ km: km, label: '완주 21.1K', total: true });
+    else if (state.distKey === 'full') points.push({ km: km, label: '완주 42.2K', total: true });
+    else points.push({ km: km, label: '완주 (' + km.toFixed(1).replace(/\.0$/, '') + 'K)', total: true });
+    return points;
+  }
+
+  function renderGoal() {
+    var km = selectedKm();
+    var totalSec = totalGoalSec();
+    var pace = totalSec > 0 && km > 0 ? totalSec / km : 0;
+    var vdot = totalSec > 0 ? RH.vdotFromRace(km * 1000, totalSec) : 0;
+    var distName = distanceLabel(km);
+
+    el.resLabel.textContent = '필요 평균 페이스';
+    el.resValue.firstChild.nodeValue = RH.formatPace(pace);
+    el.resUnit.textContent = '/km';
+    el.resSub.textContent = distName + ' · ' + RH.formatTime(totalSec) + ' 목표';
+
+    el.m1Label.textContent = '마일 페이스';
+    el.m2Label.textContent = '평균 속도';
+    el.m3Label.textContent = 'VDOT';
+    el.m1.textContent = pace > 0 ? RH.formatPace(RH.toMilePace(pace)) : '--:--';
+    el.m1.insertAdjacentHTML('beforeend', ' <small>/mi</small>');
+    el.m2.innerHTML = pace > 0 ? RH.toKmh(pace).toFixed(1) + ' <small>km/h</small>' : '--';
+    el.m3.innerHTML = vdot > 0 ? Math.round(vdot) : '--';
+    el.m3.insertAdjacentHTML('beforeend', ' <small>VDOT</small>');
+
+    el.tableTitle.textContent = '구간별 통과 시간';
+    el.tableSub.textContent = distName + ' · 이븐 페이스';
+    el.tableHead.innerHTML = '<tr><th>구간</th><th class="num">페이스</th><th class="num">누적 시간</th></tr>';
+    el.tableBody.innerHTML = goalSplits(km).map(function (p) {
+      var cls = p.total ? ' class="total"' : '';
+      return '<tr' + cls + '><td>' + p.label + '</td>' +
+        '<td class="num mono">' + RH.formatPace(pace) + '</td>' +
+        '<td class="num mono">' + RH.formatTime(pace * p.km) + '</td></tr>';
+    }).join('');
+    el.tableNote.textContent = '표의 페이스는 1km 기준입니다. 5km 구간 시간은 ' + RH.formatTime(pace * 5) + '입니다.';
+
+    renderZones(vdot);
+    el.copyBtn.dataset.summary = distName + ' ' + RH.formatTime(totalSec) + ' → ' + RH.formatPace(pace) + '/km';
+  }
+
+  function renderZones(vdot) {
+    if (!(vdot > 0)) {
+      el.zoneList.innerHTML = '<p class="muted mb-0">기록을 입력하면 훈련 존이 표시됩니다.</p>';
+      el.zoneSub.textContent = 'VDOT 기준';
+      return;
+    }
+    el.zoneSub.textContent = 'VDOT ' + Math.round(vdot) + ' 기준 · 근사값';
+    var zones = RH.zonesForVdot(vdot);
+    el.zoneList.innerHTML = zones.map(function (z) {
+      return '<div class="zone-item">' +
+        '<div><div class="zone-name">' + z.name + '</div>' +
+        '<div class="zone-desc">' + z.desc + ' · ' + z.pctLabel + '</div></div>' +
+        '<div class="zone-pace">' + RH.formatPace(z.paceHi) + ' ~ ' + RH.formatPace(z.paceLo) + '</div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function renderPaceMode() {
+    var pace = state.pm * 60 + state.ps;
+    el.resLabel.textContent = '예상 풀코스 완주 시간';
+    el.resValue.firstChild.nodeValue = RH.formatTime(pace * 42.195);
+    el.resUnit.textContent = '';
+    el.resSub.textContent = RH.formatPace(pace) + '/km · 이븐 페이스 기준';
+
+    el.m1Label.textContent = '10K 예상';
+    el.m2Label.textContent = '하프 예상';
+    el.m3Label.textContent = '평균 속도';
+    el.m1.textContent = RH.formatTime(pace * 10);
+    el.m2.textContent = RH.formatTime(pace * 21.0975);
+    el.m3.innerHTML = pace > 0 ? RH.toKmh(pace).toFixed(1) + ' <small>km/h</small>' : '--';
+
+    el.tableTitle.textContent = '거리별 예상 완주 기록';
+    el.tableSub.textContent = RH.formatPace(pace) + '/km 기준';
+    el.tableHead.innerHTML = '<tr><th>거리</th><th class="num">페이스</th><th class="num">예상 기록</th></tr>';
+    var rows = [
+      { label: '1km', km: 1 },
+      { label: '5K', km: 5 },
+      { label: '10K', km: 10 },
+      { label: '15K', km: 15 },
+      { label: '하프 21.1K', km: 21.0975 },
+      { label: '30K', km: 30 },
+      { label: '풀코스 42.2K', km: 42.195 }
+    ];
+    el.tableBody.innerHTML = rows.map(function (r, i) {
+      var cls = i === rows.length - 1 ? ' class="total"' : '';
+      return '<tr' + cls + '><td>' + r.label + '</td>' +
+        '<td class="num mono">' + RH.formatPace(pace) + '</td>' +
+        '<td class="num mono">' + RH.formatTime(pace * r.km) + '</td></tr>';
+    }).join('');
+    el.tableNote.textContent = '같은 페이스로 각 거리를 완주했을 때의 기록입니다. 장거리 예상은 지구력에 따라 달라질 수 있습니다.';
+
+    el.copyBtn.dataset.summary = RH.formatPace(pace) + '/km → 10K ' + RH.formatTime(pace * 10) +
+      ', 하프 ' + RH.formatTime(pace * 21.0975) + ', 풀 ' + RH.formatTime(pace * 42.195);
+  }
+
+  function render() {
+    syncInputs();
+    if (state.mode === 'goal') renderGoal();
+    else renderPaceMode();
+  }
+
+  el.modeGoal.addEventListener('click', function () {
+    state.mode = 'goal';
+    save(LS.mode, 'goal');
+    render();
+  });
+
+  el.modePace.addEventListener('click', function () {
+    state.mode = 'pace';
+    save(LS.mode, 'pace');
+    render();
+  });
+
+  el.distButtons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.distKey = b.dataset.kmKey;
+      save(LS.dist, state.distKey);
+      normalizeTime();
+      renderPresets();
+      render();
+    });
+  });
+
+  el.customKm.addEventListener('input', function () {
+    var v = parseFloat(el.customKm.value);
+    state.customKm = isFinite(v) ? RH.clamp(v, 0.1, 300) : 0.1;
+    save(LS.custom, state.customKm);
+    render();
+  });
+
+  el.customKm.addEventListener('change', function () {
+    el.customKm.value = state.customKm;
+  });
+
+  [[el.goalH, 'h', 23], [el.goalM, 'm', 59], [el.goalS, 's', 59]].forEach(function (item) {
+    var input = item[0], key = item[1], max = item[2];
+    input.addEventListener('input', function () {
+      var v = parseInt(input.value, 10);
+      state[key] = isFinite(v) ? RH.clamp(v, 0, max) : 0;
+      save(LS[key], state[key]);
+      if (state.mode === 'goal') renderGoal();
+    });
+    input.addEventListener('blur', function () {
+      input.value = state[key];
+    });
+  });
+
+  [[el.paceM, 'pm', 1, 20], [el.paceS, 'ps', 0, 59]].forEach(function (item) {
+    var input = item[0], key = item[1], lo = item[2], hi = item[3];
+    input.addEventListener('input', function () {
+      var v = parseInt(input.value, 10);
+      state[key] = isFinite(v) ? RH.clamp(v, lo, hi) : lo;
+      save(LS[key], state[key]);
+      if (state.mode === 'pace') renderPaceMode();
+    });
+    input.addEventListener('blur', function () {
+      input.value = state[key];
+    });
+  });
+
+  document.querySelectorAll('#panel-pace .quick-row button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var total = state.pm * 60 + state.ps;
+      if (btn.dataset.adj) {
+        total = RH.clamp(total + parseInt(btn.dataset.adj, 10), 120, 1200);
+      } else if (btn.dataset.set) {
+        var parts = btn.dataset.set.split(':');
+        total = Number(parts[0]) * 60 + Number(parts[1]);
+      }
+      state.pm = Math.floor(total / 60);
+      state.ps = total % 60;
+      save(LS.pm, state.pm);
+      save(LS.ps, state.ps);
+      el.paceM.value = state.pm;
+      el.paceS.value = state.ps;
+      renderPaceMode();
+    });
+  });
+
+  el.copyBtn.addEventListener('click', function () {
+    var text = el.copyBtn.dataset.summary || '';
+    function done(msg) {
+      el.copyStatus.textContent = msg;
+      setTimeout(function () { el.copyStatus.textContent = ''; }, 2500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done('결과를 복사했습니다.'); },
+        function () { done('복사에 실패했습니다. 화면의 값을 직접 선택해 주세요.'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        done('결과를 복사했습니다.');
+      } catch (e) {
+        done('복사에 실패했습니다. 화면의 값을 직접 선택해 주세요.');
+      }
+      document.body.removeChild(ta);
+    }
+  });
+
+  normalizeTime();
+  renderPresets();
+  render();
+})();
+</script>
+</body>
+</html>

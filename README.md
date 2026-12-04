@@ -1,0 +1,62 @@
+# 데일리 툴 허브 (Daily Tool Hub)
+
+일상에 꼭 필요한 계산기·플래너를 카테고리별로 모으는 정적 도구 허브입니다.
+첫 번째 카테고리로 러닝·마라톤 도구 5종(페이스, VDOT 훈련 존, 보급 플래너, 스플릿 전략표, 준비물 체크리스트)을 운영하고 있습니다.
+폴더 이름은 초기 `running-hub` 그대로이지만, 사이트 브랜드는 `데일리 툴 허브`입니다. 이 폴더의 내용이 그대로
+`https://collegeedang.github.io/` (GitHub Pages 사용자 사이트 루트)에 배포되는 구조입니다.
+
+## 구성
+
+```
+running-hub/
+├── index.html            메인 허브 (카테고리 소개, 러닝 도구 5종, 가이드)
+├── pace/index.html       러닝 페이스 · 마라톤 완주 계산기
+├── vdot/index.html       VDOT 훈련 페이스 계산기
+├── fuel/index.html       에너지젤 · 수분 보급 플래너
+├── split/index.html      레이스 스플릿 전략표 생성기
+├── checklist/index.html  대회 준비물 체크리스트
+├── about/index.html      사이트 소개 (계산 기준)
+├── privacy/index.html    개인정보처리방침 (+ AdSense/쿠키 안내)
+├── contact/index.html    문의 (이메일 eogkr960@naver.com, 보조로 GitHub Issues)
+├── 404.html              GitHub Pages 404 페이지
+├── sitemap.xml           사이트맵 (루트 도메인 기준)
+├── robots.txt
+├── .nojekyll             GitHub Pages Jekyll 처리 비활성화
+└── assets/
+    ├── style.css         공통 디자인 시스템 (라이트/다크, 인쇄)
+    ├── calc.js           계산 라이브러리 (DOM 비의존, window.RH)
+    ├── site.js           테마 전환
+    ├── favicon.svg
+    └── fonts/            JetBrains Mono (SIL OFL 1.1, OFL.txt 포함)
+```
+
+## 배포 메모
+
+- 모든 경로는 상대 경로(`../pace/` 등)이며, 루트 사이트(`https://collegeedang.github.io/`) 기준입니다.
+  404.html만 깊이에 관계없이 동작하도록 루트 절대 경로(`/pace/`)를 씁니다.
+- 외부 CDN·폰트·라이브러리 의존성이 없습니다.
+- 계산은 전부 브라우저에서 실행되며, 입력값을 전송하는 코드가 없습니다.
+- canonical/OG URL과 sitemap은 `https://collegeedang.github.io/` 기준입니다.
+- 저장소 루트에 그대로 올리면 `main` 브랜치 `/` 경로로 GitHub Pages를 켤 수 있습니다.
+- 문의는 이메일 `eogkr960@naver.com` (`mailto:` 링크)으로 받습니다.
+  도구별 버그 제보 보조 수단으로 `https://github.com/collegeedang/collegeedang.github.io/issues` 를 함께 안내합니다.
+  (저장소가 만들어지기 전에는 이 링크가 404이므로, 저장소 생성 후 배포하세요.)
+- Google AdSense 스크립트와 `ads.txt`는 아직 넣지 않았습니다. 광고 승인 후 게시자 ID를 받으면
+  각 페이지 `<head>`에 AdSense 스크립트를, 사이트 루트에 `ads.txt`를 추가하면 됩니다.
+
+## 로컬 확인
+
+```bash
+cd running-hub
+python3 -m http.server 8000
+# 브라우저에서 http://localhost:8000/ 열기
+```
+
+## 계산식 요약
+
+- 페이스 = 완주 기록(초) ÷ 거리(km)
+- VDOT: `VO2 = -4.60 + 0.182258v + 0.000104v²`,
+  `%VO2max = 0.8 + 0.1894e^(-0.0128t) + 0.2990e^(-0.1933t)`, `VDOT = VO2 ÷ %VO2max`
+- 훈련 존: 이지 59~74%, 마라톤 75~84%, 역치 83~88%, 인터벌 95~100%, 리피티션은 100% 속도의 105~110%
+- 보급: 탄수화물 30~90g/h(지속 시간 기준), 수분 = 체중 × 7ml × 기온 계수, 나트륨 500~600mg/L
+- 스플릿: 네거티브 n% → 전반 페이스 = 평균 × (1 + n/100), 후반 = 평균 × (1 − n/100)
