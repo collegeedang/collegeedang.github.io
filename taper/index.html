@@ -185,15 +185,15 @@
             </div>
             <div class="metric-grid three" id="metric-wrap">
               <div class="metric">
-                <div class="m-label">레이스 주</div>
+                <div class="m-label" id="m-race-label">레이스 주</div>
                 <div class="m-val" id="m-race">15 <small>km</small></div>
               </div>
               <div class="metric">
-                <div class="m-label">피크 대비</div>
+                <div class="m-label" id="m-cut-label">피크 대비</div>
                 <div class="m-val" id="m-cut">-70 <small>%</small></div>
               </div>
               <div class="metric">
-                <div class="m-label">권장 기간</div>
+                <div class="m-label" id="m-len-label">권장 기간</div>
                 <div class="m-val" id="m-len">3 <small>주</small></div>
               </div>
             </div>
@@ -418,6 +418,9 @@
     mRace: document.getElementById('m-race'),
     mCut: document.getElementById('m-cut'),
     mLen: document.getElementById('m-len'),
+    mRaceLabel: document.getElementById('m-race-label'),
+    mCutLabel: document.getElementById('m-cut-label'),
+    mLenLabel: document.getElementById('m-len-label'),
     modeNote: document.getElementById('mode-note'),
     tableSub: document.getElementById('table-sub'),
     tableHead: document.getElementById('table-head'),
@@ -457,6 +460,9 @@
     }).join('');
 
     var last = rows[rows.length - 1];
+    el.mRaceLabel.textContent = '레이스 주';
+    el.mCutLabel.textContent = '피크 대비';
+    el.mLenLabel.textContent = '권장 기간';
     el.mRace.innerHTML = last.km + ' <small>km</small>';
     el.mCut.innerHTML = '-' + (100 - last.pct) + ' <small>%</small>';
     el.mLen.innerHTML = rows.length + ' <small>주</small>';
@@ -486,6 +492,9 @@
         '<td class="num mono">' + r.longRunKm + 'km</td><td class="num mono">+' + inc + '%</td></tr>';
     }).join('');
 
+    el.mRaceLabel.textContent = state.weeks + '주 후';
+    el.mCutLabel.textContent = '총 증가';
+    el.mLenLabel.textContent = '계획 기간';
     el.mRace.innerHTML = last ? last.km + ' <small>km</small>' : '--';
     el.mCut.innerHTML = '+' + total + ' <small>%</small>';
     el.mLen.innerHTML = state.weeks + ' <small>주</small>';
