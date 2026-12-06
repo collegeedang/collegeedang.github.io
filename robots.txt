@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://collegeedang.github.io/sitemap.xml
+Sitemap: https://collegeedang.github.io/sitemap-index.xml
