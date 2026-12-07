@@ -832,6 +832,256 @@
     return Math.ceil(days / 7);
   }
 
+  /* ---------------- 국내 주요 마라톤 대회 프리셋 (2027) ---------------- */
+
+  // 2026-12-07 기준 각 대회 공식 홈페이지·주최 측 공고로 확인한 값입니다.
+  // status: 'confirmed' = 2027년 대회일 공식 확정 / 'expected' = 예년 일정 기준 예상(미확정)
+  // dists: 이 계산기가 다룰 수 있는 종목 키(DISTANCES 기준)
+  var RACES = [
+    {
+      id: 'daegu', name: '대구마라톤', full: '2027 대구마라톤',
+      date: '2027-02-28', status: 'confirmed', region: '대구',
+      dists: ['full', '10k', '5k'], defaultDist: 'full',
+      source: 'daegumarathon.daegu.go.kr',
+      note: '국채보상공원 출발·도착 · 국내 유일 골드 라벨'
+    },
+    {
+      id: 'suwon', name: '경기수원국제하프마라톤', full: '2027 경기수원국제하프마라톤',
+      date: '2027-02-28', status: 'confirmed', region: '수원',
+      dists: ['half', '10k', '5k'], defaultDist: 'half',
+      source: 'ggimarathon.com',
+      note: '수원종합운동장 출발·도착 · 하프 중심'
+    },
+    {
+      id: 'seoul', name: '서울마라톤', full: '2027 서울마라톤 겸 제97회 동아마라톤',
+      date: '2027-03-21', status: 'confirmed', region: '서울',
+      dists: ['full', '10k'], defaultDist: 'full',
+      source: 'seoul-marathon.com',
+      note: '광화문광장 출발 · 풀 5시간 제한 · 하프 종목 없음'
+    },
+    {
+      id: 'taehwa', name: '태화강국제마라톤', full: '제24회 태화강국제마라톤',
+      date: '2027-03-27', status: 'confirmed', region: '울산',
+      dists: ['full', 'half', '10k', '5k'], defaultDist: 'full',
+      source: 'ulsanmaeilmara.com',
+      note: '태화강국가정원 · 토요일 대회'
+    },
+    {
+      id: 'hapcheon', name: '합천벚꽃마라톤', full: '제26회 합천벚꽃마라톤',
+      date: '2027-03-28', status: 'confirmed', region: '합천',
+      dists: ['full', 'half', '10k', '5k'], defaultDist: 'full',
+      source: 'hcmrt.or.kr',
+      note: '합천공설운동장 · 벚꽃 코스'
+    },
+    {
+      id: 'yeongju', name: '영주소백산마라톤', full: '2027 영주소백산마라톤',
+      date: '2027-04-04', status: 'confirmed', region: '영주',
+      dists: ['full', 'half', '10k', '5k'], defaultDist: 'full',
+      source: 'sobaekmarathon.go.kr',
+      note: '영주시민운동장 출발·도착 · 관외 셔틀 운영'
+    },
+    {
+      id: 'incheon', name: '인천 K-마라톤', full: '2027 인천 K-마라톤',
+      date: '2027-04-11', status: 'confirmed', region: '인천',
+      dists: ['full', '10k', '5k'], defaultDist: 'full',
+      source: 'k-player.or.kr/incheon2027',
+      note: '아시아드주경기장 · 하프 기록으로 풀코스 신청'
+    },
+    {
+      id: 'seoulhalf', name: '서울하프마라톤', full: '2027 서울하프마라톤',
+      date: '2027-04-25', status: 'expected', region: '서울',
+      dists: ['half', '10k'], defaultDist: 'half',
+      source: 'seoulhalfmarathon.com',
+      note: '4월 마지막 일요일 · 2026년 대회(4/26) 기준 예상'
+    },
+    {
+      id: 'chuncheon', name: '춘천마라톤', full: '2027 춘천마라톤',
+      date: '2027-10-31', status: 'expected', region: '춘천',
+      dists: ['full', '10k'], defaultDist: 'full',
+      source: 'chuncheonmarathon.com',
+      note: '10월 마지막 일요일 · 2026년 대회(10/25) 기준 예상'
+    },
+    {
+      id: 'jtbc', name: 'JTBC 서울마라톤', full: '2027 JTBC 서울마라톤',
+      date: '2027-11-07', status: 'expected', region: '서울',
+      dists: ['full', '10k'], defaultDist: 'full',
+      source: 'marathon.jtbc.com',
+      note: '11월 첫 일요일 · 2026년 대회(11/1) 기준 예상'
+    }
+  ];
+
+  function raceById(id) {
+    if (!id) return null;
+    for (var i = 0; i < RACES.length; i++) {
+      if (RACES[i].id === id) return RACES[i];
+    }
+    return null;
+  }
+
+  // 'YYYY-MM-DD' → 그 날 0시의 Date (해석할 수 없으면 null)
+  function parseDayStr(dateStr) {
+    if (!dateStr) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr));
+    if (!m) return null;
+    var y = Number(m[1]);
+    var mo = Number(m[2]);
+    var da = Number(m[3]);
+    var d = new Date(y, mo - 1, da);
+    if (isNaN(d.getTime())) return null;
+    // 2027-02-30 처럼 넘치는 날짜는 Date 가 다음 달로 넘기므로 되돌려 확인한다.
+    if (d.getFullYear() !== y || d.getMonth() !== mo - 1 || d.getDate() !== da) return null;
+    return d;
+  }
+
+  function dayString(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  // 'YYYY-MM-DD' 에 일수를 더한 날짜 문자열
+  function addDaysStr(dateStr, days) {
+    var d = parseDayStr(dateStr);
+    if (!d || !isNum(days)) return '';
+    d.setDate(d.getDate() + days);
+    return dayString(d);
+  }
+
+  var WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
+
+  // '2027-03-21' → '3/21 (일)'
+  function formatDateKo(dateStr) {
+    var d = parseDayStr(dateStr);
+    if (!d) return '';
+    return (d.getMonth() + 1) + '/' + d.getDate() + ' (' + WEEKDAYS_KO[d.getDay()] + ')';
+  }
+
+  // '2027-03-21' → '2027년 3월 21일 (일)'
+  function formatDateLongKo(dateStr) {
+    var d = parseDayStr(dateStr);
+    if (!d) return '';
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' +
+      WEEKDAYS_KO[d.getDay()] + ')';
+  }
+
+  // 대회일 하나로 D-Day·테이퍼링 시작일·카보로딩 시작일을 계산한다.
+  // 테이퍼링은 대회 N주 전 주의 월요일부터, 카보로딩은 대회 3일 전부터 시작한다.
+  function raceSchedule(dateStr, todayStr) {
+    var raceDay = parseDayStr(dateStr);
+    if (!raceDay) return null;
+    var today = parseDayStr(todayStr);
+    if (!today) {
+      var now = new Date();
+      today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+    var days = Math.round((raceDay.getTime() - today.getTime()) / 86400000);
+    var weeks = days > 0 ? Math.ceil(days / 7) : 0;
+    var planWeeks = weeks >= 3 ? 3 : weeks;
+    var taperStart = planWeeks > 0 ? addDaysStr(dateStr, -((planWeeks - 1) * 7 + 6)) : '';
+    var ddayLabel;
+    if (days > 0) ddayLabel = 'D-' + days;
+    else if (days === 0) ddayLabel = 'D-DAY';
+    else ddayLabel = 'D+' + Math.abs(days);
+    return {
+      days: days,
+      weeks: weeks,
+      planWeeks: planWeeks,
+      ddayLabel: ddayLabel,
+      taperStart: taperStart,
+      carbStart: addDaysStr(dateStr, -3),
+      raceDay: dayString(raceDay),
+      passed: days < 0
+    };
+  }
+
+  /* ---------------- 결과 카드 이미지 스펙 ---------------- */
+
+  var CARD_FOOTER = '데일리 툴 허브 · collegeedang.github.io';
+
+  // 모든 결과 카드는 같은 모양의 스펙 객체를 씁니다.
+  // { tool, headline, unit, sub, metrics[{label,value}], tableTitle, rows[{label,note,value}], footer }
+  function paceCardSpec(o) {
+    o = o || {};
+    if (!isNum(o.pace) || o.pace <= 0) return null;
+    var metrics = [
+      { label: '마일 페이스', value: formatPace(toMilePace(o.pace)) + ' /mi' },
+      { label: '평균 속도', value: toKmh(o.pace).toFixed(1) + ' km/h' }
+    ];
+    if (isNum(o.vdot) && o.vdot > 0) {
+      metrics.push({ label: 'VDOT', value: String(Math.round(o.vdot)) });
+    } else {
+      metrics.push({ label: '1km 페이스', value: formatPace(o.pace) + ' /km' });
+    }
+    var rows = (o.rows || []).map(function (r) {
+      return { label: r.label, note: formatPace(o.pace), value: formatTime(o.pace * r.km) };
+    });
+    return {
+      tool: '러닝 페이스 계산기',
+      headline: o.headline || formatPace(o.pace),
+      unit: o.unit === undefined ? '/km' : o.unit,
+      sub: o.sub || '',
+      metrics: metrics,
+      tableTitle: o.rowsTitle || '구간별 통과 시간',
+      rows: rows,
+      footer: CARD_FOOTER
+    };
+  }
+
+  function vdotCardSpec(o) {
+    o = o || {};
+    if (!isNum(o.vdot) || o.vdot <= 0) return null;
+    var zones = o.zones && o.zones.length === 5 ? o.zones : zonesForVdot(o.vdot);
+    function midPace(z) { return formatPace((z.paceLo + z.paceHi) / 2); }
+    var metrics = [
+      { label: '이지 (E)', value: midPace(zones[0]) + ' /km' },
+      { label: '역치 (T)', value: midPace(zones[2]) + ' /km' },
+      { label: '인터벌 (I)', value: midPace(zones[3]) + ' /km' }
+    ];
+    var rows = zones.map(function (z) {
+      return {
+        label: z.name,
+        note: z.pctLabel,
+        value: formatPace(z.paceHi) + '~' + formatPace(z.paceLo) + ' /km'
+      };
+    });
+    return {
+      tool: 'VDOT 훈련 존 계산기',
+      headline: String(Math.round(o.vdot)),
+      unit: 'VDOT',
+      sub: o.sub || '',
+      metrics: metrics,
+      tableTitle: '훈련 존 5구간 페이스',
+      rows: rows,
+      footer: CARD_FOOTER
+    };
+  }
+
+  function splitCardSpec(o) {
+    o = o || {};
+    var plan = o.plan;
+    if (!plan || !plan.rows || !plan.rows.length) return null;
+    var metrics = [
+      { label: '전반 페이스', value: formatPace(plan.firstPace) + ' /km' },
+      { label: '후반 페이스', value: formatPace(plan.secondPace) + ' /km' },
+      { label: o.halfLabel || '하프 21.1K 통과', value: formatTime(isNum(o.halfSec) ? o.halfSec : plan.halfSec) }
+    ];
+    var rows = plan.rows.map(function (r) {
+      return {
+        label: r.label,
+        note: formatPace(r.segPace),
+        value: formatTime(r.cumSec)
+      };
+    });
+    return {
+      tool: '스플릿 전략표',
+      headline: formatTime(plan.totalSec),
+      unit: '',
+      sub: o.sub || '',
+      metrics: metrics,
+      tableTitle: '5km 구간 페이스 · 누적 시간',
+      rows: rows,
+      footer: CARD_FOOTER
+    };
+  }
+
   /* ---------------- 도구 간 연결 (URL 쿼리 파라미터) ---------------- */
 
   // "?dist=10k&time=3000" → { dist: '10k', time: '3000' }
@@ -986,6 +1236,17 @@
     equivalentTime: equivalentTime,
     daysBetween: daysBetween,
     weeksUntilRace: weeksUntilRace,
+    RACES: RACES,
+    raceById: raceById,
+    parseDayStr: parseDayStr,
+    addDaysStr: addDaysStr,
+    formatDateKo: formatDateKo,
+    formatDateLongKo: formatDateLongKo,
+    raceSchedule: raceSchedule,
+    CARD_FOOTER: CARD_FOOTER,
+    paceCardSpec: paceCardSpec,
+    vdotCardSpec: vdotCardSpec,
+    splitCardSpec: splitCardSpec,
     sum: sum,
     DEFAULT_GEL_CARBS: DEFAULT_GEL_CARBS
   };

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>러닝 페이스 계산기 · 마라톤 완주 시간·구간 스플릿 | 데일리 툴 허브</title>
-<meta name="description" content="5K·10K·하프·풀코스 목표 기록으로 km당 페이스, 마일 페이스, 5km 구간 통과 시간을 바로 계산합니다. 페이스에서 완주 시간을 역산하고 훈련 존까지 확인하세요.">
+<meta name="description" content="5K·10K·하프·풀코스 목표 기록으로 km당 페이스, 마일 페이스, 5km 구간 통과 시간을 바로 계산합니다. 페이스에서 완주 시간을 역산하고, 결과는 이미지 카드로 저장할 수 있습니다.">
 <meta name="keywords" content="러닝 페이스 계산기, 마라톤 완주 시간, 페이스 계산, 10K 페이스, 하프 마라톤, 서브3, 스플릿">
 <meta name="theme-color" content="#0f9d6b">
 <link rel="canonical" href="https://collegeedang.github.io/pace/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=20261207d">
+<link rel="stylesheet" href="../assets/style.css?v=20261207e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="러닝 페이스 계산기 · 마라톤 완주 시간">
 <meta name="twitter:description" content="목표 기록에 맞는 km당 페이스와 구간 스플릿을 바로 계산합니다.">
-<script src="../assets/site.js?v=20261207d" defer></script>
+<script src="../assets/site.js?v=20261207e" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -99,7 +99,8 @@
       <h1>러닝 페이스 · 마라톤 완주 계산기</h1>
       <p class="lede">
         목표 완주 기록을 넣으면 km당 평균 페이스와 구간별 통과 시간이 나옵니다.
-        반대로 페이스를 넣어 완주 시간을 역산할 수도 있습니다. 5K부터 풀코스까지, 이븐 페이스 기준으로 계산합니다.
+        반대로 페이스를 넣어 완주 시간을 역산할 수도 있습니다. 5K부터 풀코스까지, 이븐 페이스 기준으로 계산하고
+        결과는 이미지 카드(PNG)로 저장해 공유할 수 있습니다.
       </p>
       <div class="meta-row">
         <span class="tag">5K · 10K · 하프 · 풀코스</span>
@@ -220,8 +221,10 @@
             </div>
             <div class="btn-row mt-16">
               <button class="btn ghost small" type="button" id="copy-btn">결과 복사</button>
+              <button class="btn secondary small" type="button" id="card-btn">🖼️ 결과 카드 이미지 저장</button>
             </div>
             <p class="field-note" id="copy-status" aria-live="polite"></p>
+            <p class="field-note" id="card-status" aria-live="polite"></p>
           </div>
 
           <div class="card connect-card">
@@ -525,7 +528,8 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261207d"></script>
+<script src="../assets/calc.js?v=20261207e"></script>
+<script src="../assets/card.js?v=20261207e"></script>
 <script>
 (function () {
   'use strict';
@@ -612,6 +616,8 @@
     vdotCta: document.getElementById('vdot-cta'),
     copyBtn: document.getElementById('copy-btn'),
     copyStatus: document.getElementById('copy-status'),
+    cardBtn: document.getElementById('card-btn'),
+    cardStatus: document.getElementById('card-status'),
     linkSplit: document.getElementById('link-split'),
     linkSplitVal: document.getElementById('link-split-val'),
     linkVdot: document.getElementById('link-vdot'),
@@ -707,6 +713,15 @@
 
   function totalGoalSec() {
     return RH.hmsToSec(state.h, state.m, state.s);
+  }
+
+  // 결과 카드 이미지에 담을 내용(스펙). 렌더할 때마다 갱신합니다.
+  var currentSpec = null;
+
+  function syncCardButton() {
+    if (!el.cardBtn) return;
+    el.cardBtn.disabled = !currentSpec;
+    el.cardBtn.dataset.spec = currentSpec ? JSON.stringify(currentSpec) : '';
   }
 
   // 거리를 바꿨을 때 터무니없는 시간이 남지 않도록 보정
@@ -816,6 +831,14 @@
     updateLinks(state.distKey === 'custom' ? Math.round(km * 10) / 10 : state.distKey,
       totalSec, pace, shortDistanceLabel(km) + ' · ' + RH.formatTime(totalSec));
     el.copyBtn.dataset.summary = distName + ' ' + RH.formatTime(totalSec) + ' → ' + RH.formatPace(pace) + '/km';
+
+    currentSpec = RH.paceCardSpec({
+      pace: pace,
+      vdot: vdot,
+      sub: distName + ' · ' + RH.formatTime(totalSec) + ' 목표 · 이븐 페이스',
+      rows: goalSplits(km).map(function (p) { return { label: p.label, km: p.km }; })
+    });
+    syncCardButton();
   }
 
   function renderZones(vdot) {
@@ -873,6 +896,15 @@
       ', 하프 ' + RH.formatTime(pace * 21.0975) + ', 풀 ' + RH.formatTime(pace * 42.195);
 
     updateLinks('full', pace * 42.195, pace, '풀코스 · ' + RH.formatTime(pace * 42.195));
+
+    currentSpec = RH.paceCardSpec({
+      headline: RH.formatTime(pace * 42.195),
+      unit: '',
+      sub: RH.formatPace(pace) + '/km · 이븐 페이스 기준',
+      pace: pace,
+      rows: rows.map(function (r) { return { label: r.label, km: r.km }; })
+    });
+    syncCardButton();
   }
 
   function render() {
@@ -957,6 +989,20 @@
       el.paceS.value = state.ps;
       renderPaceMode();
     });
+  });
+
+  el.cardBtn.addEventListener('click', function () {
+    if (!currentSpec || typeof RHCard === 'undefined') {
+      el.cardStatus.textContent = '카드를 만들 수 없습니다. 기록을 다시 확인해 주세요.';
+      return;
+    }
+    try {
+      var name = RHCard.download(currentSpec, RHCard.fileName('pace'));
+      el.cardStatus.textContent = name ? '결과 카드 이미지를 저장했습니다. (' + name + ')' : '이미지를 만들지 못했습니다.';
+    } catch (e) {
+      el.cardStatus.textContent = '이미지 저장에 실패했습니다. 브라우저를 바꿔 다시 시도해 주세요.';
+    }
+    setTimeout(function () { el.cardStatus.textContent = ''; }, 5000);
   });
 
   el.copyBtn.addEventListener('click', function () {

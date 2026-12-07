@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마라톤 대회 준비물 체크리스트 · 종목·계절별 | 데일리 툴 허브</title>
-<meta name="description" content="10K·하프·풀코스와 계절을 고르면 맞춤 대회 준비물 목록이 나옵니다. 체크한 상태는 브라우저에 저장되어 전날 밤과 당일 아침에 다시 열어도 그대로 남습니다.">
-<meta name="keywords" content="마라톤 준비물, 대회 준비물 체크리스트, 러닝 대회 준비, 마라톤 당일 준비, 하프 준비물, 10K 준비물">
+<meta name="description" content="2027 국내 주요 마라톤을 고르면 대회명·D-Day와 종목·계절이 자동으로 맞춰집니다. 10K·하프·풀코스와 계절별 대회 준비물 목록을 체크하면 브라우저에 저장됩니다.">
+<meta name="keywords" content="마라톤 준비물, 대회 준비물 체크리스트, 러닝 대회 준비, 마라톤 당일 준비, 하프 준비물, 10K 준비물, 2027 마라톤 일정">
 <meta name="theme-color" content="#0f9d6b">
 <link rel="canonical" href="https://collegeedang.github.io/checklist/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=20261207d">
+<link rel="stylesheet" href="../assets/style.css?v=20261207e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -17,7 +17,7 @@
 <meta property="og:description" content="종목과 계절에 맞는 준비물 목록을 체크하고 저장하세요.">
 <meta property="og:url" content="https://collegeedang.github.io/checklist/">
 <meta name="twitter:card" content="summary">
-<script src="../assets/site.js?v=20261207d" defer></script>
+<script src="../assets/site.js?v=20261207e" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -111,6 +111,11 @@
       <div class="calc-layout">
         <div class="card">
           <div class="field">
+            <div class="label">대회 선택 <span class="hint">2027 국내 대회</span></div>
+            <select class="select" id="race-select" aria-label="대회 선택"></select>
+            <p class="field-note" id="race-note">대회를 고르면 종목과 대회 날짜, 계절이 자동으로 맞춰집니다. 목록에 없으면 ‘직접 입력’을 고르세요.</p>
+          </div>
+          <div class="field">
             <div class="label">종목</div>
             <div class="seg" role="group" aria-label="종목 선택">
               <button type="button" data-dist="10k">10K</button>
@@ -137,6 +142,7 @@
             <span>오늘의 체크 현황</span>
             <small id="progress-label">0 / 0</small>
           </h2>
+          <p class="race-line" id="race-info">대회를 고르면 대회명과 D-Day가 여기에 표시됩니다.</p>
           <div class="checklist-progress">
             <div class="progress-track" role="progressbar" aria-label="준비물 체크 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
               <div class="progress-fill" id="progress-fill"></div>
@@ -351,7 +357,7 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261207d"></script>
+<script src="../assets/calc.js?v=20261207e"></script>
 <script>
 (function () {
   'use strict';
@@ -472,13 +478,61 @@
     return g;
   }
 
-  var state = { dist: 'full', season: 'mild' };
+  var state = { dist: 'full', season: 'mild', raceId: '', raceDate: '' };
+  var savedDist = null;
+  var savedSeason = null;
   try {
     var d = localStorage.getItem('rh-checklist-dist');
     var s = localStorage.getItem('rh-checklist-season');
+    savedDist = d;
+    savedSeason = s;
     if (DIST_LABEL[d]) state.dist = d;
     if (SEASON_LABEL[s]) state.season = s;
+    var rid = localStorage.getItem('rh-checklist-race');
+    if (rid && RH.raceById(rid)) state.raceId = rid;
+    var rd = localStorage.getItem('rh-checklist-date');
+    if (RH.parseDayStr(rd)) state.raceDate = rd;
   } catch (e) { /* 무시 */ }
+
+  // 처음 방문이면 오늘 이후 가장 가까운 대회를 미리 골라 둔다.
+  function firstUpcoming(dateStrToday) {
+    var best = null;
+    for (var i = 0; i < RH.RACES.length; i++) {
+      var r = RH.RACES[i];
+      if (r.date < dateStrToday) continue;
+      if (!best || r.date < best.date) best = r;
+    }
+    return best;
+  }
+
+  // 대회 날짜 달에서 계절을 고른다 (대회 당일 기준 복장).
+  function seasonForDate(dateStr) {
+    var pd = RH.parseDayStr(dateStr);
+    if (!pd) return '';
+    var m = pd.getMonth() + 1;
+    if (m >= 6 && m <= 8) return 'summer';
+    if (m === 12 || m <= 2) return 'winter';
+    return 'mild';
+  }
+
+  function todayStr() {
+    var n = new Date();
+    var p = function (v) { return (v < 10 ? '0' : '') + v; };
+    return n.getFullYear() + '-' + p(n.getMonth() + 1) + '-' + p(n.getDate());
+  }
+
+  if (!state.raceId && !state.raceDate) {
+    var upcoming = firstUpcoming(todayStr());
+    if (upcoming) {
+      state.raceId = upcoming.id;
+      state.raceDate = upcoming.date;
+      if (!savedDist && DIST_LABEL[upcoming.defaultDist]) state.dist = upcoming.defaultDist;
+      if (!savedSeason) {
+        var defaultSeason = seasonForDate(upcoming.date);
+        if (defaultSeason) state.season = defaultSeason;
+      }
+    }
+  }
 
   var checks = {};
   try {
@@ -499,21 +553,80 @@
     linkTaper: document.getElementById('link-taper'),
     linkTaperVal: document.getElementById('link-taper-val'),
     linkFuel: document.getElementById('link-fuel'),
-    linkFuelVal: document.getElementById('link-fuel-val')
+    linkFuelVal: document.getElementById('link-fuel-val'),
+    raceSelect: document.getElementById('race-select'),
+    raceNote: document.getElementById('race-note'),
+    raceInfo: document.getElementById('race-info')
   };
 
   // --- 도구 간 연결: 주소창의 쿼리 파라미터를 localStorage 값보다 우선 적용 ---
   function applyQuery() {
     var q = RH.readQuery(window.location ? window.location.search : '');
     var qDist = RH.parseDistanceParam(q.dist);
-    if (!qDist) return;
-    var key = qDist.key;
-    if (!DIST_LABEL[key]) {
-      key = RH.nearestDistanceKey(qDist.km);
-      if (key === '5k') key = '10k';
+    if (qDist) {
+      var key = qDist.key;
+      if (!DIST_LABEL[key]) {
+        key = RH.nearestDistanceKey(qDist.km);
+        if (key === '5k') key = '10k';
+      }
+      state.dist = key;
+      try { localStorage.setItem('rh-checklist-dist', state.dist); } catch (e) { /* 무시 */ }
     }
-    state.dist = key;
-    try { localStorage.setItem('rh-checklist-dist', state.dist); } catch (e) { /* 무시 */ }
+    var qRace = RH.raceById(q.race);
+    if (qRace) {
+      state.raceId = qRace.id;
+      try { localStorage.setItem('rh-checklist-race', state.raceId); } catch (e) { /* 무시 */ }
+      if (!RH.parseDayStr(q.date)) state.raceDate = qRace.date;
+    }
+    if (RH.parseDayStr(q.date)) {
+      state.raceDate = q.date;
+      try { localStorage.setItem('rh-checklist-date', state.raceDate); } catch (e) { /* 무시 */ }
+    }
+    var season = seasonForDate(state.raceDate);
+    if (season && (qRace || RH.parseDayStr(q.date))) {
+      state.season = season;
+      try { localStorage.setItem('rh-checklist-season', state.season); } catch (e) { /* 무시 */ }
+    }
+  }
+
+  // 대회 선택 드롭다운을 확정·예상 그룹으로 나누어 채운다.
+  function buildRaceOptions() {
+    if (!el.raceSelect) return;
+    var groups = [
+      { label: '2027 일정 확정', status: 'confirmed' },
+      { label: '일정 미확정 (예상)', status: 'expected' }
+    ];
+    var html = '<option value="">직접 입력</option>';
+    groups.forEach(function (g) {
+      var items = RH.RACES.filter(function (r) { return r.status === g.status; });
+      if (!items.length) return;
+      html += '<optgroup label="' + g.label + '">';
+      items.forEach(function (r) {
+        html += '<option value="' + r.id + '">' + r.name + ' · ' + RH.formatDateKo(r.date) +
+          (r.status === 'expected' ? ' 예상' : '') + '</option>';
+      });
+      html += '</optgroup>';
+    });
+    el.raceSelect.innerHTML = html;
+  }
+
+  // 대회명·D-Day 줄을 갱신한다.
+  function renderRaceInfo() {
+    if (!el.raceInfo) return;
+    var race = RH.raceById(state.raceId);
+    var sch = RH.raceSchedule(state.raceDate, todayStr());
+    if (!race && !sch) {
+      el.raceInfo.textContent = '대회를 고르면 대회명과 D-Day가 여기에 표시됩니다.';
+      return;
+    }
+    var parts = [];
+    parts.push(race ? race.full : '직접 입력한 대회');
+    if (sch) {
+      parts.push(RH.formatDateLongKo(state.raceDate));
+      parts.push(sch.ddayLabel);
+      if (race && race.status === 'expected') parts.push('일정 미확정');
+    }
+    el.raceInfo.textContent = parts.join(' · ');
   }
 
   function setLink(link, valEl, base, params, label) {
@@ -521,10 +634,10 @@
     if (valEl) valEl.textContent = label;
   }
 
-  // 테이퍼링·보급 플래너로 종목을 넘기는 링크를 갱신
+  // 테이퍼링·보급 플래너로 종목과 대회일을 넘기는 링크를 갱신
   function updateLinks() {
     var label = DIST_LABEL[state.dist];
-    setLink(el.linkTaper, el.linkTaperVal, '../taper/', { dist: state.dist }, label);
+    setLink(el.linkTaper, el.linkTaperVal, '../taper/', { dist: state.dist, date: state.raceDate }, label);
     setLink(el.linkFuel, el.linkFuelVal, '../fuel/', { dist: state.dist }, label);
   }
 
@@ -568,6 +681,8 @@
     el.listTitle.textContent = DIST_LABEL[state.dist] + ' · ' + SEASON_LABEL[state.season] + ' 준비물';
     updateProgress();
     updateLinks();
+    renderRaceInfo();
+    if (el.raceSelect) el.raceSelect.value = state.raceId;
   }
 
   function updateProgress() {
@@ -632,7 +747,35 @@
     buildList();
   });
 
+  if (el.raceSelect) {
+    el.raceSelect.addEventListener('change', function () {
+      var race = RH.raceById(el.raceSelect.value);
+      state.raceId = race ? race.id : '';
+      try { localStorage.setItem('rh-checklist-race', state.raceId); } catch (e) { /* 무시 */ }
+      if (race) {
+        state.raceDate = race.date;
+        try { localStorage.setItem('rh-checklist-date', state.raceDate); } catch (e) { /* 무시 */ }
+        if (DIST_LABEL[race.defaultDist]) {
+          state.dist = race.defaultDist;
+          try { localStorage.setItem('rh-checklist-dist', state.dist); } catch (e) { /* 무시 */ }
+        }
+        var season = seasonForDate(race.date);
+        if (season) {
+          state.season = season;
+          try { localStorage.setItem('rh-checklist-season', state.season); } catch (e) { /* 무시 */ }
+        }
+        el.raceNote.textContent = race.full + ' · ' + RH.formatDateLongKo(race.date) +
+          (race.status === 'expected' ? ' (예상)' : '') + ' · ' + race.note;
+      } else {
+        el.raceNote.textContent = '대회를 고르면 종목과 대회 날짜, 계절이 자동으로 맞춰집니다. 직접 날짜를 넣으세요.';
+      }
+      buildList();
+      syncButtons();
+    });
+  }
+
   syncButtons();
+  buildRaceOptions();
   applyQuery();
   buildList();
 })();

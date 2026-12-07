@@ -762,6 +762,52 @@ strong { color: var(--text-strong); font-weight: 700; }
   font-weight: 700;
 }
 
+/* 대회 선택 드롭다운 */
+.select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface-2);
+  color: var(--text-strong);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.select:hover { border-color: var(--line-strong); }
+
+.select:focus {
+  outline: none;
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.select optgroup {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.select option {
+  color: var(--text-strong);
+  background: var(--surface);
+}
+
+/* 대회명 · D-Day 한 줄 */
+.race-line {
+  margin: -2px 0 14px;
+  padding: 9px 12px;
+  border: 1px solid var(--accent-line);
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
 .num-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

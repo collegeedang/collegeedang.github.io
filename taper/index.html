@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>테이퍼링 · 주간 증량(10% 룰) 플래너 | 데일리 툴 허브</title>
-<meta name="description" content="대회 날짜와 피크 주간 거리로 2~3주 테이퍼링 계획을, 현재 주간 거리로 10% 룰에 따른 4·6·8주 안전 증량표를 만드는 무료 플래너입니다.">
-<meta name="keywords" content="테이퍼링, 10% 룰, 마라톤 테이퍼링, 주간 거리 증량, 대회 준비, 부상 예방">
+<meta name="description" content="2027 서울·대구·수원·태화강·합천·영주·인천 등 국내 주요 마라톤의 대회일과 종목이 자동으로 들어갑니다. 대회 날짜와 피크 주간 거리로 D-Day·테이퍼링 시작일·카보로딩 시작일을 계산하는 무료 플래너입니다.">
+<meta name="keywords" content="테이퍼링, 10% 룰, 마라톤 테이퍼링, 주간 거리 증량, 대회 준비, 부상 예방, 2027 마라톤 일정, 카보로딩">
 <meta name="theme-color" content="#0f9d6b">
 <link rel="canonical" href="https://collegeedang.github.io/taper/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=20261207d">
+<link rel="stylesheet" href="../assets/style.css?v=20261207e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="테이퍼링 · 주간 증량(10% 룰) 플래너 | 데일리 툴 허브">
-<meta property="og:description" content="대회 날짜와 피크 주간 거리로 2~3주 테이퍼링 계획을, 현재 주간 거리로 10% 룰에 따른 4·6·8주 안전 증량표를 만드는 무료 플래너입니다.">
+<meta property="og:description" content="2027 주요 마라톤을 고르면 D-Day·테이퍼링 시작일·카보로딩 시작일이 자동으로 나오는 무료 테이퍼링 플래너입니다.">
 <meta property="og:url" content="https://collegeedang.github.io/taper/">
 <meta name="twitter:card" content="summary">
-<script src="../assets/site.js?v=20261207d" defer></script>
+<script src="../assets/site.js?v=20261207e" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,7 +95,7 @@
       <li><a href="../">홈</a></li><li>테이퍼링·증량</li>
     </ol>
     <h1>테이퍼링 · 주간 증량(10% 룰) 플래너</h1>
-    <p class="lede">대회 날짜와 피크 주간 거리를 넣으면 대회 전 2~3주 테이퍼링 계획을, 현재 주간 거리를 넣으면 10% 룰에 따른 향후 4주 안전 증량표를 만듭니다. 두 계획을 탭으로 오가며 확인하세요.</p>
+    <p class="lede">대회를 고르면 대회일과 종목이 자동으로 들어가고 D-Day·테이퍼링 시작일·카보로딩 시작일을 계산합니다. 대회 날짜와 피크 주간 거리로 대회 전 2~3주 테이퍼링 계획을, 현재 주간 거리로 10% 룰에 따른 4·6·8주 안전 증량표를 만듭니다.</p>
     <div class="meta-row"><span class="tag">테이퍼링</span><span class="tag">10% 룰</span><span class="tag">부상 예방</span></div>
   </div>
 </section>
@@ -104,6 +104,12 @@
       <div class="calc-layout">
 
         <div class="card">
+          <div class="field">
+            <div class="label">대회 선택 <span class="hint">2027 국내 대회</span></div>
+            <select class="select" id="race-select" aria-label="대회 선택"></select>
+            <p class="field-note" id="race-note">대회를 고르면 종목과 대회 날짜가 자동으로 채워집니다. 목록에 없으면 ‘직접 날짜 입력’을 고르고 아래에 날짜를 넣으세요.</p>
+          </div>
+
           <div class="field">
             <div class="label">계산할 계획</div>
             <div class="seg" role="group" aria-label="계산할 계획">
@@ -198,6 +204,28 @@
               </div>
             </div>
             <p class="field-note mb-0" id="mode-note">마지막 2주는 수면과 식사를 훈련만큼 챙기세요.</p>
+          </div>
+
+          <div class="card" id="race-plan-card">
+            <h2 class="card-title">
+              <span>대회 준비 일정</span>
+              <small id="race-plan-sub">직접 입력</small>
+            </h2>
+            <div class="metric-grid three">
+              <div class="metric">
+                <div class="m-label">D-Day</div>
+                <div class="m-val" id="dday-val">D-21</div>
+              </div>
+              <div class="metric">
+                <div class="m-label">테이퍼링 시작</div>
+                <div class="m-val" id="taper-start">-</div>
+              </div>
+              <div class="metric">
+                <div class="m-label">카보로딩 시작</div>
+                <div class="m-val" id="carb-start">-</div>
+              </div>
+            </div>
+            <p class="field-note mb-0" id="race-plan-note">대회 날짜를 넣으면 D-Day와 시작일을 계산합니다.</p>
           </div>
 
           <div class="card connect-card">
@@ -386,12 +414,12 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261207d"></script>
+<script src="../assets/calc.js?v=20261207e"></script>
 <script>
 
 (function () {
   'use strict';
-  var LS = { tab: 'rh-taper-tab', peak: 'rh-taper-peak', race: 'rh-taper-race', current: 'rh-taper-current', weeks: 'rh-taper-weeks' };
+  var LS = { tab: 'rh-taper-tab', peak: 'rh-taper-peak', race: 'rh-taper-race', current: 'rh-taper-current', weeks: 'rh-taper-weeks', raceId: 'rh-taper-race-id' };
   function loadNum(key, def) {
     try {
       var raw = localStorage.getItem(key);
@@ -411,14 +439,36 @@
   var def = new Date();
   def.setDate(def.getDate() + 21);
 
-  var state = { tab: 'taper', peak: 50, race: 'full', current: 30, weeks: 4, raceDate: dateStr(def) };
+  // 오늘 이후 가장 가까운 대회를 기본값으로 쓴다. (없으면 3주 뒤)
+  function firstUpcoming(dateStrToday) {
+    var best = null;
+    for (var i = 0; i < RH.RACES.length; i++) {
+      var r = RH.RACES[i];
+      if (r.date < dateStrToday) continue;
+      if (!best || r.date < best.date) best = r;
+    }
+    return best;
+  }
+
+  var upcoming = firstUpcoming(todayStr());
+  if (upcoming) {
+    var upDay = RH.parseDayStr(upcoming.date);
+    if (upDay) def = upDay;
+  }
+
+  var state = { tab: 'taper', peak: 50, race: 'full', current: 30, weeks: 4, raceDate: dateStr(def), raceId: upcoming ? upcoming.id : '' };
   try {
     var t = localStorage.getItem(LS.tab);
     if (t === 'taper' || t === 'build') state.tab = t;
     var r = localStorage.getItem(LS.race);
     if (r === '10k' || r === 'half' || r === 'full') state.race = r;
     var rd = localStorage.getItem('rh-taper-date');
-    if (rd) state.raceDate = rd;
+    if (rd) {
+      state.raceDate = rd;
+      state.raceId = '';
+    }
+    var rid = localStorage.getItem(LS.raceId);
+    if (rid && RH.raceById(rid)) state.raceId = rid;
   } catch (e) {}
   state.peak = RH.clamp(loadNum(LS.peak, 50), 10, 250);
   state.current = RH.clamp(loadNum(LS.current, 30), 5, 150);
@@ -428,6 +478,8 @@
     tabs: Array.prototype.slice.call(document.querySelectorAll('[data-tab]')),
     raceBtns: Array.prototype.slice.call(document.querySelectorAll('[data-race]')),
     weekBtns: Array.prototype.slice.call(document.querySelectorAll('[data-weeks]')),
+    raceSelect: document.getElementById('race-select'),
+    raceNote: document.getElementById('race-note'),
     panelTaper: document.getElementById('panel-taper'),
     panelBuild: document.getElementById('panel-build'),
     raceDate: document.getElementById('race-date'),
@@ -451,7 +503,12 @@
     linkChecklist: document.getElementById('link-checklist'),
     linkChecklistVal: document.getElementById('link-checklist-val'),
     linkFuel: document.getElementById('link-fuel'),
-    linkFuelVal: document.getElementById('link-fuel-val')
+    linkFuelVal: document.getElementById('link-fuel-val'),
+    racePlanSub: document.getElementById('race-plan-sub'),
+    ddayVal: document.getElementById('dday-val'),
+    taperStart: document.getElementById('taper-start'),
+    carbStart: document.getElementById('carb-start'),
+    racePlanNote: document.getElementById('race-plan-note')
   };
 
   var RACE_LABEL = { '10k': '10K', 'half': '하프', 'full': '풀코스' };
@@ -460,14 +517,46 @@
   function applyQuery() {
     var q = RH.readQuery(window.location ? window.location.search : '');
     var qDist = RH.parseDistanceParam(q.dist);
-    if (!qDist) return;
-    var key = qDist.key;
-    if (!RACE_LABEL[key]) {
-      key = RH.nearestDistanceKey(qDist.km);
-      if (key === '5k') key = '10k';
+    if (qDist) {
+      var key = qDist.key;
+      if (!RACE_LABEL[key]) {
+        key = RH.nearestDistanceKey(qDist.km);
+        if (key === '5k') key = '10k';
+      }
+      state.race = key;
+      save(LS.race, state.race);
     }
-    state.race = key;
-    save(LS.race, state.race);
+    var qRace = RH.raceById(q.race);
+    if (qRace) {
+      state.raceId = qRace.id;
+      save(LS.raceId, state.raceId);
+      if (!RH.parseDayStr(q.date)) state.raceDate = qRace.date;
+    }
+    if (RH.parseDayStr(q.date)) {
+      state.raceDate = q.date;
+      try { localStorage.setItem('rh-taper-date', state.raceDate); } catch (e) {}
+    }
+  }
+
+  // 대회 선택 드롭다운을 확정·예상 그룹으로 나누어 채운다.
+  function buildRaceOptions() {
+    if (!el.raceSelect) return;
+    var groups = [
+      { label: '2027 일정 확정', status: 'confirmed' },
+      { label: '일정 미확정 (예상)', status: 'expected' }
+    ];
+    var html = '<option value="">직접 날짜 입력</option>';
+    groups.forEach(function (g) {
+      var items = RH.RACES.filter(function (r) { return r.status === g.status; });
+      if (!items.length) return;
+      html += '<optgroup label="' + g.label + '">';
+      items.forEach(function (r) {
+        html += '<option value="' + r.id + '">' + r.name + ' · ' + RH.formatDateKo(r.date) +
+          (r.status === 'expected' ? ' 예상' : '') + '</option>';
+      });
+      html += '</optgroup>';
+    });
+    el.raceSelect.innerHTML = html;
   }
 
   function setLink(link, valEl, base, params, label) {
@@ -475,11 +564,39 @@
     if (valEl) valEl.textContent = label;
   }
 
-  // 준비물 체크리스트·보급 플래너로 종목을 넘기는 링크를 갱신
+  // 준비물 체크리스트·보급 플래너로 종목과 대회일을 넘기는 링크를 갱신
   function updateLinks() {
     var label = RACE_LABEL[state.race];
-    setLink(el.linkChecklist, el.linkChecklistVal, '../checklist/', { dist: state.race }, label);
+    setLink(el.linkChecklist, el.linkChecklistVal, '../checklist/', { dist: state.race, date: state.raceDate }, label);
     setLink(el.linkFuel, el.linkFuelVal, '../fuel/', { dist: state.race }, label);
+  }
+
+  // D-Day · 테이퍼링 시작일 · 카보로딩 시작일 카드
+  function renderRacePlan() {
+    var race = RH.raceById(state.raceId);
+    var sch = RH.raceSchedule(state.raceDate, todayStr());
+    if (el.racePlanSub) el.racePlanSub.textContent = race ? race.name : '직접 입력';
+    if (!sch) {
+      if (el.ddayVal) el.ddayVal.textContent = '--';
+      if (el.taperStart) el.taperStart.textContent = '-';
+      if (el.carbStart) el.carbStart.textContent = '-';
+      if (el.racePlanNote) el.racePlanNote.textContent = '대회 날짜를 넣으면 D-Day와 시작일을 계산합니다.';
+      return;
+    }
+    el.ddayVal.textContent = sch.ddayLabel;
+    el.taperStart.textContent = sch.taperStart ? RH.formatDateKo(sch.taperStart) : '-';
+    el.carbStart.textContent = sch.carbStart ? RH.formatDateKo(sch.carbStart) : '-';
+
+    var note = RH.formatDateLongKo(state.raceDate) + ' 출발 기준. ';
+    if (sch.passed) {
+      note += '대회일이 지났습니다. 다음 대회 날짜를 넣어 주세요.';
+    } else {
+      note += '테이퍼링은 대회 ' + sch.planWeeks + '주 전 주부터, 카보로딩은 대회 3일 전부터 시작합니다.';
+      if (race && race.status === 'expected') {
+        note += ' 이 대회의 2027년 일정은 아직 공식 발표 전이라 예년 기준으로 잡은 예상일입니다. 발표 뒤 날짜를 직접 고쳐 주세요.';
+      }
+    }
+    el.racePlanNote.textContent = note;
   }
 
   function renderTaper() {
@@ -558,6 +675,7 @@
 
   function render() {
     el.tabs.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tab === state.tab ? 'true' : 'false'); });
+    if (el.raceSelect) el.raceSelect.value = state.raceId;
     el.panelTaper.classList.toggle('hidden', state.tab !== 'taper');
     el.panelBuild.classList.toggle('hidden', state.tab !== 'build');
     el.raceBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.race === state.race ? 'true' : 'false'); });
@@ -565,6 +683,7 @@
 
     if (state.tab === 'taper') renderTaper(); else renderBuild();
 
+    renderRacePlan();
     updateLinks();
   }
 
@@ -572,6 +691,7 @@
     el.raceDate.value = state.raceDate;
     el.peak.value = state.peak;
     el.current.value = state.current;
+    if (el.raceSelect) el.raceSelect.value = state.raceId;
   }
 
   el.tabs.forEach(function (b) {
@@ -598,9 +718,39 @@
   el.raceDate.addEventListener('input', function () {
     if (!el.raceDate.value) return;
     state.raceDate = el.raceDate.value;
+    // 날짜를 직접 고치면 대회 선택을 ‘직접 날짜 입력’으로 되돌린다.
+    var race = RH.raceById(state.raceId);
+    if (race && race.date !== state.raceDate) {
+      state.raceId = '';
+      save(LS.raceId, '');
+      if (el.raceSelect) el.raceSelect.value = '';
+    }
     try { localStorage.setItem('rh-taper-date', state.raceDate); } catch (e) {}
     render();
   });
+
+  if (el.raceSelect) {
+    el.raceSelect.addEventListener('change', function () {
+      var id = el.raceSelect.value;
+      var race = RH.raceById(id);
+      state.raceId = race ? race.id : '';
+      save(LS.raceId, state.raceId);
+      if (race) {
+        state.raceDate = race.date;
+        try { localStorage.setItem('rh-taper-date', state.raceDate); } catch (e) {}
+        if (RACE_LABEL[race.defaultDist]) {
+          state.race = race.defaultDist;
+          save(LS.race, state.race);
+        }
+        el.raceNote.textContent = race.full + ' · ' + RH.formatDateLongKo(race.date) +
+          (race.status === 'expected' ? ' (예상)' : '') + ' · ' + race.note;
+      } else {
+        el.raceNote.textContent = '대회를 고르면 종목과 대회 날짜가 자동으로 채워집니다. 직접 날짜를 넣으세요.';
+      }
+      syncInputs();
+      render();
+    });
+  }
 
   function bindNum(input, key, lo, hi) {
     input.addEventListener('input', function () {
@@ -614,6 +764,7 @@
   bindNum(el.peak, 'peak', 10, 250);
   bindNum(el.current, 'current', 5, 150);
 
+  buildRaceOptions();
   syncInputs();
   applyQuery();
   render();

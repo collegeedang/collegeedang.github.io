@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VDOT 훈련 페이스 계산기 · 이지·마라톤·역치·인터벌 존 | 데일리 툴 허브</title>
-<meta name="description" content="최근 5K·10K·하프·풀코스 기록으로 VDOT을 계산하고 이지·마라톤·역치·인터벌·리피티션 다섯 훈련 존의 페이스와 거리별 예상 기록을 확인하세요.">
+<meta name="description" content="최근 5K·10K·하프·풀코스 기록으로 VDOT을 계산하고 이지·마라톤·역치·인터벌·리피티션 다섯 훈련 존의 페이스와 거리별 예상 기록을 확인하세요. 결과는 이미지 카드(PNG)로 저장할 수 있습니다.">
 <meta name="keywords" content="VDOT 계산기, 훈련 페이스, 이지 페이스, 역치 페이스, 인터벌 페이스, 잭 대니얼스, 러닝 훈련 존">
 <meta name="theme-color" content="#0f9d6b">
 <link rel="canonical" href="https://collegeedang.github.io/vdot/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=20261207d">
+<link rel="stylesheet" href="../assets/style.css?v=20261207e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -17,7 +17,7 @@
 <meta property="og:description" content="최근 기록으로 VDOT을 계산하고 이지·마라톤·역치·인터벌·리피티션 페이스를 확인하세요.">
 <meta property="og:url" content="https://collegeedang.github.io/vdot/">
 <meta name="twitter:card" content="summary">
-<script src="../assets/site.js?v=20261207d" defer></script>
+<script src="../assets/site.js?v=20261207e" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -172,6 +172,10 @@
               </div>
             </div>
             <p class="field-note mb-0">표시된 값은 각 존 범위의 중간값입니다. 존별 범위는 아래 표에서 확인하세요.</p>
+            <div class="btn-row mt-16">
+              <button class="btn secondary small" type="button" id="card-btn">🖼️ 결과 카드 이미지 저장</button>
+            </div>
+            <p class="field-note mb-0" id="card-status" aria-live="polite"></p>
           </div>
 
           <div class="card connect-card">
@@ -536,7 +540,8 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261207d"></script>
+<script src="../assets/calc.js?v=20261207e"></script>
+<script src="../assets/card.js?v=20261207e"></script>
 <script>
 (function () {
   'use strict';
@@ -587,7 +592,9 @@
     linkWp: document.getElementById('link-weather-pace'),
     linkWpVal: document.getElementById('link-weather-pace-val'),
     linkFuel: document.getElementById('link-fuel'),
-    linkFuelVal: document.getElementById('link-fuel-val')
+    linkFuelVal: document.getElementById('link-fuel-val'),
+    cardBtn: document.getElementById('card-btn'),
+    cardStatus: document.getElementById('card-status')
   };
 
   var PRESETS = {
@@ -629,6 +636,29 @@
   function midPace(zone) {
     return (zone.paceLo + zone.paceHi) / 2;
   }
+
+  // 결과 카드 이미지에 담을 내용(스펙)
+  var currentSpec = null;
+
+  function syncCardButton() {
+    if (!el.cardBtn) return;
+    el.cardBtn.disabled = !currentSpec;
+    el.cardBtn.dataset.spec = currentSpec ? JSON.stringify(currentSpec) : '';
+  }
+
+  el.cardBtn.addEventListener('click', function () {
+    if (!currentSpec || typeof RHCard === 'undefined') {
+      el.cardStatus.textContent = '카드를 만들 수 없습니다. 기록을 다시 확인해 주세요.';
+      return;
+    }
+    try {
+      var name = RHCard.download(currentSpec, RHCard.fileName('vdot'));
+      el.cardStatus.textContent = name ? '결과 카드 이미지를 저장했습니다. (' + name + ')' : '이미지를 만들지 못했습니다.';
+    } catch (e) {
+      el.cardStatus.textContent = '이미지 저장에 실패했습니다. 브라우저를 바꿔 다시 시도해 주세요.';
+    }
+    setTimeout(function () { el.cardStatus.textContent = ''; }, 5000);
+  });
 
   // --- 도구 간 연결: 주소창의 쿼리 파라미터를 localStorage 값보다 우선 적용 ---
   function applyQuery() {
@@ -677,7 +707,6 @@
     el.buttons.forEach(function (b) {
       b.setAttribute('aria-pressed', b.dataset.kmKey === state.distKey ? 'true' : 'false');
     });
-
     var dist = DIST[state.distKey];
     var sec = RH.hmsToSec(state.h, state.m, state.s);
     var vdot = sec > 0 ? RH.vdotFromRace(dist.meters, sec) : 0;
@@ -712,7 +741,14 @@
       }).join('');
 
       updateLinks(vdot, dist, sec);
+
+      currentSpec = RH.vdotCardSpec({
+        vdot: vdot,
+        sub: dist.label.replace(/\s*\([^)]*\)\s*$/, '') + ' · ' + RH.formatTime(sec) +
+          ' · ' + RH.formatPace(sec / dist.km) + '/km'
+      });
     } else {
+      currentSpec = null;
       el.easy.textContent = '--:--';
       el.tempo.textContent = '--:--';
       el.interval.textContent = '--:--';
@@ -723,6 +759,7 @@
     el.h.value = state.h;
     el.m.value = state.m;
     el.s.value = state.s;
+    syncCardButton();
   }
 
   el.buttons.forEach(function (b) {

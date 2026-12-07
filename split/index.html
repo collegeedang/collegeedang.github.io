@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>레이스 스플릿 전략표 생성기 · 이븐·네거티브 스플릿 | 데일리 툴 허브</title>
-<meta name="description" content="목표 기록과 전략(이븐·네거티브 1~3%·포지티브)을 고르면 5km 단위 구간 페이스와 누적 통과 시간을 표로 만들어 줍니다. 인쇄·복사해서 대회에 들고 가세요.">
+<meta name="description" content="목표 기록과 전략(이븐·네거티브 1~3%·포지티브)을 고르면 5km 단위 구간 페이스와 누적 통과 시간을 표로 만들어 줍니다. 인쇄·복사하거나 결과 카드 이미지(PNG)로 저장해 대회에 들고 가세요.">
 <meta name="keywords" content="네거티브 스플릿, 레이스 스플릿, 마라톤 페이스 표, 이븐 페이스, 5km 스플릿, 대회 페이스 전략">
 <meta name="theme-color" content="#0f9d6b">
 <link rel="canonical" href="https://collegeedang.github.io/split/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=20261207d">
+<link rel="stylesheet" href="../assets/style.css?v=20261207e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -17,7 +17,7 @@
 <meta property="og:description" content="이븐·네거티브·포지티브 스플릿을 5km 단위 표로. 인쇄해서 대회에 들고 가세요.">
 <meta property="og:url" content="https://collegeedang.github.io/split/">
 <meta name="twitter:card" content="summary">
-<script src="../assets/site.js?v=20261207d" defer></script>
+<script src="../assets/site.js?v=20261207e" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -214,8 +214,10 @@
             <div class="btn-row mt-16 no-print">
               <button class="btn small" type="button" id="print-btn">표 인쇄하기</button>
               <button class="btn secondary small" type="button" id="copy-btn">표 복사하기</button>
+              <button class="btn secondary small" type="button" id="card-btn">🖼️ 결과 카드 이미지 저장</button>
             </div>
             <p class="field-note no-print" id="copy-status" aria-live="polite"></p>
+            <p class="field-note no-print" id="card-status" aria-live="polite"></p>
             <p class="field-note">
               구간 페이스는 그 5km를 달릴 때의 목표 페이스, 누적 시간은 출발 후 그 지점을 통과해야 하는 시각입니다.
               보급소 정지 시간은 포함하지 않았으므로, 정지가 잦다면 목표를 1~2분 여유 있게 잡으세요.
@@ -398,7 +400,8 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261207d"></script>
+<script src="../assets/calc.js?v=20261207e"></script>
+<script src="../assets/card.js?v=20261207e"></script>
 <script>
 (function () {
   'use strict';
@@ -450,7 +453,9 @@
     body: document.getElementById('split-body'),
     printBtn: document.getElementById('print-btn'),
     copyBtn: document.getElementById('copy-btn'),
-    copyStatus: document.getElementById('copy-status')
+    copyStatus: document.getElementById('copy-status'),
+    cardBtn: document.getElementById('card-btn'),
+    cardStatus: document.getElementById('card-status')
   };
 
   var PRESETS = {
@@ -473,6 +478,15 @@
     if (state.pct === 0) return '이븐 페이스';
     if (state.pct < 0) return '네거티브 ' + Math.abs(state.pct) + '%';
     return '포지티브 ' + state.pct + '%';
+  }
+
+  // 결과 카드 이미지에 담을 내용(스펙)
+  var currentSpec = null;
+
+  function syncCardButton() {
+    if (!el.cardBtn) return;
+    el.cardBtn.disabled = !currentSpec;
+    el.cardBtn.dataset.spec = currentSpec ? JSON.stringify(currentSpec) : '';
   }
 
   function strategySentence() {
@@ -590,6 +604,14 @@
     }).join('');
 
     el.copyBtn.dataset.text = buildCopyText(plan, km, totalSec);
+
+    currentSpec = RH.splitCardSpec({
+      plan: plan,
+      sub: distanceName() + ' · ' + strategyName(),
+      halfLabel: km > 21.2 ? '하프 21.1K 통과' : '완주 기록',
+      halfSec: km > 21.2 ? halfTime(plan, km) : totalSec
+    });
+    syncCardButton();
   }
 
   function halfTime(plan, km) {
@@ -645,6 +667,20 @@
   });
 
   el.printBtn.addEventListener('click', function () { window.print(); });
+
+  el.cardBtn.addEventListener('click', function () {
+    if (!currentSpec || typeof RHCard === 'undefined') {
+      el.cardStatus.textContent = '카드를 만들 수 없습니다. 목표 기록을 다시 확인해 주세요.';
+      return;
+    }
+    try {
+      var name = RHCard.download(currentSpec, RHCard.fileName('split'));
+      el.cardStatus.textContent = name ? '결과 카드 이미지를 저장했습니다. (' + name + ')' : '이미지를 만들지 못했습니다.';
+    } catch (e) {
+      el.cardStatus.textContent = '이미지 저장에 실패했습니다. 브라우저를 바꿔 다시 시도해 주세요.';
+    }
+    setTimeout(function () { el.cardStatus.textContent = ''; }, 5000);
+  });
 
   el.copyBtn.addEventListener('click', function () {
     var text = el.copyBtn.dataset.text || '';
