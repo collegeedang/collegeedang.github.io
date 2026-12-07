@@ -198,8 +198,14 @@
                 <small class="lc-val" id="link-weather-pace-val">마라톤 5:20/km</small>
                 <span class="lc-arrow" aria-hidden="true">→</span>
               </a>
+              <a class="link-chip" id="link-fuel" href="../fuel/">
+                <span class="lc-icon" aria-hidden="true">🍎</span>
+                <span class="lc-name">보급 플래너</span>
+                <small class="lc-val" id="link-fuel-val">10K · 50:00</small>
+                <span class="lc-arrow" aria-hidden="true">→</span>
+              </a>
             </nav>
-            <p class="field-note">예상 레이스 기록은 페이스·구간표로, 마라톤 페이스는 더위 보정으로 바로 넘깁니다.</p>
+            <p class="field-note">예상 레이스 기록은 페이스·구간표·보급 계획으로, 마라톤 페이스는 더위 보정으로 바로 넘깁니다.</p>
           </div>
 
           <div class="card">
@@ -579,7 +585,9 @@
     linkSplit: document.getElementById('link-split'),
     linkSplitVal: document.getElementById('link-split-val'),
     linkWp: document.getElementById('link-weather-pace'),
-    linkWpVal: document.getElementById('link-weather-pace-val')
+    linkWpVal: document.getElementById('link-weather-pace-val'),
+    linkFuel: document.getElementById('link-fuel'),
+    linkFuelVal: document.getElementById('link-fuel-val')
   };
 
   var PRESETS = {
@@ -660,6 +668,7 @@
     var label = dist.label.replace(/\s*\([^)]*\)\s*$/, '') + ' · ' + RH.formatTime(sec);
     setLink(el.linkPace, el.linkPaceVal, '../pace/', { dist: state.distKey, time: time }, label);
     setLink(el.linkSplit, el.linkSplitVal, '../split/', { dist: state.distKey, time: time }, label);
+    setLink(el.linkFuel, el.linkFuelVal, '../fuel/', { dist: state.distKey, time: time }, label);
     var mPace = midPace(RH.zonesForVdot(vdot)[1]);
     setLink(el.linkWp, el.linkWpVal, '../weather-pace/', { pace: Math.round(mPace) }, '마라톤 ' + RH.formatPace(mPace) + '/km');
   }
