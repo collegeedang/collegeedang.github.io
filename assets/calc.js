@@ -1038,7 +1038,7 @@
     var rows = zones.map(function (z) {
       return {
         label: z.name,
-        note: z.pctLabel,
+        note: String(z.pctLabel).replace('100% 속도의 ', '속도 '),
         value: formatPace(z.paceHi) + '~' + formatPace(z.paceLo) + ' /km'
       };
     });

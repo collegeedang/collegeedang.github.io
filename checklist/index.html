@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0f9d6b">
 <link rel="canonical" href="https://collegeedang.github.io/checklist/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=20261207f">
+<link rel="stylesheet" href="../assets/style.css?v=20261207g">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -17,7 +17,7 @@
 <meta property="og:description" content="종목과 계절에 맞는 준비물 목록을 체크하고 저장하세요.">
 <meta property="og:url" content="https://collegeedang.github.io/checklist/">
 <meta name="twitter:card" content="summary">
-<script src="../assets/site.js?v=20261207f" defer></script>
+<script src="../assets/site.js?v=20261207g" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -357,7 +357,7 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261207f"></script>
+<script src="../assets/calc.js?v=20261207g"></script>
 <script>
 (function () {
   'use strict';
@@ -527,6 +527,9 @@
       state.raceId = upcoming.id;
       state.raceDate = upcoming.date;
       if (!savedDist && DIST_LABEL[upcoming.defaultDist]) state.dist = upcoming.defaultDist;
+      if (DIST_LABEL[state.dist] && upcoming.dists.indexOf(state.dist) < 0) {
+        state.dist = upcoming.defaultDist;
+      }
       if (!savedSeason) {
         var defaultSeason = seasonForDate(upcoming.date);
         if (defaultSeason) state.season = defaultSeason;
@@ -581,6 +584,12 @@
     if (RH.parseDayStr(q.date)) {
       state.raceDate = q.date;
       try { localStorage.setItem('rh-checklist-date', state.raceDate); } catch (e) { /* 무시 */ }
+      // 넘겨받은 날짜가 고른 대회 날짜와 다르면 대회 선택을 풀어 이름과 날짜가 어긋나지 않게 한다.
+      var picked = RH.raceById(state.raceId);
+      if (picked && picked.date !== state.raceDate) {
+        state.raceId = '';
+        try { localStorage.removeItem('rh-checklist-race'); } catch (e) { /* 무시 */ }
+      }
     }
     var season = seasonForDate(state.raceDate);
     if (season && (qRace || RH.parseDayStr(q.date))) {
@@ -620,8 +629,7 @@
       return;
     }
     var parts = [];
-    parts.push(race ? race.full : '직접 입력한 대회');
-    if (sch) {
+    parts.push(race ? race.full : '직접 입력한 대회');    if (sch) {
       parts.push(RH.formatDateLongKo(state.raceDate));
       parts.push(sch.ddayLabel);
       if (race && race.status === 'expected') parts.push('일정 미확정');
@@ -637,7 +645,7 @@
   // 테이퍼링·보급 플래너로 종목과 대회일을 넘기는 링크를 갱신
   function updateLinks() {
     var label = DIST_LABEL[state.dist];
-    setLink(el.linkTaper, el.linkTaperVal, '../taper/', { dist: state.dist, date: state.raceDate }, label);
+    setLink(el.linkTaper, el.linkTaperVal, '../taper/', { dist: state.dist, date: state.raceDate, race: state.raceId }, label);
     setLink(el.linkFuel, el.linkFuelVal, '../fuel/', { dist: state.dist }, label);
   }
 
