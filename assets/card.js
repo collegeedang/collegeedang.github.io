@@ -137,27 +137,27 @@
     var headline = String(spec.headline || '');
     var unit = String(spec.unit || '');
     var maxWidth = W - PAD * 2 - (unit ? 190 : 0);
-    var size = fitFont(ctx, headline, maxWidth, 168, 800, true, 64);
+    var size = fitFont(ctx, headline, maxWidth, 150, 800, true, 58);
 
     ctx.fillStyle = COLOR.text;
     ctx.font = font(size, 800, true);
     ctx.textBaseline = 'alphabetic';
-    ctx.fillText(headline, PAD, top + 168);
+    ctx.fillText(headline, PAD, top + 150);
 
     if (unit) {
       var hw = ctx.measureText(headline).width;
       ctx.fillStyle = COLOR.accent;
-      ctx.font = font(Math.max(34, Math.round(size * 0.30)), 700, false);
-      ctx.fillText(unit, PAD + hw + 18, top + 160);
+      ctx.font = font(Math.max(32, Math.round(size * 0.30)), 700, false);
+      ctx.fillText(unit, PAD + hw + 18, top + 144);
     }
 
     var sub = String(spec.sub || '');
-    var subSize = fitFont(ctx, sub, W - PAD * 2, 34, 600, false, 22);
+    var subSize = fitFont(ctx, sub, W - PAD * 2, 33, 600, false, 22);
     ctx.fillStyle = COLOR.textSoft;
     ctx.font = font(subSize, 600, false);
-    ctx.fillText(sub, PAD, top + 232);
+    ctx.fillText(sub, PAD, top + 214);
 
-    return top + 232;
+    return top + 214;
   }
 
   function drawMetrics(ctx, metrics, top) {
@@ -165,12 +165,12 @@
     var gap = 22;
     var n = Math.min(3, metrics.length);
     var boxW = (W - PAD * 2 - gap * (n - 1)) / n;
-    var boxH = 150;
+    var boxH = 136;
 
     for (var i = 0; i < n; i++) {
       var x = PAD + i * (boxW + gap);
       ctx.fillStyle = COLOR.panel;
-      roundRect(ctx, x, top + 34, boxW, boxH, 22);
+      roundRect(ctx, x, top + 30, boxW, boxH, 22);
       ctx.fill();
       ctx.strokeStyle = COLOR.panelLine;
       ctx.lineWidth = 2;
@@ -182,14 +182,14 @@
       ctx.fillStyle = COLOR.muted;
       var lSize = fitFont(ctx, label, boxW - 36, 24, 600, false, 16);
       ctx.font = font(lSize, 600, false);
-      ctx.fillText(label, x + 20, top + 86);
+      ctx.fillText(label, x + 20, top + 78);
 
       ctx.fillStyle = COLOR.text;
       var vSize = fitFont(ctx, value, boxW - 36, 38, 800, true, 18);
       ctx.font = font(vSize, 800, true);
-      ctx.fillText(value, x + 20, top + 142);
+      ctx.fillText(value, x + 20, top + 130);
     }
-    return top + 34 + boxH;
+    return top + 30 + boxH;
   }
 
   function drawTable(ctx, spec, top) {
@@ -198,20 +198,22 @@
 
     ctx.fillStyle = COLOR.accent;
     ctx.font = font(24, 800, false);
-    letterSpaced(ctx, String(spec.tableTitle || ''), PAD, top + 64, 0.6);
+    letterSpaced(ctx, String(spec.tableTitle || ''), PAD, top + 56, 0.6);
 
-    var listTop = top + 96;
-    var bottom = H - 190;
-    var rowH = Math.min(78, Math.max(44, (bottom - listTop) / rows.length));
+    var listTop = top + 88;
+    var bottom = H - 198;
+    var rowH = Math.min(74, Math.max(34, (bottom - listTop) / rows.length));
+    var rowFont = Math.max(19, Math.min(31, Math.round(rowH * 0.66)));
+    var noteFont = Math.max(17, Math.min(25, Math.round(rowH * 0.56)));
     var valueMax = 300;
 
     for (var i = 0; i < rows.length; i++) {
       var y = listTop + rowH * i;
-      var base = y + rowH * 0.66;
+      var base = y + rowH * 0.68;
 
       ctx.fillStyle = COLOR.text;
       var label = String(rows[i].label || '');
-      var lSize = fitFont(ctx, label, W - PAD * 2 - valueMax - (rows[i].note ? 150 : 0), 31, 600, false, 17);
+      var lSize = fitFont(ctx, label, W - PAD * 2 - valueMax - (rows[i].note ? 150 : 0), rowFont, 600, false, 16);
       ctx.textAlign = 'left';
       ctx.font = font(lSize, 600, false);
       ctx.fillText(label, PAD, base);
@@ -219,13 +221,13 @@
       if (rows[i].note) {
         ctx.fillStyle = COLOR.muted;
         ctx.textAlign = 'right';
-        ctx.font = font(25, 500, true);
+        ctx.font = font(noteFont, 500, true);
         ctx.fillText(String(rows[i].note), W - PAD - valueMax - 24, base);
       }
 
       ctx.fillStyle = COLOR.text;
       ctx.textAlign = 'right';
-      var vSize = fitFont(ctx, String(rows[i].value || ''), valueMax - 10, 31, 700, true, 18);
+      var vSize = fitFont(ctx, String(rows[i].value || ''), valueMax - 10, rowFont, 700, true, 17);
       ctx.font = font(vSize, 700, true);
       ctx.fillText(String(rows[i].value || ''), W - PAD, base);
       ctx.textAlign = 'left';
