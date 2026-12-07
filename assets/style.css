@@ -1556,18 +1556,23 @@ table.data tr.is-key td {
 }
 
 .link-chip {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "icon name arrow"
+    "icon val arrow";
   align-items: center;
-  gap: 6px;
+  column-gap: 8px;
+  row-gap: 2px;
   min-width: 0;
-  padding: 8px 10px;
+  padding: 9px 11px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface-2);
   color: var(--text);
   font-size: 13px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.25;
   text-decoration: none;
   transition: border-color 0.15s, background 0.15s, color 0.15s;
 }
@@ -1584,17 +1589,21 @@ table.data tr.is-key td {
 }
 
 .link-chip .lc-icon {
+  grid-area: icon;
   font-size: 15px;
   line-height: 1;
 }
 
 .link-chip .lc-name {
-  flex: none;
+  grid-area: name;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .link-chip .lc-val {
-  flex: 1 1 auto;
+  grid-area: val;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1608,8 +1617,7 @@ table.data tr.is-key td {
 .link-chip:hover .lc-val { color: var(--accent-text); }
 
 .link-chip .lc-arrow {
-  flex: none;
-  margin-left: auto;
+  grid-area: arrow;
   color: var(--muted-2);
   font-weight: 800;
 }
