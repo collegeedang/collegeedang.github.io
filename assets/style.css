@@ -1550,8 +1550,8 @@ table.data tr.is-key td {
 /* ---------- 이어서 계산 (도구 간 값 연결) ---------- */
 
 .link-bar {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 8px;
 }
 
@@ -1605,8 +1605,8 @@ table.data tr.is-key td {
   font-weight: 800;
 }
 
-@media (max-width: 560px) {
-  .link-chip { flex: 1 1 100%; }
+@media (max-width: 380px) {
+  .link-chip { font-size: 13px; }
 }
 
 @media print {
