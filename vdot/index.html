@@ -628,10 +628,15 @@
     var qDist = RH.parseDistanceParam(q.dist);
     var qTime = RH.parseSecondsParam(q.time);
 
-    if (qDist) {
+    if (qDist && !DIST[qDist.key] && qTime) {
+      // 직접 입력 거리는 VDOT 계산기가 표준 종목만 받으므로, 같은 VDOT이 되는 기록으로 환산한다.
+      state.distKey = RH.nearestDistanceKey(qDist.km);
+      qTime = RH.equivalentTime(qDist.km, qTime, DIST[state.distKey].km);
+    } else if (qDist) {
       state.distKey = DIST[qDist.key] ? qDist.key : RH.nearestDistanceKey(qDist.km);
-      save(LS.dist, state.distKey);
     }
+    if (qDist) save(LS.dist, state.distKey);
+
     if (qTime) {
       var t = RH.secToHms(qTime);
       state.h = RH.clamp(t.h, 0, 23);

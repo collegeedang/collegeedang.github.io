@@ -911,6 +911,14 @@
     return best;
   }
 
+  // 같은 수행력(VDOT)을 다른 거리의 기록으로 환산. 예: 15K 1:10:00 → 10K 기록
+  function equivalentTime(km, sec, targetKm) {
+    if (!isNum(km) || !isNum(sec) || km <= 0 || sec <= 0) return 0;
+    if (!isNum(targetKm) || targetKm <= 0) return 0;
+    var vdot = vdotFromRace(km * 1000, sec);
+    return raceTimeForVdot(vdot, targetKm * 1000);
+  }
+
   /* ---------------- 기타 ---------------- */
 
   function sum(arr) {
@@ -975,6 +983,7 @@
     parsePaceParam: parsePaceParam,
     parseDistanceParam: parseDistanceParam,
     nearestDistanceKey: nearestDistanceKey,
+    equivalentTime: equivalentTime,
     daysBetween: daysBetween,
     weeksUntilRace: weeksUntilRace,
     sum: sum,
