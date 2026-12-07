@@ -832,6 +832,85 @@
     return Math.ceil(days / 7);
   }
 
+  /* ---------------- 도구 간 연결 (URL 쿼리 파라미터) ---------------- */
+
+  // "?dist=10k&time=3000" → { dist: '10k', time: '3000' }
+  // URLSearchParams 를 먼저 쓰고, 없는 환경(구형 브라우저·테스트)에서는 직접 나눕니다.
+  function readQuery(search) {
+    var out = {};
+    if (!search) return out;
+    var q = String(search);
+    if (q.charAt(0) === '?') q = q.slice(1);
+    if (!q) return out;
+    if (typeof URLSearchParams !== 'undefined') {
+      try {
+        var sp = new URLSearchParams(q);
+        var found = false;
+        sp.forEach(function (v, k) { out[k] = v; found = true; });
+        if (found) return out;
+      } catch (e) { out = {}; }
+    }
+    q.split('&').forEach(function (pair) {
+      if (!pair) return;
+      var i = pair.indexOf('=');
+      out[decodePart(i < 0 ? pair : pair.slice(0, i))] = decodePart(i < 0 ? '' : pair.slice(i + 1));
+    });
+    return out;
+  }
+
+  function decodePart(s) {
+    try { return decodeURIComponent(String(s).replace(/\+/g, ' ')); } catch (e) { return String(s); }
+  }
+
+  // { dist: '10k', time: 3000 } → "?dist=10k&time=3000" (빈 값은 생략)
+  function buildQuery(params) {
+    var parts = [];
+    var obj = params || {};
+    Object.keys(obj).forEach(function (k) {
+      var v = obj[k];
+      if (v === null || v === undefined || v === '') return;
+      parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(String(v)));
+    });
+    return parts.length ? '?' + parts.join('&') : '';
+  }
+
+  // 기록 파라미터: "3000"(초), "50:00", "1:45:00" → 초. 해석할 수 없으면 null
+  function parseSecondsParam(v) {
+    if (v === null || v === undefined || v === '') return null;
+    var str = String(v).trim().replace(',', '.');
+    var sec = str.indexOf(':') >= 0 ? parseTime(str) : parseFloat(str);
+    if (!isNum(sec) || sec <= 0 || sec > 86400) return null;
+    return sec;
+  }
+
+  // 페이스 파라미터: "300"(초/km), "5:00" → 초/km. 해석할 수 없으면 null
+  function parsePaceParam(v) {
+    var sec = parseSecondsParam(v);
+    if (sec === null || sec < 60 || sec > 3600) return null;
+    return sec;
+  }
+
+  // 거리 파라미터: '5k'|'10k'|'half'|'full' 또는 숫자(km) → { key, km }
+  function parseDistanceParam(v) {
+    if (v === null || v === undefined || v === '') return null;
+    var s = String(v).trim();
+    if (DISTANCES[s]) return { key: s, km: DISTANCES[s].km };
+    var n = parseFloat(s);
+    if (isNum(n) && n > 0 && n <= 300) return { key: 'custom', km: n };
+    return null;
+  }
+
+  // 숫자 거리(km) → 가장 가까운 표준 종목 키
+  function nearestDistanceKey(km) {
+    var best = 'full';
+    var gap = Infinity;
+    Object.keys(DISTANCES).forEach(function (k) {
+      var d = Math.abs(DISTANCES[k].km - km);
+      if (d < gap) { gap = d; best = k; }
+    });
+    return best;
+  }
+
   /* ---------------- 기타 ---------------- */
 
   function sum(arr) {
@@ -890,6 +969,12 @@
     taperRatios: taperRatios,
     taperPlan: taperPlan,
     buildProgression: buildProgression,
+    readQuery: readQuery,
+    buildQuery: buildQuery,
+    parseSecondsParam: parseSecondsParam,
+    parsePaceParam: parsePaceParam,
+    parseDistanceParam: parseDistanceParam,
+    nearestDistanceKey: nearestDistanceKey,
     daysBetween: daysBetween,
     weeksUntilRace: weeksUntilRace,
     sum: sum,

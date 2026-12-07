@@ -200,6 +200,28 @@
             <p class="field-note mb-0" id="mode-note">마지막 2주는 수면과 식사를 훈련만큼 챙기세요.</p>
           </div>
 
+          <div class="card connect-card">
+            <h2 class="card-title">
+              <span>대회 준비로 이어서 계산</span>
+              <small>종목이 함께 넘어갑니다</small>
+            </h2>
+            <nav class="link-bar" aria-label="대회 준비로 이어서 계산">
+              <a class="link-chip" id="link-checklist" href="../checklist/">
+                <span class="lc-icon" aria-hidden="true">🎒</span>
+                <span class="lc-name">준비물 체크리스트</span>
+                <small class="lc-val" id="link-checklist-val">풀코스</small>
+                <span class="lc-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="link-chip" id="link-fuel" href="../fuel/">
+                <span class="lc-icon" aria-hidden="true">🍎</span>
+                <span class="lc-name">보급 플래너</span>
+                <small class="lc-val" id="link-fuel-val">풀코스</small>
+                <span class="lc-arrow" aria-hidden="true">→</span>
+              </a>
+            </nav>
+            <p class="field-note">대회가 가까워졌다면 남은 일은 젤과 짐입니다. 같은 종목으로 보급 계획과 준비물 목록을 채워 두세요.</p>
+          </div>
+
           <div class="card">
             <h2 class="card-title">
               <span>주차별 계획</span>
@@ -425,8 +447,40 @@
     tableSub: document.getElementById('table-sub'),
     tableHead: document.getElementById('table-head'),
     body: document.getElementById('plan-body'),
-    tableNote: document.getElementById('table-note')
+    tableNote: document.getElementById('table-note'),
+    linkChecklist: document.getElementById('link-checklist'),
+    linkChecklistVal: document.getElementById('link-checklist-val'),
+    linkFuel: document.getElementById('link-fuel'),
+    linkFuelVal: document.getElementById('link-fuel-val')
   };
+
+  var RACE_LABEL = { '10k': '10K', 'half': '하프', 'full': '풀코스' };
+
+  // --- 도구 간 연결: 주소창의 쿼리 파라미터를 localStorage 값보다 우선 적용 ---
+  function applyQuery() {
+    var q = RH.readQuery(window.location ? window.location.search : '');
+    var qDist = RH.parseDistanceParam(q.dist);
+    if (!qDist) return;
+    var key = qDist.key;
+    if (!RACE_LABEL[key]) {
+      key = RH.nearestDistanceKey(qDist.km);
+      if (key === '5k') key = '10k';
+    }
+    state.race = key;
+    save(LS.race, state.race);
+  }
+
+  function setLink(link, valEl, base, params, label) {
+    if (link) link.setAttribute('href', base + RH.buildQuery(params));
+    if (valEl) valEl.textContent = label;
+  }
+
+  // 준비물 체크리스트·보급 플래너로 종목을 넘기는 링크를 갱신
+  function updateLinks() {
+    var label = RACE_LABEL[state.race];
+    setLink(el.linkChecklist, el.linkChecklistVal, '../checklist/', { dist: state.race }, label);
+    setLink(el.linkFuel, el.linkFuelVal, '../fuel/', { dist: state.race }, label);
+  }
 
   function renderTaper() {
     var weeks = RH.weeksUntilRace(state.raceDate, todayStr());
@@ -511,6 +565,7 @@
 
     if (state.tab === 'taper') renderTaper(); else renderBuild();
 
+    updateLinks();
   }
 
   function syncInputs() {
@@ -560,6 +615,7 @@
   bindNum(el.current, 'current', 5, 150);
 
   syncInputs();
+  applyQuery();
   render();
 })();
 

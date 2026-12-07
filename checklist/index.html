@@ -150,6 +150,28 @@
             <button class="btn ghost small" type="button" id="reset-btn">체크 모두 지우기</button>
           </div>
         </div>
+
+        <div class="card connect-card">
+          <h2 class="card-title">
+            <span>대회 준비로 이어서 계산</span>
+            <small>종목이 함께 넘어갑니다</small>
+          </h2>
+          <nav class="link-bar" aria-label="대회 준비로 이어서 계산">
+            <a class="link-chip" id="link-taper" href="../taper/">
+              <span class="lc-icon" aria-hidden="true">📅</span>
+              <span class="lc-name">테이퍼링 계획</span>
+              <small class="lc-val" id="link-taper-val">풀코스</small>
+              <span class="lc-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="link-chip" id="link-fuel" href="../fuel/">
+              <span class="lc-icon" aria-hidden="true">🍎</span>
+              <span class="lc-name">보급 플래너</span>
+              <small class="lc-val" id="link-fuel-val">풀코스</small>
+              <span class="lc-arrow" aria-hidden="true">→</span>
+            </a>
+          </nav>
+          <p class="field-note">준비물을 챙겼다면 남은 것은 감량과 보급입니다. 같은 종목으로 테이퍼링과 젤·수분 계획을 확인하세요.</p>
+        </div>
       </div>
 
       <div class="card" style="margin-top:20px">
@@ -329,6 +351,7 @@
   </div>
 </footer>
 
+<script src="../assets/calc.js"></script>
 <script>
 (function () {
   'use strict';
@@ -472,8 +495,38 @@
     progressFill: document.getElementById('progress-fill'),
     progressText: document.getElementById('progress-text'),
     progressMessage: document.getElementById('progress-message'),
-    resetBtn: document.getElementById('reset-btn')
+    resetBtn: document.getElementById('reset-btn'),
+    linkTaper: document.getElementById('link-taper'),
+    linkTaperVal: document.getElementById('link-taper-val'),
+    linkFuel: document.getElementById('link-fuel'),
+    linkFuelVal: document.getElementById('link-fuel-val')
   };
+
+  // --- 도구 간 연결: 주소창의 쿼리 파라미터를 localStorage 값보다 우선 적용 ---
+  function applyQuery() {
+    var q = RH.readQuery(window.location ? window.location.search : '');
+    var qDist = RH.parseDistanceParam(q.dist);
+    if (!qDist) return;
+    var key = qDist.key;
+    if (!DIST_LABEL[key]) {
+      key = RH.nearestDistanceKey(qDist.km);
+      if (key === '5k') key = '10k';
+    }
+    state.dist = key;
+    try { localStorage.setItem('rh-checklist-dist', state.dist); } catch (e) { /* 무시 */ }
+  }
+
+  function setLink(link, valEl, base, params, label) {
+    if (link) link.setAttribute('href', base + RH.buildQuery(params));
+    if (valEl) valEl.textContent = label;
+  }
+
+  // 테이퍼링·보급 플래너로 종목을 넘기는 링크를 갱신
+  function updateLinks() {
+    var label = DIST_LABEL[state.dist];
+    setLink(el.linkTaper, el.linkTaperVal, '../taper/', { dist: state.dist }, label);
+    setLink(el.linkFuel, el.linkFuelVal, '../fuel/', { dist: state.dist }, label);
+  }
 
   function persist() {
     try { localStorage.setItem(KEY, JSON.stringify(checks)); } catch (e) { /* 무시 */ }
@@ -514,6 +567,7 @@
 
     el.listTitle.textContent = DIST_LABEL[state.dist] + ' · ' + SEASON_LABEL[state.season] + ' 준비물';
     updateProgress();
+    updateLinks();
   }
 
   function updateProgress() {
@@ -579,6 +633,7 @@
   });
 
   syncButtons();
+  applyQuery();
   buildList();
 })();
 </script>

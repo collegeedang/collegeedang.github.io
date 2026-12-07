@@ -493,6 +493,33 @@
     save(LS.s, state.s);
   }
 
+  // --- 도구 간 연결: 주소창의 쿼리 파라미터를 localStorage 값보다 우선 적용 ---
+  function applyQuery() {
+    var q = RH.readQuery(window.location ? window.location.search : '');
+    var qDist = RH.parseDistanceParam(q.dist);
+    var qTime = RH.parseSecondsParam(q.time);
+
+    if (qDist) {
+      if (qDist.key === '10k' || qDist.key === 'half' || qDist.key === 'full') {
+        state.distKey = qDist.key;
+      } else {
+        state.distKey = 'custom';
+        state.customKm = RH.clamp(qDist.km, 1, 200);
+      }
+      save(LS.dist, state.distKey);
+      save(LS.custom, state.customKm);
+    }
+    if (qTime) {
+      var t = RH.secToHms(qTime);
+      state.h = RH.clamp(t.h, 0, 23);
+      state.m = RH.clamp(t.m, 0, 59);
+      state.s = RH.clamp(t.s, 0, 59);
+      save(LS.h, state.h);
+      save(LS.m, state.m);
+      save(LS.s, state.s);
+    }
+  }
+
   function renderPresets() {
     el.presetRow.innerHTML = '';
     (PRESETS[state.distKey] || []).forEach(function (p) {
@@ -644,6 +671,7 @@
   });
 
   normalizeTime();
+  applyQuery();
   renderPresets();
   render();
 })();

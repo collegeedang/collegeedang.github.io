@@ -224,6 +224,40 @@
             <p class="field-note" id="copy-status" aria-live="polite"></p>
           </div>
 
+          <div class="card connect-card">
+            <h2 class="card-title">
+              <span>이 기록으로 이어서 계산</span>
+              <small>값이 자동으로 채워집니다</small>
+            </h2>
+            <nav class="link-bar" aria-label="이 기록으로 이어서 계산">
+              <a class="link-chip" id="link-split" href="../split/">
+                <span class="lc-icon" aria-hidden="true">📋</span>
+                <span class="lc-name">스플릿 전략표</span>
+                <small class="lc-val" id="link-split-val">10K · 50:00</small>
+                <span class="lc-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="link-chip" id="link-vdot" href="../vdot/">
+                <span class="lc-icon" aria-hidden="true">📈</span>
+                <span class="lc-name">VDOT 훈련 존</span>
+                <small class="lc-val" id="link-vdot-val">10K · 50:00</small>
+                <span class="lc-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="link-chip" id="link-weather-pace" href="../weather-pace/">
+                <span class="lc-icon" aria-hidden="true">🌡️</span>
+                <span class="lc-name">날씨 페이스 보정</span>
+                <small class="lc-val" id="link-weather-pace-val">5:00/km</small>
+                <span class="lc-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="link-chip" id="link-fuel" href="../fuel/">
+                <span class="lc-icon" aria-hidden="true">🍎</span>
+                <span class="lc-name">보급 플래너</span>
+                <small class="lc-val" id="link-fuel-val">10K · 50:00</small>
+                <span class="lc-arrow" aria-hidden="true">→</span>
+              </a>
+            </nav>
+            <p class="field-note">같은 거리와 기록을 그대로 넘겨 5km 구간표, VDOT 훈련 존, 더위 보정 페이스, 젤·수분 계획을 이어서 만듭니다.</p>
+          </div>
+
           <div class="card">
             <h2 class="card-title">
               <span id="table-title">구간별 통과 시간</span>
@@ -577,7 +611,15 @@
     zoneList: document.getElementById('zone-list'),
     vdotCta: document.getElementById('vdot-cta'),
     copyBtn: document.getElementById('copy-btn'),
-    copyStatus: document.getElementById('copy-status')
+    copyStatus: document.getElementById('copy-status'),
+    linkSplit: document.getElementById('link-split'),
+    linkSplitVal: document.getElementById('link-split-val'),
+    linkVdot: document.getElementById('link-vdot'),
+    linkVdotVal: document.getElementById('link-vdot-val'),
+    linkWp: document.getElementById('link-weather-pace'),
+    linkWpVal: document.getElementById('link-weather-pace-val'),
+    linkFuel: document.getElementById('link-fuel'),
+    linkFuelVal: document.getElementById('link-fuel-val')
   };
 
   var PRESETS = {
@@ -616,6 +658,51 @@
   function distanceLabel(km) {
     if (state.distKey === 'custom') return km.toFixed(1).replace(/\.0$/, '') + 'K';
     return DIST[state.distKey].label;
+  }
+
+  // ‘하프 (21.0975km)’ → ‘하프’ — 칩 라벨에 쓸 짧은 이름
+  function shortDistanceLabel(km) {
+    return distanceLabel(km).replace(/\s*\([^)]*\)\s*$/, '');
+  }
+
+  // --- 도구 간 연결: 주소창의 쿼리 파라미터를 localStorage 값보다 우선 적용 ---
+  function applyQuery() {
+    var q = RH.readQuery(window.location ? window.location.search : '');
+    var qDist = RH.parseDistanceParam(q.dist);
+    var qTime = RH.parseSecondsParam(q.time);
+
+    if (qDist) {
+      state.distKey = qDist.key;
+      if (qDist.key === 'custom') state.customKm = RH.clamp(qDist.km, 0.1, 300);
+      save(LS.dist, state.distKey);
+      save(LS.custom, state.customKm);
+    }
+    if (qTime) {
+      var t = RH.secToHms(qTime);
+      state.h = RH.clamp(t.h, 0, 23);
+      state.m = RH.clamp(t.m, 0, 59);
+      state.s = RH.clamp(t.s, 0, 59);
+      state.mode = 'goal';
+      save(LS.h, state.h);
+      save(LS.m, state.m);
+      save(LS.s, state.s);
+      save(LS.mode, state.mode);
+    }
+  }
+
+  function setLink(link, valEl, base, params, label) {
+    if (link) link.setAttribute('href', base + RH.buildQuery(params));
+    if (valEl) valEl.textContent = label;
+  }
+
+  // 결과값을 다른 도구로 넘기는 링크를 갱신
+  function updateLinks(distParam, timeSec, paceSec, label) {
+    if (!(paceSec > 0) || !(timeSec > 0)) return;
+    var time = Math.round(timeSec);
+    setLink(el.linkSplit, el.linkSplitVal, '../split/', { dist: distParam, time: time }, label);
+    setLink(el.linkVdot, el.linkVdotVal, '../vdot/', { dist: distParam, time: time }, label);
+    setLink(el.linkFuel, el.linkFuelVal, '../fuel/', { dist: distParam, time: time }, label);
+    setLink(el.linkWp, el.linkWpVal, '../weather-pace/', { pace: Math.round(paceSec) }, RH.formatPace(paceSec) + '/km');
   }
 
   function totalGoalSec() {
@@ -726,6 +813,8 @@
     el.tableNote.textContent = '표의 페이스는 1km 기준입니다. 5km 구간 시간은 ' + RH.formatTime(pace * 5) + '입니다.';
 
     renderZones(vdot);
+    updateLinks(state.distKey === 'custom' ? Math.round(km * 10) / 10 : state.distKey,
+      totalSec, pace, shortDistanceLabel(km) + ' · ' + RH.formatTime(totalSec));
     el.copyBtn.dataset.summary = distName + ' ' + RH.formatTime(totalSec) + ' → ' + RH.formatPace(pace) + '/km';
   }
 
@@ -782,6 +871,8 @@
 
     el.copyBtn.dataset.summary = RH.formatPace(pace) + '/km → 10K ' + RH.formatTime(pace * 10) +
       ', 하프 ' + RH.formatTime(pace * 21.0975) + ', 풀 ' + RH.formatTime(pace * 42.195);
+
+    updateLinks('full', pace * 42.195, pace, '풀코스 · ' + RH.formatTime(pace * 42.195));
   }
 
   function render() {
@@ -893,6 +984,7 @@
   });
 
   normalizeTime();
+  applyQuery();
   renderPresets();
   render();
 })();

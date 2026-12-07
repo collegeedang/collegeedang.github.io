@@ -1546,3 +1546,69 @@ table.data tr.is-key td {
   .tool-grid.two-col { grid-template-columns: repeat(2, 1fr); }
   .tool-card.wide { grid-column: 1 / -1; }
 }
+
+/* ---------- 이어서 계산 (도구 간 값 연결) ---------- */
+
+.link-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.link-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.link-chip:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.link-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.link-chip .lc-icon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.link-chip .lc-name { white-space: nowrap; }
+
+.link-chip .lc-val {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.link-chip:hover .lc-val { color: var(--accent-text); }
+
+.link-chip .lc-arrow {
+  margin-left: auto;
+  color: var(--muted-2);
+  font-weight: 800;
+}
+
+@media (max-width: 560px) {
+  .link-chip { flex: 1 1 100%; }
+}
+
+@media print {
+  .connect-card { display: none !important; }
+}
