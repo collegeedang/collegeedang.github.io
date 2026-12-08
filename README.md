@@ -9,7 +9,7 @@
 
 ```
 running-hub/
-├── index.html            메인 허브 (러닝 도구 10종, 가이드 4편)
+├── index.html            메인 허브 (러닝 도구 10종, 가이드 4편, 내 대회 D-Day 대시보드)
 ├── pace/index.html       러닝 페이스 · 마라톤 완주 계산기
 ├── vdot/index.html       VDOT 훈련 페이스 계산기
 ├── hr-zone/index.html    심박수 존(HR Zone) 계산기
@@ -39,6 +39,17 @@ running-hub/
     ├── favicon.svg
     └── fonts/            JetBrains Mono (SIL OFL 1.1, OFL.txt 포함)
 ```
+
+## 내 대회 D-Day 대시보드
+
+홈 `#tools` 맨 위의 한 줄 대시보드입니다. 대회를 한 번 고정하면 D-Day, 목표 기록·페이스,
+테이퍼링 시작일, 준비물 진행률이 홈에 남습니다.
+
+- 저장 키: `dth_my_race_v1` — `{ id, name, date, dist, status, targetTime }` (localStorage)
+- 체크리스트 진행률은 `rh-checklist-v1`(체크 상태)과 `rh-checklist-set`(마지막으로 그린 목록)을 그대로 읽어 계산합니다.
+  두 화면의 숫자가 어긋나지 않도록 준비물 목록은 `assets/calc.js`의 `RH.checklistGroups` 한 곳에만 둡니다.
+- 동기화: 체크리스트·테이퍼링에서 대회를 고르면 고정 대회가 바뀌고, 홈의 빠른 계산기와 `/pace/`에서
+  같은 종목의 목표 기록을 계산하면 목표 기록이 갱신됩니다. 해제는 홈 대시보드의 `해제` 버튼입니다.
 
 ## 배포 메모
 

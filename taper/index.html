@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0f9d6b">
 <link rel="canonical" href="https://collegeedang.github.io/taper/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=20261208c">
+<link rel="stylesheet" href="../assets/style.css?v=20261208d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -17,7 +17,7 @@
 <meta property="og:description" content="2027 주요 마라톤을 고르면 D-Day·테이퍼링 시작일·카보로딩 시작일이 자동으로 나오는 무료 테이퍼링 플래너입니다.">
 <meta property="og:url" content="https://collegeedang.github.io/taper/">
 <meta name="twitter:card" content="summary">
-<script src="../assets/site.js?v=20261208c" defer></script>
+<script src="../assets/site.js?v=20261208d" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -415,7 +415,7 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261208c"></script>
+<script src="../assets/calc.js?v=20261208d"></script>
 <script>
 
 (function () {
@@ -474,6 +474,17 @@
   state.peak = RH.clamp(loadNum(LS.peak, 50), 10, 250);
   state.current = RH.clamp(loadNum(LS.current, 30), 5, 150);
   state.weeks = RH.clamp(loadNum(LS.weeks, 4), 4, 8);
+
+  // 저장된 선택이 없으면 홈에서 고정한 ‘내 대회’를 기본값으로 쓴다.
+  try {
+    var savedPick = localStorage.getItem('rh-taper-date') || localStorage.getItem(LS.raceId);
+    var mine = savedPick ? null : RH.readMyRace();
+    if (mine) {
+      state.raceDate = mine.date;
+      state.raceId = mine.id && RH.raceById(mine.id) ? mine.id : '';
+      if (mine.dist === '10k' || mine.dist === 'half' || mine.dist === 'full') state.race = mine.dist;
+    }
+  } catch (e) { /* 무시 */ }
 
   // 고른 대회에 없는 종목이 남아 있으면 그 대회의 기본 종목으로 맞춘다.
   var pickedRace = RH.raceById(state.raceId);
@@ -686,6 +697,15 @@
     el.tableNote.textContent = '10% 룰은 상한선입니다. 컨디션이 나쁘면 5%씩만 늘려도 됩니다.';
   }
 
+  // 고정한 대회의 종목을 바꾸면 홈 대시보드의 종목도 같이 바뀐다.
+  function syncPinnedDist() {
+    var prev = RH.readMyRace();
+    if (!prev || prev.id !== state.raceId || prev.date !== state.raceDate) return;
+    if (prev.dist === state.race) return;
+    prev.dist = state.race;
+    RH.saveMyRace(prev);
+  }
+
   function render() {
     el.tabs.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tab === state.tab ? 'true' : 'false'); });
     if (el.raceSelect) el.raceSelect.value = state.raceId;
@@ -719,6 +739,7 @@
       state.race = b.dataset.race;
       save(LS.race, state.race);
       render();
+      syncPinnedDist();
     });
   });
   el.weekBtns.forEach(function (b) {
@@ -759,6 +780,13 @@
           (race.status === 'expected' ? ' (예상)' : '') + ' · ' + race.note;
       } else {
         el.raceNote.textContent = '대회를 고르면 종목과 대회 날짜가 자동으로 채워집니다. 직접 날짜를 넣으세요.';
+      }
+      // 홈의 ‘내 대회’도 같은 대회로 맞춘다. (같은 대회·종목이면 목표 기록은 유지)
+      if (race) {
+        var prevPin = RH.readMyRace();
+        var keepTarget = prevPin && prevPin.id === race.id && prevPin.dist === state.race ? prevPin.targetTime : null;
+        var pin = RH.myRaceFromRace(race, state.race, keepTarget);
+        if (pin) RH.saveMyRace(pin);
       }
       syncInputs();
       render();

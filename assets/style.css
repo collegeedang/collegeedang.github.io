@@ -2145,3 +2145,219 @@ table.data tr.is-key td {
   .filter-tabs { display: none !important; }
   .hero { padding: 0; }
 }
+
+/* ---------- 내 대회 D-Day 미니 대시보드 ---------- */
+
+.dday-dash {
+  margin: 0 0 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.dday-dash.is-on {
+  border-color: var(--accent-line);
+  background:
+    linear-gradient(90deg, var(--accent-soft), transparent 62%),
+    var(--surface);
+}
+
+.dday-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 12px 16px;
+}
+
+.dday-custom-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  border-top: 1px dashed var(--line);
+}
+
+.dday-copy {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.dday-kicker {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.dday-prompt {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.dday-form {
+  display: flex;
+  flex: 1 1 320px;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dday-form .dday-select {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 13.5px;
+}
+
+.dday-form .btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.dday-custom-form {
+  flex-wrap: wrap;
+}
+
+.dday-input {
+  flex: 1 1 150px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text-strong);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.dday-input:focus {
+  outline: none;
+  border-color: var(--accent-line);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.dday-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted-2);
+}
+
+.dday-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 1px;
+}
+
+.dday-name {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text-strong);
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.dday-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+
+.dday-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin-top: 5px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.dday-meta b {
+  color: var(--text-strong);
+  font-weight: 700;
+}
+
+.dday-track {
+  height: 4px;
+  margin-top: 9px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.dday-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+.dday-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.dday-link,
+.dday-btn {
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.dday-link {
+  color: var(--accent-text);
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.dday-link:hover,
+.dday-btn:hover {
+  border-color: var(--accent-line);
+  color: var(--accent-text);
+}
+
+.dday-btn:active { transform: translateY(1px); }
+
+@media (max-width: 560px) {
+  .dday-row { padding: 11px 13px; gap: 9px; }
+  .dday-copy { flex: 1 1 100%; }
+  .dday-form { flex: 1 1 100%; }
+  .dday-custom-form .dday-input { flex: 1 1 100%; }
+  .dday-name { font-size: 14.5px; }
+  .dday-meta { gap: 2px 12px; font-size: 12px; }
+  .dday-actions { width: 100%; }
+}
+
+@media print {
+  .dday-dash { display: none !important; }
+}

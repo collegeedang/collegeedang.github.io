@@ -1013,6 +1013,257 @@
     };
   }
 
+  /* --------------- 대회 준비물 목록 (체크리스트 · 홈 대시보드 공용) --------------- */
+
+  // 종목·계절별 준비물 목록. 체크리스트 페이지와 홈 D-Day 대시보드가 같은 데이터를 쓴다.
+  var GEL_TEXT = {
+    '10k': '에너지젤 0~1개 (1시간 이내라면 없어도 됩니다)',
+    'half': '에너지젤 2~3개 (1개당 25g 기준)',
+    'full': '에너지젤 5~9개 (보급 플래너에서 개수 확인)'
+  };
+
+  function checklistGroups(dist, season) {
+    if (!GEL_TEXT[dist]) dist = 'full';
+    var g = [];
+
+    g.push({
+      icon: '🎫', title: '대회 필수', items: [
+        { id: 'bib', text: '참가번호(배번호) 수령 확인', desc: '모바일 등록증이면 화면 캡처·오프라인 저장' },
+        { id: 'id', text: '신분증 또는 등록 확인서', desc: '현장 수령 시 필요할 수 있습니다' },
+        { id: 'course', text: '코스 안내도 · 보급소 위치 확인', desc: '화장실, 짐 보관소 위치도 함께' },
+        { id: 'transport', text: '교통편 · 주차 · 출발 시간 확인', desc: '대회 당일 통제 구간을 확인하세요' },
+        { id: 'emergency', text: '비상 연락처 메모', desc: '휴대폰 잠금 화면에도 표시해 두면 좋습니다' },
+        { id: 'cash', text: '현금 · 교통카드', desc: '카드 결제가 안 되는 현장이 있습니다' }
+      ]
+    });
+
+    g.push({
+      icon: '🏃', title: '레이스 장비', items: [
+        { id: 'shoes', text: '대회용 러닝화', desc: '최소 2~3회 이상 신어 본 신발' },
+        { id: 'socks', text: '대회용 양말', desc: '솔기가 없는 익숙한 양말' },
+        { id: 'top', text: '레이스 상의', desc: '땀 배출이 좋은 소재' },
+        { id: 'bottom', text: '반바지 또는 타이즈', desc: '마찰이 없는 것을 선택' },
+        { id: 'bra', text: '스포츠 브라 (해당 시)', desc: '새것보다 익숙한 것' },
+        { id: 'watch', text: 'GPS 워치 · 충전 확인', desc: '전날 밤 100% 충전, 페이스 화면 설정' },
+        { id: 'phone', text: '휴대폰 · 충전 · 방수 케이스', desc: '비 오는 날 대비' },
+        { id: 'earphones', text: '이어폰 (사용 시)', desc: '대회 규정에 따라 제한될 수 있습니다' },
+        { id: 'pacecard', text: '스플릿 표 또는 목표 페이스 메모', desc: '인쇄해서 손목에 차면 가장 확실합니다' },
+        { id: 'lube', text: '마찰 방지 크림 · 밴드', desc: '겨드랑이, 사타구니, 젖꼭지' }
+      ]
+    });
+
+    g.push({
+      icon: '🍎', title: '보급 · 영양', items: [
+        { id: 'gels', text: GEL_TEXT[dist], desc: '대회에서 먹어 본 제품으로' },
+        { id: 'salt', text: '전해질 · 염분 보충제', desc: dist === '10k' ? '더운 날이 아니면 선택' : '땀을 많이 흘리면 필수에 가깝습니다' },
+        { id: 'bottle', text: '물병 또는 허리 벨트', desc: dist === '10k' ? '선택 사항' : '보급소 간격이 길면 유용합니다' },
+        { id: 'stomach', text: '개인 상비약', desc: '평소 복용하는 약·위장약 (의사와 상담 후)' },
+        { id: 'caffeine', text: '카페인 젤 (사용 시)', desc: '후반용으로 1개, 훈련에서 반응 확인' }
+      ]
+    });
+
+    var seasonItems;
+    if (season === 'summer') {
+      seasonItems = [
+        { id: 's-cap', text: '모자 · 바이저', desc: '챙이 넓은 것이 좋습니다' },
+        { id: 's-sun', text: '선크림 · 립밤', desc: '출발 30분 전에 바르세요' },
+        { id: 's-cool', text: '쿨링 타월 · 아이스 넥밴드', desc: '목 뒤를 식히면 체감 온도가 내려갑니다' },
+        { id: 's-vest', text: '통기성 좋은 민소매 · 반팔', desc: '젖은 옷은 무겁고 쓸립니다' },
+        { id: 's-salt', text: '염분 보충제 추가', desc: '땀을 많이 흘리는 날' }
+      ];
+    } else if (season === 'winter') {
+      seasonItems = [
+        { id: 'w-gloves', text: '장갑', desc: '손이 얼면 보급도 어려워집니다' },
+        { id: 'w-beanie', text: '비니 · 귀마개', desc: '체온의 상당 부분이 머리로 빠져나갑니다' },
+        { id: 'w-neck', text: '넥워머', desc: '입과 목을 보호' },
+        { id: 'w-jacket', text: '방풍 자켓 또는 긴팔', desc: '출발 직전까지 입고 있다가 벗을 수 있게' },
+        { id: 'w-throw', text: '버릴 옷 (오래된 긴팔)', desc: '출발 후 벗어 버리는 용도' },
+        { id: 'w-vaseline', text: '바셀린 · 보습제', desc: '건조한 바람으로 인한 갈라짐 방지' },
+        { id: 'w-hotpack', text: '핫팩', desc: '대기 시간이 길 때 유용합니다' }
+      ];
+    } else {
+      seasonItems = [
+        { id: 'm-wind', text: '바람막이 · 얇은 자켓', desc: '아침과 낮의 기온 차가 큽니다' },
+        { id: 'm-arm', text: '팔토시', desc: '더워지면 벗어서 보관' },
+        { id: 'm-tee', text: '여분 티셔츠', desc: '출발 전 대기용' },
+        { id: 'm-cap', text: '모자 (햇빛이 강한 날)', desc: '가을 오후 대회라면' }
+      ];
+    }
+
+    g.push({ icon: '🌤️', title: '날씨 대응', items: seasonItems });
+
+    g.push({
+      icon: '🧺', title: '도착 후 회복', items: [
+        { id: 'r-clothes', text: '여분 옷 (속옷 포함)', desc: '땀에 젖은 옷을 갈아입습니다' },
+        { id: 'r-towel', text: '수건', desc: '큰 수건 1장' },
+        { id: 'r-sandals', text: '슬리퍼 · 샌들', desc: '발을 쉬게 해 주세요' },
+        { id: 'r-blanket', text: '보온 담요 또는 우비', desc: '도착 후 체온 저하 방지' },
+        { id: 'r-snack', text: '회복 간식 · 음료', desc: '도착 30분 안에 탄수화물·단백질' },
+        { id: 'r-bag', text: '젖은 옷 담을 비닐봉지', desc: '가방이 젖지 않게' },
+        { id: 'r-drop', text: '짐 보관 확인', desc: '짐 보관소 위치·번호·마감 시간' }
+      ]
+    });
+
+    g.push({
+      icon: '🌙', title: '대회 전날', items: [
+        { id: 'n-pack', text: '짐 싸기 완료', desc: '이 리스트로 가방을 완성하세요' },
+        { id: 'n-dinner', text: '탄수화물 위주 저녁 (익숙한 음식)', desc: '과식·술·기름진 음식은 피하기' },
+        { id: 'n-water', text: '수분 충분히 섭취', desc: '소변 색이 연한 노란색이면 충분' },
+        { id: 'n-sleep', text: '7시간 이상 수면', desc: '잠이 부족해도 이틀 전 숙면이 도움이 됩니다' },
+        { id: 'n-alarm', text: '알람 2개 설정', desc: '하나는 침대에서 멀리' }
+      ]
+    });
+
+    g.push({
+      icon: '☀️', title: '당일 아침', items: [
+        { id: 'd-breakfast', text: '출발 3시간 전 식사', desc: '평소 먹던 탄수화물 위주로' },
+        { id: 'd-toilet', text: '화장실 (출발 전)', desc: '줄이 길 수 있어 여유 있게' },
+        { id: 'd-bib', text: '번호표 부착', desc: '가슴 중앙, 핀 4개로 고정' },
+        { id: 'd-gps', text: '워치 GPS 잡기', desc: '출발 전에 위성 연결을 확인' },
+        { id: 'd-warmup', text: '워밍업 10~15분', desc: '조깅 + 동작 범위 운동' },
+        { id: 'd-gel', text: '출발 15~30분 전 젤 (선택)', desc: '풀코스에서 특히 유용' }
+      ]
+    });
+
+    return g;
+  }
+
+  // 대회 날짜 달로 계절을 고른다 (대회 당일 복장 기준).
+  function seasonForRaceDate(dateStr) {
+    var d = parseDayStr(dateStr);
+    if (!d) return 'mild';
+    var m = d.getMonth() + 1;
+    if (m >= 6 && m <= 8) return 'summer';
+    if (m === 12 || m <= 2) return 'winter';
+    return 'mild';
+  }
+
+  function checklistIds(dist, season) {
+    var ids = [];
+    checklistGroups(dist, season).forEach(function (g) {
+      g.items.forEach(function (it) { ids.push(it.id); });
+    });
+    return ids;
+  }
+
+  /* ---------------- 내 대회 D-Day (홈 고정 대회) ---------------- */
+
+  // 홈·테이퍼링·체크리스트가 함께 쓰는 ‘내 대회’ 저장 키.
+  var MY_RACE_KEY = 'dth_my_race_v1';
+
+  function normMyRace(o) {
+    if (!o || typeof o !== 'object') return null;
+    if (!parseDayStr(o.date)) return null;
+    var dist = DISTANCES[o.dist] ? o.dist : 'full';
+    var target = null;
+    if (isNum(o.targetTime) && o.targetTime > 0) target = Math.round(o.targetTime);
+    else if (typeof o.targetTime === 'string') {
+      var t = parseTime(o.targetTime);
+      if (t > 0) target = Math.round(t);
+    }
+    var name = typeof o.name === 'string' ? o.name.replace(/\s+/g, ' ').trim() : '';
+    if (name.length > 60) name = name.slice(0, 60);
+    return {
+      id: typeof o.id === 'string' ? o.id : '',
+      name: name || '내 대회',
+      date: o.date,
+      dist: dist,
+      status: o.status === 'confirmed' || o.status === 'expected' ? o.status : 'custom',
+      targetTime: target,
+      updatedAt: typeof o.updatedAt === 'string' ? o.updatedAt : ''
+    };
+  }
+
+  function readMyRace() {
+    try {
+      if (typeof localStorage === 'undefined' || !localStorage) return null;
+      var raw = localStorage.getItem(MY_RACE_KEY);
+      if (!raw) return null;
+      return normMyRace(JSON.parse(raw));
+    } catch (e) { return null; }
+  }
+
+  function saveMyRace(o) {
+    var r = normMyRace(o);
+    if (!r) return null;
+    try {
+      if (typeof localStorage !== 'undefined' && localStorage) {
+        localStorage.setItem(MY_RACE_KEY, JSON.stringify(r));
+      }
+    } catch (e) { /* 저장 불가 시 무시 */ }
+    return r;
+  }
+
+  function clearMyRace() {
+    try {
+      if (typeof localStorage !== 'undefined' && localStorage) localStorage.removeItem(MY_RACE_KEY);
+    } catch (e) { /* 무시 */ }
+  }
+
+  // 프리셋 대회 + 종목(+목표 기록)으로 ‘내 대회’ 객체를 만든다.
+  function myRaceFromRace(race, dist, targetSec) {
+    if (!race || typeof race !== 'object' || !parseDayStr(race.date)) return null;
+    return normMyRace({
+      id: race.id || '',
+      name: race.full || race.name || '',
+      date: race.date,
+      dist: dist || race.defaultDist || 'full',
+      status: race.status,
+      targetTime: isNum(targetSec) ? targetSec : null
+    });
+  }
+
+  function myRaceFromCustom(dateStr, dist, name) {
+    return normMyRace({
+      id: '', name: name || '직접 입력한 대회', date: dateStr,
+      dist: DISTANCES[dist] ? dist : 'full', status: 'custom', targetTime: null
+    });
+  }
+
+  // 체크리스트 페이지가 마지막으로 그린 목록("rh-checklist-set")을 읽는다.
+  function readChecklistSet() {
+    try {
+      if (typeof localStorage === 'undefined' || !localStorage) return null;
+      var raw = localStorage.getItem('rh-checklist-set');
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || !s.ids || !s.ids.length) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+
+  // 브라우저에 저장된 체크 상태("rh-checklist-v1")만 읽는다.
+  function readChecklistChecks() {
+    try {
+      if (typeof localStorage === 'undefined' || !localStorage) return {};
+      return JSON.parse(localStorage.getItem('rh-checklist-v1') || '{}') || {};
+    } catch (e) { return {}; }
+  }
+
+  // 고정한 대회의 준비물 진행률. 체크리스트가 같은 대회를 마지막으로 그렸다면
+  // 그 목록(계절을 직접 바꾼 경우 포함)을 그대로 써서 두 화면의 숫자를 맞춘다.
+  function checklistProgress(race) {
+    if (!race || !parseDayStr(race.date)) return { done: 0, total: 0, pct: 0 };
+    var dist = DISTANCES[race.dist] ? race.dist : 'full';
+    var ids = null;
+    var set = readChecklistSet();
+    if (set && set.date === race.date && set.dist === dist && set.ids && set.ids.length) {
+      ids = set.ids;
+    } else {
+      ids = checklistIds(dist, seasonForRaceDate(race.date));
+    }
+    var checks = readChecklistChecks();
+    var done = 0;
+    for (var i = 0; i < ids.length; i++) {
+      if (checks[ids[i]]) done++;
+    }
+    return {
+      done: done,
+      total: ids.length,
+      pct: ids.length ? Math.round((done / ids.length) * 100) : 0
+    };
+  }
+
   /* ---------------- 결과 카드 이미지 스펙 ---------------- */
 
   var CARD_FOOTER = '데일리 툴 허브 · collegeedang.github.io';
@@ -1266,6 +1517,19 @@
     formatDateKo: formatDateKo,
     formatDateLongKo: formatDateLongKo,
     raceSchedule: raceSchedule,
+    checklistGroups: checklistGroups,
+    checklistIds: checklistIds,
+    seasonForRaceDate: seasonForRaceDate,
+    MY_RACE_KEY: MY_RACE_KEY,
+    normMyRace: normMyRace,
+    readMyRace: readMyRace,
+    saveMyRace: saveMyRace,
+    clearMyRace: clearMyRace,
+    myRaceFromRace: myRaceFromRace,
+    myRaceFromCustom: myRaceFromCustom,
+    readChecklistSet: readChecklistSet,
+    readChecklistChecks: readChecklistChecks,
+    checklistProgress: checklistProgress,
     CARD_FOOTER: CARD_FOOTER,
     paceCardSpec: paceCardSpec,
     vdotCardSpec: vdotCardSpec,
