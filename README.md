@@ -51,8 +51,9 @@ running-hub/
 - 문의는 이메일 `eogkr960@naver.com` (`mailto:` 링크)으로 받습니다.
   도구별 버그 제보 보조 수단으로 `https://github.com/collegeedang/collegeedang.github.io/issues` 를 함께 안내합니다.
   (저장소가 만들어지기 전에는 이 링크가 404이므로, 저장소 생성 후 배포하세요.)
-- Google AdSense 스크립트와 `ads.txt`는 아직 넣지 않았습니다. 광고 승인 후 게시자 ID를 받으면
-  각 페이지 `<head>`에 AdSense 스크립트를, 사이트 루트에 `ads.txt`를 추가하면 됩니다.
+- Google AdSense(pub-1105494992511341) 스크립트를 모든 HTML 페이지 `<head>`에 넣었고,
+  사이트 루트에 `ads.txt`(`google.com, pub-1105494992511341, DIRECT, f08c47fec0942fa0`)를 두었습니다.
+  페이지를 새로 만들 때는 `build_shell.py`의 `ADSENSE_TAG`가 자동으로 들어갑니다.
 
 ## 로컬 확인
 
