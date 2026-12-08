@@ -254,6 +254,27 @@
     ];
   }
 
+  /* ---------------- 러닝 레벨 (VDOT 구간) ---------------- */
+
+  // VDOT 구간별 러닝 레벨. 마라톤 예상 기록(서브4·서브3:30·서브3)을 기준으로 나눈 참고 구간입니다.
+  // 화면에 표시하는 VDOT(반올림 값)로 판정하므로 배지 숫자와 레벨 이름이 어긋나지 않습니다.
+  var VDOT_TIERS = [
+    { key: 'starter', max: 30, label: '입문 러너', note: '5K 완주를 목표로 하는 단계' },
+    { key: 'basic', max: 38, label: '기초 러너', note: '주간 거리를 늘려 가는 단계' },
+    { key: 'inter', max: 45, label: '중급 러너', note: '풀코스 서브4권 (4시간 이내)' },
+    { key: 'advanced', max: 53, label: '상급 러너', note: '풀코스 서브3:30권 (3시간 30분 이내)' },
+    { key: 'master', max: 999, label: '마스터 러너', note: '풀코스 서브3권 (3시간 이내)' }
+  ];
+
+  // VDOT → 러닝 레벨 객체. 범위를 벗어나면 null
+  function vdotTier(vdot) {
+    if (!isNum(vdot) || vdot <= 0) return null;
+    for (var i = 0; i < VDOT_TIERS.length; i++) {
+      if (vdot < VDOT_TIERS[i].max) return VDOT_TIERS[i];
+    }
+    return VDOT_TIERS[VDOT_TIERS.length - 1];
+  }
+
   // VDOT → 거리별 예상 기록 목록
   function racePredictions(vdot) {
     var keys = ['5k', '10k', 'half', 'full'];
@@ -1202,6 +1223,8 @@
     vdotFromRace: vdotFromRace,
     raceTimeForVdot: raceTimeForVdot,
     zonesForVdot: zonesForVdot,
+    VDOT_TIERS: VDOT_TIERS,
+    vdotTier: vdotTier,
     racePredictions: racePredictions,
     carbTargets: carbTargets,
     fluidTargets: fluidTargets,
