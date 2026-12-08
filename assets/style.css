@@ -2253,6 +2253,17 @@ table.data tr.is-key td {
   color: var(--muted-2);
 }
 
+/* 항상 보이는 한 줄 저장 안내 — 대회를 고를 때도, 고정한 뒤에도 같은 위치 */
+.dday-save-note {
+  margin: 0;
+  padding: 7px 16px 8px;
+  border-top: 1px dashed var(--line);
+  font-size: 11.5px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--muted-2);
+}
+
 .dday-title {
   display: flex;
   flex-wrap: wrap;
@@ -2360,6 +2371,7 @@ table.data tr.is-key td {
   .dday-actions { width: 100%; gap: 5px; }
   .dday-link,
   .dday-btn { padding: 6px 10px; }
+  .dday-save-note { padding: 6px 13px 7px; font-size: 11px; }
 }
 
 @media print {
