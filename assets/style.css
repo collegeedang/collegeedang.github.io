@@ -2148,6 +2148,8 @@ table.data tr.is-key td {
 
 /* ---------- 내 대회 D-Day 미니 대시보드 ---------- */
 
+.dday-dash [hidden] { display: none !important; }
+
 .dday-dash {
   margin: 0 0 24px;
   background: var(--surface);
