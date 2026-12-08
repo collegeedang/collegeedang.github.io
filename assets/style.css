@@ -1923,13 +1923,8 @@ table.data tr.is-key td {
 }
 
 @media (max-width: 560px) {
-  .filter-tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    -webkit-overflow-scrolling: touch;
-  }
-  .filter-tabs button { flex: 0 0 auto; }
+  .filter-tabs { gap: 6px; }
+  .filter-tabs button { padding: 6px 11px; font-size: 12.5px; }
 }
 
 /* 도구 카드: 한 줄 설명 + 배지 */
