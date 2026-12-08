@@ -2357,7 +2357,9 @@ table.data tr.is-key td {
   .dday-custom-form .dday-input { flex: 1 1 100%; }
   .dday-name { font-size: 14.5px; }
   .dday-meta { gap: 2px 12px; font-size: 12px; }
-  .dday-actions { width: 100%; }
+  .dday-actions { width: 100%; gap: 5px; }
+  .dday-link,
+  .dday-btn { padding: 6px 10px; }
 }
 
 @media print {
