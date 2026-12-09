@@ -698,7 +698,8 @@ strong { color: var(--text-strong); font-weight: 700; }
 
 .calc-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  /* minmax(0, 1fr): 카드 안의 넓은 표가 그리드 열을 밀어내지 않게 합니다. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   align-items: start;
 }
