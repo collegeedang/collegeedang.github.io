@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0f9d6b">
 <link rel="canonical" href="https://collegeedang.github.io/pace/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=20261208h">
+<link rel="stylesheet" href="../assets/style.css?v=20261209a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="러닝 페이스 계산기 · 마라톤 완주 시간">
 <meta name="twitter:description" content="목표 기록에 맞는 km당 페이스와 구간 스플릿을 바로 계산합니다.">
-<script src="../assets/site.js?v=20261208h" defer></script>
+<script src="../assets/site.js?v=20261209a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -408,6 +408,93 @@
 
   <section class="section alt">
     <div class="container">
+      <div class="prose">
+        <h2>페이스별 완주 시간표: 러닝 페이스 6분은 몇 시간일까</h2>
+        <p>
+          “러닝 페이스 6분”이 어느 정도 기록인지 감이 오지 않을 때 쓰는 표입니다. 1km당 페이스를 그대로 유지했을 때
+          5km·10km·하프(21.0975km)·풀코스(42.195km)를 몇 시간에 들어오는지 보여 줍니다.
+          마라톤 코스는 공인 측정 기준으로 42.195km이므로, <strong>페이스 × 거리</strong>만으로 통과 시간을 계산할 수 있습니다.
+        </p>
+
+        <div class="table-wrap" style="margin:18px 0 26px">
+          <table class="data fit">
+            <caption>1km당 페이스별 완주 시간 (이븐 페이스 · 정지 시간 제외)</caption>
+            <thead>
+              <tr><th>페이스</th><th class="num">5K</th><th class="num">10K</th><th class="num">하프</th><th class="num">풀코스</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">4:00</td><td class="num mono">20:00</td><td class="num mono">40:00</td><td class="num mono">1:24:23</td><td class="num mono">2:48:47</td></tr>
+              <tr><td class="mono">4:30</td><td class="num mono">22:30</td><td class="num mono">45:00</td><td class="num mono">1:34:56</td><td class="num mono">3:09:53</td></tr>
+              <tr><td class="mono">5:00</td><td class="num mono">25:00</td><td class="num mono">50:00</td><td class="num mono">1:45:29</td><td class="num mono">3:30:58</td></tr>
+              <tr><td class="mono">5:30</td><td class="num mono">27:30</td><td class="num mono">55:00</td><td class="num mono">1:56:02</td><td class="num mono">3:52:04</td></tr>
+              <tr><td class="mono">6:00</td><td class="num mono">30:00</td><td class="num mono">1:00:00</td><td class="num mono">2:06:35</td><td class="num mono">4:13:10</td></tr>
+              <tr><td class="mono">6:30</td><td class="num mono">32:30</td><td class="num mono">1:05:00</td><td class="num mono">2:17:08</td><td class="num mono">4:34:16</td></tr>
+              <tr><td class="mono">7:00</td><td class="num mono">35:00</td><td class="num mono">1:10:00</td><td class="num mono">2:27:41</td><td class="num mono">4:55:22</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          예를 들어 <strong>러닝 페이스 6분</strong>이면 5K는 30분, 10K는 1시간, 하프는 2시간 6분, 풀코스는 4시간 13분입니다.
+          <strong>서브4</strong>를 노린다면 필요한 페이스는 5분 41초, 서브3:30은 4분 59초, 서브3는 4분 16초입니다.
+          표의 시간은 보급소 정지·화장실·코스 병목을 넣지 않은 값이므로, 실제 목표는 1~3분 여유를 두고 잡는 편이 안전합니다.
+        </p>
+        <p class="field-note">
+          코스 거리 측정 기준은
+          <a href="https://www.aims-association.org/" target="_blank" rel="noopener noreferrer">AIMS(국제 마라톤·로드레이스 협회)</a>의
+          공인 측정 규정을 따릅니다. 측정은 최단 경로를 따라 이루어지므로, GPS 시계가 재는 실제 주행 거리는 이보다 조금 길어집니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="prose">
+        <h2>트레드밀(런닝머신) 속도별 페이스 환산표</h2>
+        <p>
+          런닝머신은 속도를 시속(km/h)으로만 보여 주는 경우가 많아 야외 페이스와 바로 비교하기 어렵습니다.
+          환산은 <span class="mono">페이스(초/km) = 3,600 ÷ 속도(km/h)</span> 하나면 끝입니다.
+          예를 들어 <strong>트레드밀 속도 12km/h는 5분 페이스</strong>이고, 10km/h는 6분 페이스입니다.
+        </p>
+
+        <div class="table-wrap" style="margin:18px 0 26px">
+          <table class="data fit">
+            <caption>트레드밀 속도(km/h) ↔ 페이스(분:초/km) 환산</caption>
+            <thead>
+              <tr><th>속도</th><th class="num">페이스</th><th class="num">5K</th><th class="num">10K</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">8.0</td><td class="num mono">7:30</td><td class="num mono">37:30</td><td class="num mono">1:15:00</td></tr>
+              <tr><td class="mono">8.5</td><td class="num mono">7:04</td><td class="num mono">35:18</td><td class="num mono">1:10:35</td></tr>
+              <tr><td class="mono">9.0</td><td class="num mono">6:40</td><td class="num mono">33:20</td><td class="num mono">1:06:40</td></tr>
+              <tr><td class="mono">9.5</td><td class="num mono">6:19</td><td class="num mono">31:35</td><td class="num mono">1:03:09</td></tr>
+              <tr><td class="mono">10.0</td><td class="num mono">6:00</td><td class="num mono">30:00</td><td class="num mono">1:00:00</td></tr>
+              <tr><td class="mono">10.5</td><td class="num mono">5:43</td><td class="num mono">28:34</td><td class="num mono">57:09</td></tr>
+              <tr><td class="mono">11.0</td><td class="num mono">5:27</td><td class="num mono">27:16</td><td class="num mono">54:33</td></tr>
+              <tr><td class="mono">11.5</td><td class="num mono">5:13</td><td class="num mono">26:05</td><td class="num mono">52:10</td></tr>
+              <tr><td class="mono">12.0</td><td class="num mono">5:00</td><td class="num mono">25:00</td><td class="num mono">50:00</td></tr>
+              <tr><td class="mono">12.5</td><td class="num mono">4:48</td><td class="num mono">24:00</td><td class="num mono">48:00</td></tr>
+              <tr><td class="mono">13.0</td><td class="num mono">4:37</td><td class="num mono">23:05</td><td class="num mono">46:09</td></tr>
+              <tr><td class="mono">13.5</td><td class="num mono">4:27</td><td class="num mono">22:13</td><td class="num mono">44:27</td></tr>
+              <tr><td class="mono">14.0</td><td class="num mono">4:17</td><td class="num mono">21:26</td><td class="num mono">42:51</td></tr>
+              <tr><td class="mono">15.0</td><td class="num mono">4:00</td><td class="num mono">20:00</td><td class="num mono">40:00</td></tr>
+              <tr><td class="mono">16.0</td><td class="num mono">3:45</td><td class="num mono">18:45</td><td class="num mono">37:30</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          실내 트레드밀은 야외와 달리 바람 저항이 없어 같은 속도가 조금 쉽게 느껴집니다. 대회를 대비한 훈련이라면
+          경사 0.5~1%를 주거나 속도를 1~2% 높여 잡으세요. 반대로 기계의 벨트가 미끄러지면 실제보다 빠른 속도로
+          표시될 수 있으니, 한 번은 야외 1km 기록과 비교해 오차를 확인해 두면 좋습니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
       <div class="section-head">
         <span class="section-kicker">FAQ</span>
         <h2>자주 묻는 질문</h2>
@@ -529,8 +616,8 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261208h"></script>
-<script src="../assets/card.js?v=20261208h"></script>
+<script src="../assets/calc.js?v=20261209a"></script>
+<script src="../assets/card.js?v=20261209a"></script>
 <script>
 (function () {
   'use strict';

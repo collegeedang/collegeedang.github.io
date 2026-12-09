@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0f9d6b">
 <link rel="canonical" href="https://collegeedang.github.io/vdot/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=20261208h">
+<link rel="stylesheet" href="../assets/style.css?v=20261209a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -17,7 +17,7 @@
 <meta property="og:description" content="최근 기록으로 VDOT을 계산하고 이지·마라톤·역치·인터벌·리피티션 페이스를 확인하세요.">
 <meta property="og:url" content="https://collegeedang.github.io/vdot/">
 <meta name="twitter:card" content="summary">
-<script src="../assets/site.js?v=20261208h" defer></script>
+<script src="../assets/site.js?v=20261209a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -420,6 +420,55 @@
 
   <section class="section">
     <div class="container">
+      <div class="prose">
+        <h2>VDOT 기준표: 35~60 구간 예상 기록과 훈련 페이스</h2>
+        <p>
+          VDOT 기준표를 찾는 이유는 대개 두 가지입니다. 내 수준이 어느 정도인지 가늠하거나,
+          마라톤 훈련 페이스(이지·마라톤·역치·인터벌·리피티션)를 한 번에 확인하려는 경우입니다.
+          아래 표는 잭 대니얼스가 《Daniels' Running Formula》에서 제시한 모델을 이 계산기와 같은 식으로 다시 계산한 값입니다.
+          왼쪽의 풀코스 예상 기록을 기준으로 내 VDOT을 찾고, 오른쪽 다섯 칸을 그대로 훈련에 쓰면 됩니다.
+        </p>
+
+        <div class="table-wrap" style="margin:18px 0 26px">
+          <table class="data fit">
+            <caption>VDOT별 풀코스 예상 기록과 훈련 페이스 (분:초/km)</caption>
+            <thead>
+              <tr>
+                <th>VDOT</th><th class="num">풀코스</th><th class="num">E</th><th class="num">M</th>
+                <th class="num">T</th><th class="num">I</th><th class="num">R</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">35</td><td class="num mono">4:16</td><td class="num mono">7:07</td><td class="num mono">6:09</td><td class="num mono">5:48</td><td class="num mono">5:13</td><td class="num mono">4:46</td></tr>
+              <tr><td class="mono">40</td><td class="num mono">3:49</td><td class="num mono">6:25</td><td class="num mono">5:32</td><td class="num mono">5:13</td><td class="num mono">4:41</td><td class="num mono">4:17</td></tr>
+              <tr><td class="mono">45</td><td class="num mono">3:28</td><td class="num mono">5:51</td><td class="num mono">5:02</td><td class="num mono">4:45</td><td class="num mono">4:16</td><td class="num mono">3:53</td></tr>
+              <tr><td class="mono">50</td><td class="num mono">3:10</td><td class="num mono">5:23</td><td class="num mono">4:38</td><td class="num mono">4:21</td><td class="num mono">3:55</td><td class="num mono">3:34</td></tr>
+              <tr><td class="mono">55</td><td class="num mono">2:55</td><td class="num mono">4:59</td><td class="num mono">4:17</td><td class="num mono">4:02</td><td class="num mono">3:37</td><td class="num mono">3:18</td></tr>
+              <tr><td class="mono">60</td><td class="num mono">2:43</td><td class="num mono">4:39</td><td class="num mono">4:00</td><td class="num mono">3:45</td><td class="num mono">3:23</td><td class="num mono">3:05</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="field-note">
+          E·M·T·I·R은 이지(Easy)·마라톤(Marathon)·역치(Threshold)·인터벌(Interval)·리피티션(Repetition)의 약자입니다.
+          이지 페이스는 VDOT의 59~74% 구간이라 폭이 넓어, 표에는 그 중간값을 적었습니다. 실제로는 표보다 15~20초 느리게 뛰어도
+          같은 효과를 냅니다. 훈련 페이스는 계산기에서 내 VDOT을 넣으면 구간(느린 쪽~빠른 쪽)으로 더 정확히 나옵니다.
+        </p>
+        <p>
+          VDOT 기준표를 읽을 때 가장 흔한 오해는 “표에 나온 풀코스 기록이 내 기록”이라고 믿는 것입니다.
+          VDOT은 5K~하프처럼 짧은 기록에서 더 정확하고, 풀코스는 주간 볼륨과 장거리 훈련량에 따라 ±10분 이상 벌어집니다.
+          주 40km 미만으로 준비한 러너라면 표의 풀코스 기록보다 1~2단계 낮은 VDOT으로 훈련 페이스를 잡는 편이 안전합니다.
+        </p>
+        <p class="field-note">
+          참고: Jack Daniels, 《Daniels' Running Formula》(4th ed.) ·
+          <a href="https://en.wikipedia.org/wiki/Jack_Daniels_(coach)" target="_blank" rel="noopener noreferrer">Jack Daniels(코치) 프로필</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
       <div class="section-head">
         <span class="section-kicker">FAQ</span>
         <h2>자주 묻는 질문</h2>
@@ -541,8 +590,8 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261208h"></script>
-<script src="../assets/card.js?v=20261208h"></script>
+<script src="../assets/calc.js?v=20261209a"></script>
+<script src="../assets/card.js?v=20261209a"></script>
 <script>
 (function () {
   'use strict';
