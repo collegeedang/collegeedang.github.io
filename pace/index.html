@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>러닝 페이스 계산기 · 마라톤 완주 시간·구간 스플릿 | 데일리 툴 허브</title>
-<meta name="description" content="5K·10K·하프·풀코스 목표 기록으로 km당 페이스, 마일 페이스, 5km 구간 통과 시간을 바로 계산합니다. 페이스에서 완주 시간을 역산하고, 결과는 이미지 카드로 저장할 수 있습니다.">
+<title>마라톤 페이스 계산기 · 목표 기록 페이스표·5km 구간 | 데일리 툴 허브</title>
+<meta name="description" content="마라톤 4시간이면 km당 5분 41초. 목표 기록을 넣으면 마라톤 페이스와 5km 구간 통과 시간표가 바로 나옵니다. 5K·10K·하프·풀코스 목표 기록 페이스표를 한 번에 확인하고 결과는 이미지 카드로 저장하세요.">
 <meta name="keywords" content="러닝 페이스 계산기, 마라톤 완주 시간, 페이스 계산, 10K 페이스, 하프 마라톤, 서브3, 스플릿">
 <meta name="theme-color" content="#0f9d6b">
 <link rel="canonical" href="https://collegeedang.github.io/pace/">
@@ -13,23 +13,23 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="러닝 페이스 계산기 · 마라톤 완주 시간 계산">
-<meta property="og:description" content="목표 기록에 맞는 km당 페이스와 구간 스플릿을 바로 계산합니다. 5K·10K·하프·풀코스 지원.">
+<meta property="og:title" content="마라톤 페이스 계산기 · 목표 기록 페이스표">
+<meta property="og:description" content="목표 기록에 맞는 마라톤 페이스와 5km 구간 통과 시간표를 바로 계산합니다. 5K·10K·하프·풀코스 지원.">
 <meta property="og:url" content="https://collegeedang.github.io/pace/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="러닝 페이스 계산기 · 마라톤 완주 시간">
-<meta name="twitter:description" content="목표 기록에 맞는 km당 페이스와 구간 스플릿을 바로 계산합니다.">
+<meta name="twitter:title" content="마라톤 페이스 계산기 · 목표 기록 페이스표">
+<meta name="twitter:description" content="목표 기록에 맞는 마라톤 페이스와 5km 구간 통과 시간표를 바로 계산합니다.">
 <script src="../assets/site.js?v=20261210a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "러닝 페이스 · 마라톤 완주 계산기",
+  "name": "마라톤 페이스 계산기",
   "url": "https://collegeedang.github.io/pace/",
   "applicationCategory": "HealthApplication",
   "operatingSystem": "Web",
   "inLanguage": "ko-KR",
-  "description": "목표 완주 기록으로 km당 페이스와 구간별 통과 시간을 계산하는 무료 러닝 페이스 계산기",
+  "description": "목표 완주 기록으로 마라톤 페이스와 5km 구간 통과 시간표를 계산하는 무료 러닝 페이스 계산기",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "isPartOf": { "@type": "WebSite", "name": "데일리 툴 허브", "url": "https://collegeedang.github.io/" }
 }
@@ -63,6 +63,16 @@
       "@type": "Question",
       "name": "5K 기록으로 하프나 풀코스 기록을 예상해도 되나요?",
       "acceptedAnswer": { "@type": "Answer", "text": "가능하지만 거리가 길수록 오차가 커집니다. 리겔(Riegel) 공식은 t2 = t1 × (d2/d1)^1.06으로 예상 기록을 계산하며, 지구력이 아직 길지 않은 러너는 이 값보다 느리게 나오는 경우가 많습니다. 정확도가 필요하다면 최근에 실제로 뛴 가장 긴 기록을 기준으로 삼으세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "서브4 마라톤 페이스는 몇 분인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "서브4(4시간 이내 완주)는 14,400초를 42.195km로 나눈 km당 5분 41초입니다. 5km 28분 26초, 10km 56분 53초, 하프 지점 2시간 0분 0초에 통과하는 페이스입니다. 서브3:30은 4분 59초, 서브3는 4분 16초가 됩니다. 위 계산기에 풀코스와 4:00:00을 넣으면 구간별 표가 그대로 나옵니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "하프 마라톤 페이스는 10K 기록에서 어떻게 잡나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "10K 페이스에 10~15초/km를 더한 값을 출발점으로 삼습니다. 예를 들어 10K 45분(4분 30초/km) 러너라면 하프는 4분 40초~4분 45초/km, 기록으로는 1시간 38분~1시간 40분이 현실적인 범위입니다. 훈련량이 충분하면 이 범위의 앞쪽, 부족하면 뒤쪽을 잡으세요." }
     }
   ]
 }
@@ -97,11 +107,11 @@
         <li><a href="../">홈</a></li>
         <li>페이스 계산기</li>
       </ol>
-      <h1>러닝 페이스 · 마라톤 완주 계산기</h1>
+      <h1>마라톤 페이스 계산기</h1>
       <p class="lede">
-        목표 완주 기록을 넣으면 km당 평균 페이스와 구간별 통과 시간이 나옵니다.
-        반대로 페이스를 넣어 완주 시간을 역산할 수도 있습니다. 5K부터 풀코스까지, 이븐 페이스 기준으로 계산하고
-        결과는 이미지 카드(PNG)로 저장해 공유할 수 있습니다.
+        목표 완주 기록을 넣으면 마라톤 페이스(km당)와 5km 구간 통과 시간표가 바로 나옵니다.
+        반대로 페이스를 넣어 완주 시간을 역산할 수도 있습니다. 예를 들어 4시간 목표는 <strong>5분 41초/km</strong>,
+        5km마다 28분 26초입니다. 5K부터 풀코스까지 이븐 페이스 기준으로 계산하고, 결과는 이미지 카드(PNG)로 저장해 공유할 수 있습니다.
       </p>
       <div class="meta-row">
         <span class="tag">5K · 10K · 하프 · 풀코스</span>
@@ -537,6 +547,23 @@
             <p>가능하지만 거리가 길수록 오차가 커집니다. 리겔(Riegel) 공식은 t2 = t1 × (d2/d1)^1.06으로 예상 기록을 계산하며,
               지구력이 아직 길지 않은 러너는 이 값보다 느리게 나오는 경우가 많습니다. 정확도가 필요하다면 최근에 실제로 뛴
               가장 긴 기록을 기준으로 삼으세요. VDOT 계산기는 이 환산을 거리별로 보여 줍니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>서브4 마라톤 페이스는 몇 분인가요?</summary>
+          <div class="faq-body">
+            <p>서브4(4시간 이내 완주)는 14,400초를 42.195km로 나눈 <strong>km당 5분 41초</strong>입니다.
+              5km 28분 26초, 10km 56분 53초, 하프 지점 2시간 0분 0초에 통과하는 페이스입니다.
+              서브3:30은 4분 59초, 서브3는 4분 16초가 됩니다. 위 계산기에서 거리를 풀코스로 고르고
+              4:00:00을 넣으면 구간별 표가 그대로 나옵니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>하프 마라톤 페이스는 10K 기록에서 어떻게 잡나요?</summary>
+          <div class="faq-body">
+            <p>10K 페이스에 10~15초/km를 더한 값을 출발점으로 삼습니다. 예를 들어 10K 45분(4분 30초/km) 러너라면
+              하프는 4분 40초~4분 45초/km, 기록으로는 1시간 38분~1시간 40분이 현실적인 범위입니다.
+              훈련량이 충분하면 이 범위의 앞쪽, 부족하다면 뒤쪽을 잡으세요.</p>
           </div>
         </details>
       </div>
