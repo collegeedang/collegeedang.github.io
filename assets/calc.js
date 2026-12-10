@@ -708,6 +708,127 @@
     };
   }
 
+  /* ---------------- 트레드밀 경사 → 야외 페이스 환산 ---------------- */
+
+  // 미국스포츠의학회(ACSM) 러닝 대사 방정식
+  //   VO2(ml/kg/min) = 0.2·v + 0.9·v·grade + 3.5
+  // v 는 분당 이동 거리(m/min), grade 는 경사도 소수(5% → 0.05).
+  var TREADMILL_GRADES = [0, 1, 2, 3, 4, 5, 7, 10];
+  var TREADMILL_TIMES = [
+    { key: '5k', label: '5K', km: 5 },
+    { key: '10k', label: '10K', km: 10 },
+    { key: 'half', label: '하프 (21.0975km)', km: 21.0975 },
+    { key: 'full', label: '풀코스 (42.195km)', km: 42.195 }
+  ];
+
+  function treadmillVo2(speedKmh, inclinePct) {
+    if (!isNum(speedKmh) || speedKmh <= 0) return 0;
+    var v = (speedKmh * 1000) / 60;
+    var grade = (isNum(inclinePct) ? inclinePct : 0) / 100;
+    return 0.2 * v + 0.9 * v * grade + 3.5;
+  }
+
+  // 같은 VO2 를 내는 속도(km/h). 경사도가 있으면 속도가 그만큼 낮아진다.
+  function treadmillSpeedForVo2(vo2, inclinePct) {
+    var grade = (isNum(inclinePct) ? inclinePct : 0) / 100;
+    var denom = 0.2 + 0.9 * grade;
+    if (!isNum(vo2) || vo2 <= 3.5 || denom <= 0) return 0;
+    return ((vo2 - 3.5) / denom) * 60 / 1000;
+  }
+
+  function treadmillSummary(opts) {
+    opts = opts || {};
+    var mode = opts.mode === 'outdoor' ? 'outdoor' : 'tread';
+    var inclinePct = clamp(isNum(opts.inclinePct) ? opts.inclinePct : 0, 0, 15);
+    var speedKmh = 0;
+    var eqPaceSec = 0;
+    var vo2 = 0;
+
+    if (mode === 'tread') {
+      speedKmh = isNum(opts.speedKmh) ? opts.speedKmh : 0;
+      if (speedKmh <= 0) return emptyTreadmillSummary(mode, inclinePct);
+      vo2 = treadmillVo2(speedKmh, inclinePct);
+      var flatSpeed = treadmillSpeedForVo2(vo2, 0);
+      eqPaceSec = flatSpeed > 0 ? 3600 / flatSpeed : 0;
+    } else {
+      var targetPace = isNum(opts.paceSecPerKm) ? opts.paceSecPerKm : 0;
+      if (targetPace <= 0) return emptyTreadmillSummary(mode, inclinePct);
+      vo2 = treadmillVo2(3600 / targetPace, 0);
+      speedKmh = treadmillSpeedForVo2(vo2, inclinePct);
+      eqPaceSec = targetPace;
+    }
+
+    var paceSec = speedKmh > 0 ? 3600 / speedKmh : 0;
+    var eqSpeedKmh = eqPaceSec > 0 ? 3600 / eqPaceSec : 0;
+    var v = (speedKmh * 1000) / 60;
+    var flatVo2 = 0.2 * v + 3.5;
+    var loadPct = flatVo2 > 0 ? ((0.9 * v * (inclinePct / 100)) / flatVo2) * 100 : 0;
+
+    var grades = TREADMILL_GRADES.map(function (g) {
+      if (mode === 'tread') {
+        var gradedVo2 = treadmillVo2(speedKmh, g);
+        var gradedSpeed = treadmillSpeedForVo2(gradedVo2, 0);
+        return {
+          grade: g,
+          speedKmh: speedKmh,
+          paceSec: paceSec,
+          eqSpeedKmh: gradedSpeed,
+          eqPaceSec: gradedSpeed > 0 ? 3600 / gradedSpeed : 0,
+          vo2: gradedVo2
+        };
+      }
+      var speedAtGrade = treadmillSpeedForVo2(vo2, g);
+      return {
+        grade: g,
+        speedKmh: speedAtGrade,
+        paceSec: speedAtGrade > 0 ? 3600 / speedAtGrade : 0,
+        eqSpeedKmh: eqSpeedKmh,
+        eqPaceSec: eqPaceSec,
+        vo2: vo2
+      };
+    });
+
+    return {
+      mode: mode,
+      inclinePct: inclinePct,
+      speedKmh: speedKmh,
+      paceSec: paceSec,
+      eqSpeedKmh: eqSpeedKmh,
+      eqPaceSec: eqPaceSec,
+      vo2: vo2,
+      loadPct: loadPct,
+      grades: grades,
+      times: TREADMILL_TIMES.map(function (t) {
+        return {
+          key: t.key,
+          label: t.label,
+          km: t.km,
+          treadSec: paceSec * t.km,
+          eqSec: eqPaceSec * t.km
+        };
+      })
+    };
+  }
+
+  function emptyTreadmillSummary(mode, inclinePct) {
+    return {
+      mode: mode,
+      inclinePct: inclinePct,
+      speedKmh: 0,
+      paceSec: 0,
+      eqSpeedKmh: 0,
+      eqPaceSec: 0,
+      vo2: 0,
+      loadPct: 0,
+      grades: TREADMILL_GRADES.map(function (g) {
+        return { grade: g, speedKmh: 0, paceSec: 0, eqSpeedKmh: 0, eqPaceSec: 0, vo2: 0 };
+      }),
+      times: TREADMILL_TIMES.map(function (t) {
+        return { key: t.key, label: t.label, km: t.km, treadSec: 0, eqSec: 0 };
+      })
+    };
+  }
+
   /* ---------------- 기온 · 습도 페이스 보정 ---------------- */
 
   // Magnus 공식 기반 이슬점(℃)
@@ -1494,6 +1615,10 @@
     strideCmFromCadence: strideCmFromCadence,
     paceFromCadenceStride: paceFromCadenceStride,
     cadenceSummary: cadenceSummary,
+    TREADMILL_GRADES: TREADMILL_GRADES,
+    treadmillVo2: treadmillVo2,
+    treadmillSpeedForVo2: treadmillSpeedForVo2,
+    treadmillSummary: treadmillSummary,
     dewPoint: dewPoint,
     heatIndex: heatIndex,
     heatPenalty: heatPenalty,

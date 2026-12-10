@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0f9d6b">
 <link rel="canonical" href="https://collegeedang.github.io/checklist/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css?v=20261209b">
+<link rel="stylesheet" href="../assets/style.css?v=20261210a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -17,7 +17,7 @@
 <meta property="og:description" content="종목과 계절에 맞는 준비물 목록을 체크하고 저장하세요.">
 <meta property="og:url" content="https://collegeedang.github.io/checklist/">
 <meta name="twitter:card" content="summary">
-<script src="../assets/site.js?v=20261209b" defer></script>
+<script src="../assets/site.js?v=20261210a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -327,7 +327,7 @@
     <div class="footer-inner">
       <div>
         <div class="footer-brand"><span aria-hidden="true">🧰</span> 데일리 툴 허브</div>
-        <p>일상에 꼭 필요한 계산기·플래너를 카테고리별로 모으는 도구 허브입니다. 첫 카테고리인 러닝·마라톤 도구 10종과 가이드 칼럼을 운영 중이며, 모든 계산은 브라우저에서 바로 끝납니다.</p>
+        <p>일상에 꼭 필요한 계산기·플래너를 카테고리별로 모으는 도구 허브입니다. 첫 카테고리인 러닝·마라톤 도구 11종과 가이드 칼럼을 운영 중이며, 모든 계산은 브라우저에서 바로 끝납니다.</p>
         <nav class="footer-links" aria-label="사이트 정보">
           <a href="../about/">사이트 소개</a>
           <a href="../privacy/">개인정보처리방침</a>
@@ -343,6 +343,7 @@
           <a href="../hr-zone/">심박수 존</a>
           <a href="../cadence/">케이던스·보폭</a>
           <a href="../weather-pace/">날씨 페이스 보정</a>
+          <a href="../treadmill/">트레드밀 환산</a>
           <a href="../shoe-life/">러닝화 수명</a>
           <a href="../taper/">테이퍼링·증량</a>
           <a href="../fuel/">보급 플래너</a>
@@ -364,7 +365,7 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261209b"></script>
+<script src="../assets/calc.js?v=20261210a"></script>
 <script>
 (function () {
   'use strict';
@@ -374,7 +375,7 @@
   var DIST_LABEL = { '10k': '10K', 'half': '하프', 'full': '풀코스' };
   var SEASON_LABEL = { 'mild': '봄가을', 'summer': '여름', 'winter': '겨울' };
 
-  // 준비물 목록은 assets/calc.js 의 RH.checklistGroups 가 단일 원본이다.
+  // 준비물 목록은 assets/calc.js?v=20261210a 의 RH.checklistGroups 가 단일 원본이다.
   // (홈 D-Day 대시보드도 같은 목록으로 진행률을 계산한다.)
   function groups(dist, season) {
     return RH.checklistGroups(dist, season);
