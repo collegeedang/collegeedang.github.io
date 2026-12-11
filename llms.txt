@@ -1,0 +1,42 @@
+# 데일리 툴 허브 (Daily Tool Hub)
+
+> 무료 러닝·마라톤 계산기 11종과 훈련 가이드 5편을 한곳에 모은 도구 허브. 회원가입·설치 없이 브라우저에서 바로 계산합니다.
+
+데일리 툴 허브는 기록을 넣고 계산기를 두드리는 시간을 줄이기 위해 만든 정적 웹 도구 사이트입니다. 목표 기록은 페이스로, 페이스는 스플릿으로, 완주 시간은 보급 계획으로 이어지도록 계산기끼리 값을 넘길 수 있게 만들었고, 숫자를 어떻게 쓸지 다루는 가이드 칼럼을 함께 둡니다. 모든 계산은 이용자 브라우저에서 실행되며 입력값은 서버로 전송되지 않습니다. 사이트 언어는 한국어(ko-KR)입니다.
+
+## 도구 (Tools)
+
+- [페이스 계산기](https://collegeedang.github.io/pace/): 목표 기록으로 km당 평균 페이스, 마일 페이스, 5km 구간 통과 시간을 계산하고 페이스에서 완주 시간을 역산합니다. 5K·10K·하프·풀코스 지원.
+- [VDOT 훈련 존](https://collegeedang.github.io/vdot/): 최근 기록으로 VDOT과 이지·마라톤·역치·인터벌·리피티션 훈련 페이스, 거리별 예상 기록을 계산합니다. 대니얼스 VDOT 모델.
+- [심박수 존](https://collegeedang.github.io/hr-zone/): Zone 1~5의 bpm 구간을 카르보넨 방식과 %HRmax 방식으로 나란히 비교합니다. 최대심박수는 실측값 또는 다나카 식(208 − 0.7 × 나이).
+- [케이던스·보폭](https://collegeedang.github.io/cadence/): 케이던스와 페이스로 1보당 거리를, 케이던스와 보폭으로 예상 페이스와 거리별 기록을 계산합니다.
+- [날씨 페이스 보정](https://collegeedang.github.io/weather-pace/): 이슬점과 열지수로 기온·습도에 따른 페이스 저하율, 보정 페이스, 거리별 늘어나는 시간을 계산합니다.
+- [트레드밀 환산](https://collegeedang.github.io/treadmill/): 트레드밀 속도·경사와 야외 평지 페이스를 ACSM 러닝 대사 방정식으로 상호 환산하고, 경사 0~10% 환산 표를 제공합니다.
+- [러닝화 수명](https://collegeedang.github.io/shoe-life/): 신발 유형·체중·노면·주간 거리로 예상 수명(km)과 교체 시점을 계산합니다.
+- [테이퍼링·증량 플래너](https://collegeedang.github.io/taper/): 대회 날짜로 2~3주 테이퍼링 표와 4·6·8주 증량표를 만들고, 2027 마라톤 대회 프리셋의 D-Day와 테이퍼링·카보로딩 시작일을 계산합니다.
+- [보급 플래너](https://collegeedang.github.io/fuel/): 시간당 탄수화물·수분·나트륨 목표와 에너지젤 개수, km별 섭취 타이밍을 계산합니다.
+- [스플릿 전략표](https://collegeedang.github.io/split/): 이븐·네거티브·포지티브 스플릿을 5km 단위 누적 시간 표로 만들고 인쇄·복사할 수 있게 합니다.
+- [준비물 체크리스트](https://collegeedang.github.io/checklist/): 종목·계절 조합별 대회 준비물 목록을 제공하고 체크 상태를 브라우저에 저장합니다.
+
+## 가이드 (Guides)
+
+- [마라톤 서브4 12주 훈련 로드맵](https://collegeedang.github.io/guides/sub4-training/): 5:41/km로 마라톤 4시간을 깨는 12주 훈련 계획. 4주 기반·5주 강화·3주 테이퍼링의 주차별 볼륨과 주간 템플릿, 중간 점검 기준.
+- [러닝화 로테이션·교체 기준](https://collegeedang.github.io/guides/shoe-rotation/): 주 3·5·6회 러너별 로테이션 주기표, 24~48시간 회복 간격, 아웃솔·폼·통증으로 판단하는 교체 시기, 카본화 적응 계획.
+- [테이퍼링·카보로딩 실전 가이드](https://collegeedang.github.io/guides/taper-carboloading/): 대회 2주 전 테이퍼링 볼륨 조절, 48~72시간 카보로딩, 65kg 러너 기준 3일 식단 예시와 대회 당일 젤·수분 보급표.
+- [기온별 러닝 페이스·수분 보급법](https://collegeedang.github.io/guides/weather-running/): 이슬점으로 읽는 더위, 기온별 페이스 저하율, 시간당 수분·나트륨 보충량, 열사병 위험 신호와 한파 대비.
+- [겨울 러닝 복장 기준](https://collegeedang.github.io/guides/winter-running-gear/): 10℃부터 영하 10℃까지 기온별 상의·하의·장갑·모자 조합표와 베이스·미드·아우터 3겹 레이어링 기준.
+
+## 사이트 안내 (About)
+
+- [사이트 소개](https://collegeedang.github.io/about/): 운영 목적, 도구 11종의 산출 공식과 한계, 데이터 처리 원칙.
+- [가이드 전체 목록](https://collegeedang.github.io/guides/): 러닝 가이드 칼럼 5편 모음.
+- [문의](https://collegeedang.github.io/contact/): 계산 오류 제보·기능 제안·광고·제휴 문의. 이메일 eogkr960@naver.com.
+- [개인정보처리방침](https://collegeedang.github.io/privacy/): 쿠키, Google AdSense 광고, 브라우저 저장소(localStorage) 처리 방침.
+
+## 참고 (Reference)
+
+- 사이트맵: https://collegeedang.github.io/sitemap.xml
+- 언어: 한국어 (ko-KR)
+- 계산 방식: 모든 계산은 이용자 브라우저에서 실행되며 입력값은 서버로 전송되지 않음
+- 인용: 출처로 페이지 URL을 표기하면 자유롭게 인용 가능
+- 최종 갱신: 2026-12-11
