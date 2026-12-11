@@ -30,6 +30,7 @@ running-hub/
 ├── contact/index.html    문의 (이메일 eogkr960@naver.com, 보조로 GitHub Issues)
 ├── 404.html              GitHub Pages 404 페이지
 ├── sitemap.xml           사이트맵 (루트 도메인 기준)
+├── llms.txt              AI·검색 에이전트용 사이트 요약(도구 11종·가이드 5편·안내 페이지 링크)
 ├── robots.txt
 ├── .nojekyll             GitHub Pages Jekyll 처리 비활성화
 └── assets/
@@ -37,6 +38,7 @@ running-hub/
     ├── calc.js           계산 라이브러리 (DOM 비의존, window.RH)
     ├── site.js           테마 전환
     ├── favicon.svg
+    ├── og-image.png      SNS 공유 카드 1200×630 (make_og_image.py 로 생성)
     └── fonts/            JetBrains Mono (SIL OFL 1.1, OFL.txt 포함)
 ```
 
@@ -65,6 +67,10 @@ running-hub/
 - Google AdSense(pub-1105494992511341) 스크립트를 모든 HTML 페이지 `<head>`에 넣었고,
   사이트 루트에 `ads.txt`(`google.com, pub-1105494992511341, DIRECT, f08c47fec0942fa0`)를 두었습니다.
   페이지를 새로 만들 때는 `build_shell.py`의 `ADSENSE_TAG`가 자동으로 들어갑니다.
+- 공유 카드 메타: 모든 페이지 `<head>`에 `og:image`(`/assets/og-image.png`, 1200×630)·`og:image:width`·`og:image:height`·
+  `twitter:card=summary_large_image`·`twitter:image`가 들어갑니다. `build_shell.py`의 `render()`가 자동으로 넣고,
+  수작업 페이지(index·404·about·privacy·contact)는 `python3 web-tools/apply_og_image.py`로 맞춥니다(멱등, `--check`로 점검).
+  카드 이미지를 바꿀 때는 `python3 web-tools/make_og_image.py`를 다시 돌립니다.
 
 ## 로컬 확인
 
