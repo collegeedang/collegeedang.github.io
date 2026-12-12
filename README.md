@@ -56,9 +56,9 @@
 
 ## 운영 메모
 
+- 이 저장소는 **배포본**입니다. 페이지 생성·검사용 파이썬 스크립트(`build_shell.py`, `check_running_hub.py`, 계산·DOM 테스트)는 로컬 소스 프로젝트에서 돌리고, 검사를 통과한 결과만 이 저장소 `main`에 올립니다.
 - 모든 링크는 상대 경로 기준이고, canonical·OG URL·`sitemap.xml`은 `https://collegeedang.github.io/` 기준입니다.
-- 새 페이지는 `web-tools/build_shell.py`의 템플릿으로 만들고, 공용 자산(`assets/style.css`, `calc.js`)을 고치면 전체 HTML의 캐시 버전(`?v=`)을 함께 올립니다.
-- 배포 전 `web-tools/check_running_hub.py`(링크·메타·사이트맵 검사)와 계산·DOM 테스트(`test_running_hub_calc.py`, `test_running_hub_dom.py`)를 통과시킵니다.
+- 공용 자산(`assets/style.css`, `calc.js`)을 고치면 전체 HTML의 캐시 버전(`?v=`)을 함께 올립니다.
 - Google AdSense(`pub-1105494992511341`) 스크립트가 모든 페이지 `<head>`에, 루트에 `ads.txt`가 들어 있습니다.
 - 모든 페이지에 `og:image`(1200×630)·`twitter:card=summary_large_image` 공유 카드 메타가 들어 있습니다.
 - 계산은 전부 브라우저에서 실행되며 입력값을 전송하는 코드가 없습니다.
