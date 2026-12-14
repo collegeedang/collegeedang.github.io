@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>트레드밀 경사·속도 → 야외 페이스 환산 계산기 | 데일리 툴 허브</title>
-<meta name="description" content="트레드밀 속도와 경사도로 야외 평지 환산 페이스와 강도(VO2)를 계산합니다. 야외 목표 페이스에 맞는 트레드밀 속도도 양방향 계산. 경사 0~10% 표와 1% 보정 기준까지.">
-<meta name="keywords" content="트레드밀 페이스, 트레드밀 경사, 야외 환산, 인클라인, ACSM, 러닝 훈련, 겨울 러닝">
+<title>런닝머신(트레드밀) 경사·속도 → 야외 페이스 환산 계산기 | 데일리 툴 허브</title>
+<meta name="description" content="런닝머신(트레드밀) 속도와 경사를 넣으면 야외 평지 환산 페이스와 강도(VO2)가 나옵니다. 야외 목표 페이스에 맞는 런닝머신 속도도 양방향 계산, 경사 0~10% 표.">
+<meta name="keywords" content="런닝머신 경사, 런닝머신 페이스, 러닝머신, 트레드밀 페이스, 트레드밀 경사, 야외 환산, 인클라인, ACSM, 겨울 러닝">
 <meta name="theme-color" content="#0f9d6b">
 <meta name="naver-site-verification" content="793437176617ba43dc9c491a0f24db146faad8f1">
 <link rel="canonical" href="https://collegeedang.github.io/treadmill/">
@@ -16,8 +16,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="트레드밀 경사·속도 → 야외 페이스 환산 계산기 | 데일리 툴 허브">
-<meta property="og:description" content="트레드밀 속도와 경사도로 야외 평지 환산 페이스와 강도(VO2)를 계산합니다. 야외 목표 페이스에 맞는 트레드밀 속도도 양방향 계산. 경사 0~10% 표와 1% 보정 기준까지.">
+<meta property="og:title" content="런닝머신(트레드밀) 경사·속도 → 야외 페이스 환산 계산기 | 데일리 툴 허브">
+<meta property="og:description" content="런닝머신(트레드밀) 속도와 경사를 넣으면 야외 평지 환산 페이스와 강도(VO2)가 나옵니다. 야외 목표 페이스에 맞는 런닝머신 속도도 양방향 계산, 경사 0~10% 표.">
 <meta property="og:url" content="https://collegeedang.github.io/treadmill/">
 <meta property="og:image" content="https://collegeedang.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -51,12 +51,13 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "트레드밀 경사·속도 → 야외 페이스 환산 계산기",
+  "name": "런닝머신 경사·속도 → 야외 페이스 환산 계산기",
+  "alternateName": "트레드밀 경사 환산 계산기",
   "url": "https://collegeedang.github.io/treadmill/",
   "applicationCategory": "HealthApplication",
   "operatingSystem": "Web",
   "inLanguage": "ko-KR",
-  "description": "트레드밀 속도·경사도와 야외 평지 페이스를 ACSM 대사 방정식으로 양방향 환산하는 무료 도구",
+  "description": "런닝머신(트레드밀) 속도·경사도와 야외 평지 페이스를 ACSM 대사 방정식으로 양방향 환산하는 무료 도구",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -92,6 +93,14 @@
         "@type": "Answer",
         "text": "경사는 종아리·아킬레스건·발바닥 부담을 키웁니다. 주 1~2회 5% 이내로 쓰고 다음 날 통증이 남으면 경사를 낮추세요."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "런닝머신과 트레드밀은 같은 기기인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "같은 기기입니다. 국내에서는 런닝머신·러닝머신이라는 우리말 이름이 더 흔하고, 트레드밀은 영어 treadmill을 그대로 옮긴 표기입니다. 이 계산기는 두 이름 모두 벨트 속도(km/h)와 경사(%)를 넣어 같은 방식으로 야외 페이스로 환산합니다. 벨트가 mph 단위라면 1mph = 1.61km/h로 바꿔 넣으세요."
+      }
     }
   ]
 }
@@ -124,7 +133,7 @@
       <li><a href="../">홈</a></li><li>트레드밀 환산</li>
     </ol>
     <h1>트레드밀 경사 · 속도 → 야외 페이스 환산</h1>
-    <p class="lede">트레드밀에서 12km/h·경사 5%로 달렸다면 그 노력은 야외 평지 몇 페이스일까요? ACSM 대사 방정식으로 야외 환산 페이스와 강도를 계산하고, 반대로 야외 목표 페이스에 맞는 트레드밀 속도도 계산합니다.</p>
+    <p class="lede">런닝머신(트레드밀)에서 12km/h·경사 5%로 달렸다면 그 노력은 야외 평지 몇 페이스일까요? ACSM 대사 방정식으로 야외 환산 페이스와 강도를 계산하고, 반대로 야외 목표 페이스에 맞는 런닝머신 속도도 계산합니다.</p>
     <div class="meta-row"><span class="tag">ACSM 대사 방정식</span><span class="tag">양방향 계산</span><span class="tag">경사 0~10% 표</span></div>
   </div>
 </section>
@@ -338,6 +347,10 @@
         <details>
           <summary>걷기 구간이나 15% 경사도 계산할 수 있나요?</summary>
           <div class="faq-body"><p>이 계산기는 러닝(시속 8km 이상) 기준 ACSM 식을 씁니다. 걷기나 경사 15% 이상 구간은 걷기 식을 써야 하므로 값이 실제와 다를 수 있습니다. 그런 구간은 벨트 속도와 경사만 기록해 두고 강도는 심박수로 확인하세요.</p></div>
+        </details>
+        <details>
+          <summary>런닝머신과 트레드밀은 같은 기기인가요?</summary>
+          <div class="faq-body"><p>같은 기기입니다. 국내에서는 런닝머신·러닝머신이라는 우리말 이름이 더 흔하고, 트레드밀은 영어 treadmill을 그대로 옮긴 표기입니다. 이 계산기는 두 이름 모두 벨트 속도(km/h)와 경사(%)를 넣어 같은 방식으로 야외 페이스로 환산합니다. 벨트가 mph 단위라면 1mph = 1.61km/h로 바꿔 넣으세요.</p></div>
         </details>
     </div>
   </div>
