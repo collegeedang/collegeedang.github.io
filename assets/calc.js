@@ -1312,15 +1312,20 @@
   function saveMyRace(o) {
     var r = normMyRace(o);
     if (!r) return null;
+    // 이전에 고정해 둔 대회를 먼저 읽는다(덮어쓰기 전). 같은 대회 재저장은 race_pin 을 보내지 않기 위함.
+    var prev = readMyRace();
     try {
       if (typeof localStorage !== 'undefined' && localStorage) {
         localStorage.setItem(MY_RACE_KEY, JSON.stringify(r));
       }
     } catch (e) { /* 저장 불가 시 무시 */ }
     // 2026-12-14 P1-6: 내 대회 저장(핀) 이벤트. 보내는 값은 대회 프리셋 id 하나뿐이다.
+    // 새로 고정(!prev)하거나 대회가 바뀐 경우에만 보낸다. 목표 기록·거리만 고쳐 다시 저장할 때는 보내지 않는다.
+    var nextId = raceIdForTrack(r.id);
+    var prevId = prev ? raceIdForTrack(prev.id) : null;
     try {
-      if (typeof window !== 'undefined' && window.hubTrack) {
-        window.hubTrack('race_pin', { race_id: raceIdForTrack(r.id) });
+      if ((!prev || prevId !== nextId) && typeof window !== 'undefined' && window.hubTrack) {
+        window.hubTrack('race_pin', { race_id: nextId });
       }
     } catch (e) { /* 통계 실패는 저장을 막지 않는다 */ }
     return r;
