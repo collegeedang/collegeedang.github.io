@@ -64,6 +64,7 @@
   "operatingSystem": "Web",
   "inLanguage": "ko-KR",
   "description": "런닝머신(트레드밀) 속도·경사도와 야외 평지 페이스를 ACSM 대사 방정식으로 양방향 환산하는 무료 도구",
+  "dateModified": "2026-12-14",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -279,7 +280,7 @@
         <h3>계산 원리</h3>
         <div class="callout">
           <strong>VO2(ml/kg/min) = 0.2 × v + 0.9 × v × grade + 3.5</strong><br>
-          v는 분당 이동 거리(m/min), grade는 경사도 소수(5% → 0.05). 미국스포츠의학회(ACSM) 러닝 대사 방정식입니다.<br>
+          v는 분당 이동 거리(m/min), grade는 경사도 소수(5% → 0.05). 미국스포츠의학회(ACSM) 《ACSM's Guidelines for Exercise Testing and Prescription》에 실린 러닝 대사 방정식입니다.<br>
           예: 12km/h(200m/min), 경사 5% → 0.2×200 + 0.9×200×0.05 + 3.5 = 52.5<br>
           같은 VO2를 내는 평지 속도 = (52.5 − 3.5) ÷ 0.2 = 245m/min = 14.7km/h → 4:05/km
         </div>
@@ -291,10 +292,11 @@
 
         <h3>경사 1% 이야기는 어디서 왔나</h3>
         <p>
-          실내 트레드밀에는 공기 저항이 없어 같은 속도라도 실외보다 쉽습니다. 1996년 Jones와 Doust의 연구 이후
+          실내 트레드밀에는 공기 저항이 없어 같은 속도라도 실외보다 쉽습니다. 1996년 <a href="https://pubmed.ncbi.nlm.nih.gov/8887211/" target="_blank" rel="noopener noreferrer">Jones와 Doust의 연구</a> 이후
           <strong>경사 1%를 주면 실외 평지와 대사 비용이 비슷해진다</strong>는 것이 표준처럼 쓰입니다. 위 계산으로도 12km/h에서 경사 1%는
           부담을 약 4% 올려, 공기 저항이 만드는 부담과 거의 겹칩니다. 다만 이 값은 <strong>평지·무풍·12km/h 안팎</strong>의 근사치입니다.
           실외에 맞바람이 있으면 1%로 부족하고, 7~8km/h의 느린 조깅이나 걷기에서는 1%가 오히려 과할 수 있습니다.
+          이 결과는 약 5분, 초속 2.92~5.0m(시속 약 10.5~18km)에서 확인된 결과입니다.
         </p>
 
         <div class="table-wrap" style="margin:16px 0 22px">
