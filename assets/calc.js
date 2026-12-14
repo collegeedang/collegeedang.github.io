@@ -1060,6 +1060,11 @@
     return null;
   }
 
+  // 통계용 대회 id: 프리셋 id 만 허용하고, 직접 입력한 대회(대회명은 사용자 입력)는 'custom'.
+  function raceIdForTrack(id) {
+    return raceById(id) ? id : 'custom';
+  }
+
   // 'YYYY-MM-DD' → 그 날 0시의 Date (해석할 수 없으면 null)
   function parseDayStr(dateStr) {
     if (!dateStr) return null;
@@ -1312,6 +1317,12 @@
         localStorage.setItem(MY_RACE_KEY, JSON.stringify(r));
       }
     } catch (e) { /* 저장 불가 시 무시 */ }
+    // 2026-12-14 P1-6: 내 대회 저장(핀) 이벤트. 보내는 값은 대회 프리셋 id 하나뿐이다.
+    try {
+      if (typeof window !== 'undefined' && window.hubTrack) {
+        window.hubTrack('race_pin', { race_id: raceIdForTrack(r.id) });
+      }
+    } catch (e) { /* 통계 실패는 저장을 막지 않는다 */ }
     return r;
   }
 

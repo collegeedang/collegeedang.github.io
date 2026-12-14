@@ -281,7 +281,28 @@
     return cv;
   }
 
+  // 현재 페이지의 도구 이름(/pace/ → pace). 통계용이며 입력값은 보내지 않는다.
+  function currentTool() {
+    var path = '/';
+    try {
+      if (typeof window !== 'undefined' && window.location && window.location.pathname) {
+        path = window.location.pathname;
+      }
+    } catch (e) { path = '/'; }
+    var parts = String(path).replace(/[?#].*$/, '').split('/');
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (p && p !== '.' && p !== '..') return p.toLowerCase();
+    }
+    return 'home';
+  }
+
   function saveCanvas(canvas, filename) {
+    if (typeof window !== 'undefined' && window.hubTrack) {
+      try {
+        window.hubTrack('card_download', { tool_name: currentTool() });
+      } catch (e) { /* 통계 실패는 저장을 막지 않는다 */ }
+    }
     var save = function (url) {
       var a = document.createElement('a');
       a.href = url;

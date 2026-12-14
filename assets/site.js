@@ -1,11 +1,84 @@
 /* ==========================================================================
-   데일리 툴 허브 · 공통 UI 스크립트 (테마 전환)
+   데일리 툴 허브 · 공통 UI 스크립트 (테마 전환 · 방문 통계 도우미)
    ========================================================================== */
 (function () {
   'use strict';
 
   var KEY = 'rh-theme';
   var root = document.documentElement;
+
+  /* ---------------- 방문 통계(GA4 via GTM) 도우미 ----------------
+     - 사용자 입력값(기록·체중·심박수·기온 등)은 어떤 매개변수에도 넣지 않는다.
+     - gtag 가 없거나(차단·스크립트 실패) 예외가 나도 계산 기능은 그대로 동작한다.
+  ---------------------------------------------------------------- */
+
+  // 통계를 보내도 되는 도구 페이지(도구 11종 + 홈). about·privacy·contact·guides·404 는 제외.
+  var TRACKED_TOOLS = {
+    pace: 1, vdot: 1, fuel: 1, split: 1, checklist: 1, 'hr-zone': 1, 'shoe-life': 1,
+    cadence: 1, 'weather-pace': 1, taper: 1, treadmill: 1, home: 1
+  };
+
+  function hubTrack(name, params) {
+    try {
+      if (!name) return;
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', name, params || {});
+    } catch (e) { /* 통계 차단·미설치 시 무시 */ }
+  }
+  window.hubTrack = hubTrack;
+
+  // 경로의 첫 폴더명(쿼리·해시 제외). '/' 처럼 루트면 빈 문자열.
+  function firstFolder(pathname) {
+    var path = String(pathname || '/').replace(/[?#].*$/, '');
+    var parts = path.split('/');
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (p && p !== '.' && p !== '..') return p.toLowerCase();
+    }
+    return '';
+  }
+
+  // 현재 페이지의 tool_name. 루트('/')는 'home'.
+  function toolName() {
+    var path = '/';
+    try {
+      if (window.location && window.location.pathname) path = window.location.pathname;
+    } catch (e) { path = '/'; }
+    return firstFolder(path) || 'home';
+  }
+
+  function initTracking() {
+    var fromTool = toolName();
+    if (!TRACKED_TOOLS[fromTool]) return;
+
+    // 1) tool_use — 사용자가 직접 입력(trusted)했을 때, 페이지 로드당 1회만.
+    var sent = false;
+    var onEdit = function (event) {
+      try {
+        if (sent) return;
+        if (!event || event.isTrusted !== true) return; // 스크립트가 채운 값은 제외
+        sent = true;
+        hubTrack('tool_use', { tool_name: fromTool });
+      } catch (e) { /* 무시 */ }
+    };
+    document.addEventListener('input', onEdit, true);
+    document.addEventListener('change', onEdit, true);
+
+    // 2) tool_chain_click — 도구 사이 연결 칩(a.link-chip) 클릭.
+    document.addEventListener('click', function (event) {
+      try {
+        var target = event && event.target;
+        var link = target && target.closest ? target.closest('a.link-chip') : null;
+        if (!link) return;
+        var href = link.getAttribute ? String(link.getAttribute('href') || '') : '';
+        if (!href) return;
+        var path = href.replace(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^/]*/, '');
+        var toTool = firstFolder(path);
+        if (!toTool) return;
+        hubTrack('tool_chain_click', { from_tool: fromTool, to_tool: toTool });
+      } catch (e) { /* 무시 */ }
+    }, true);
+  }
 
   function storedTheme() {
     try {
@@ -44,6 +117,8 @@
   }
 
   function init() {
+    initTracking();
+
     var btn = document.querySelector('.theme-toggle');
     if (!btn) return;
     updateButton(btn);
