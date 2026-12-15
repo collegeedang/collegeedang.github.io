@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=20261214d">
+<link rel="stylesheet" href="../assets/style.css?v=20261215a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -54,7 +54,7 @@
 }
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1105494992511341" crossorigin="anonymous"></script>
-<script src="../assets/site.js?v=20261214d" defer></script>
+<script src="../assets/site.js?v=20261215a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -66,7 +66,7 @@
   "operatingSystem": "Web",
   "inLanguage": "ko-KR",
   "description": "런닝머신(트레드밀) 속도·경사도와 야외 평지 페이스를 ACSM 대사 방정식으로 양방향 환산하는 무료 도구",
-  "dateModified": "2026-12-14",
+  "dateModified": "2026-12-15",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -84,7 +84,7 @@
       "name": "트레드밀 12km/h는 야외 몇 페이스인가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "경사 0%라면 5:00/km 그대로이지만 공기 저항이 없어 조금 쉽습니다. 실외와 맞추려면 경사 1%를 주고, 경사 5%에서는 같은 12km/h가 야외 4:05/km와 같은 강도입니다."
+        "text": "경사 0%면 벨트 숫자로는 5:00/km지만 공기 저항이 없어 야외 약 5:13/km 강도이고, 경사 1%를 주면 야외 5:00/km와 같아집니다. 경사 5%면 야외 4:16/km 강도입니다."
       }
     },
     {
@@ -92,15 +92,31 @@
       "name": "경사 1%면 정말 야외와 같아지나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "평지·무풍·시속 12km 안팎에서 잘 맞는 근사치입니다. 맞바람이 있으면 1%로 부족하고 느린 조깅에서는 과할 수 있습니다."
+        "text": "평지·무풍·시속 12km 안팎에서 잘 맞는 근사치입니다. 맞바람이 있는 날은 1%로 부족하고, 느린 조깅에서는 1%가 과할 수 있습니다. 코스 경사와 바람까지 반영하려면 이 계산기로 부담을 확인한 뒤 0.5~1%씩 조정하세요."
       }
     },
     {
       "@type": "Question",
-      "name": "경사를 올리면 무릎에 무리가 되나요?",
+      "name": "경사를 올리면 무릎이나 아킬레스에 무리가 되지 않나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "경사는 종아리·아킬레스건·발바닥 부담을 키웁니다. 주 1~2회 5% 이내로 쓰고 다음 날 통증이 남으면 경사를 낮추세요."
+        "text": "경사는 종아리·아킬레스건·발바닥 부담을 키웁니다. 주 1~2회, 5% 이내에서 짧게 쓰고, 다음 날 통증이 남으면 경사를 낮추세요. 무릎보다 종아리·아킬레스 쪽을 먼저 살피는 것이 좋습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이 계산으로 대회 기록을 예상해도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "훈련 강도를 비교하는 용도로 쓰세요. 대회 기록 예상은 최근 기록을 기준으로 하는 페이스 계산기의 VDOT 환산이 더 정확합니다. 트레드밀 기록은 공기 저항과 코스 차이 때문에 실제 대회보다 빠르게 나오기 쉽습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "걷기 구간이나 15% 경사도 계산할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 계산기는 러닝(시속 8km 이상) 기준 ACSM 식을 씁니다. 걷기나 경사 15% 이상 구간은 걷기 식을 써야 하므로 값이 실제와 다를 수 있습니다. 그런 구간은 벨트 속도와 경사만 기록해 두고 강도는 심박수로 확인하세요."
       }
     },
     {
@@ -207,13 +223,13 @@
           <div class="card" aria-live="polite">
             <div class="result-hero">
               <div class="result-label" id="tm-label">야외 평지 환산 페이스</div>
-              <div class="result-value" id="tm-value">4:05<span class="unit" id="tm-unit">/km</span></div>
+              <div class="result-value" id="tm-value">4:16<span class="unit" id="tm-unit">/km</span></div>
               <div class="result-sub" id="tm-sub">트레드밀 12.0km/h · 경사 5%</div>
             </div>
             <div class="metric-grid three">
               <div class="metric">
                 <div class="m-label">환산 속도</div>
-                <div class="m-val" id="tm-eqspeed">14.7 <small>km/h</small></div>
+                <div class="m-val" id="tm-eqspeed">14.1 <small>km/h</small></div>
               </div>
               <div class="metric">
                 <div class="m-label">경사 부담</div>
@@ -224,7 +240,7 @@
                 <div class="m-val" id="tm-vo2">52.5</div>
               </div>
             </div>
-            <p class="field-note mb-0" id="tm-note">경사 5%에서 12.0km/h는 야외 평지 4:05/km와 같은 산소 소비입니다.</p>
+            <p class="field-note mb-0" id="tm-note">경사 5%에서 12.0km/h는 야외 평지 4:16/km와 같은 산소 소비입니다.</p>
           </div>
 
           <div class="card">
@@ -269,8 +285,8 @@
           같은 숫자의 야외 페이스보다 <strong>조금 쉽고</strong>, 경사를 걸면 <strong>같은 숫자가 훨씬 힘든</strong> 훈련이 됩니다.
         </p>
         <p>
-          이 계산기는 두 숫자를 같은 기준으로 바꿔 줍니다. 트레드밀 12km/h·경사 5%는 야외 평지 <strong>4:05/km</strong>와 같은
-          산소 소비(VO2 약 52.5)를 요구합니다. 반대로 야외 5:30/km를 트레드밀에서 재현하려면 경사 1%에서 <strong>10.4km/h</strong>가
+          이 계산기는 두 숫자를 같은 기준으로 바꿔 줍니다. 트레드밀 12km/h·경사 5%는 야외 평지 <strong>4:16/km</strong>와 같은
+          산소 소비(VO2 약 52.5)를 요구합니다. 반대로 야외 5:30/km를 트레드밀에서 재현하려면 경사 1%에서 <strong>10.9km/h</strong>가
           필요합니다.
         </p>
         <p>
@@ -284,12 +300,13 @@
           <strong>VO2(ml/kg/min) = 0.2 × v + 0.9 × v × grade + 3.5</strong><br>
           v는 분당 이동 거리(m/min), grade는 경사도 소수(5% → 0.05). 미국스포츠의학회(ACSM) 《ACSM's Guidelines for Exercise Testing and Prescription》에 실린 러닝 대사 방정식입니다.<br>
           예: 12km/h(200m/min), 경사 5% → 0.2×200 + 0.9×200×0.05 + 3.5 = 52.5<br>
-          같은 VO2를 내는 평지 속도 = (52.5 − 3.5) ÷ 0.2 = 245m/min = 14.7km/h → 4:05/km
+          같은 VO2를 내는 평지 속도 = (52.5 − 3.5) ÷ 0.209 = 234.4m/min = 14.1km/h → 4:16/km<br>
+          야외 평지는 공기 저항만큼 경사 1%와 같게 봅니다(0.2 + 0.9×0.01 = 0.209)
         </div>
         <p>
-          반대 방향은 식을 뒤집습니다. 야외 5:30/km는 181.8m/min이고 VO2는 39.9입니다. 경사 1%에서 같은 VO2를 내려면
-          (39.9 − 3.5) ÷ (0.2 + 0.9×0.01) = 174.0m/min, 즉 10.4km/h가 됩니다. 경사를 올릴수록 같은 강도에 필요한 벨트 속도는
-          낮아집니다.
+          반대 방향은 식을 뒤집습니다. 야외 5:30/km(181.8m/min)는 경사 1% 트레드밀의 같은 속도와 강도가 같으므로
+          10.9km/h를 넣으면 됩니다. 경사 5%에서는 (41.5 − 3.5) ÷ 0.245 = 155.1m/min, 즉 9.3km/h까지 낮춰야 합니다.
+          경사를 올릴수록 같은 강도에 필요한 벨트 속도는 낮아집니다.
         </p>
 
         <h3>경사 1% 이야기는 어디서 왔나</h3>
@@ -306,10 +323,10 @@
             <caption>트레드밀 속도·경사별 야외 평지 환산 페이스 (ACSM 러닝식)</caption>
             <thead><tr><th class="num">속도</th><th class="num">경사 0%</th><th class="num">경사 2%</th><th class="num">경사 5%</th></tr></thead>
             <tbody>
-              <tr><td class="num mono">8km/h</td><td class="num mono">7:30/km</td><td class="num mono">6:53/km</td><td class="num mono">6:07/km</td></tr>
-              <tr><td class="num mono">10km/h</td><td class="num mono">6:00/km</td><td class="num mono">5:30/km</td><td class="num mono">4:54/km</td></tr>
-              <tr><td class="num mono">12km/h</td><td class="num mono">5:00/km</td><td class="num mono">4:35/km</td><td class="num mono">4:05/km</td></tr>
-              <tr><td class="num mono">14km/h</td><td class="num mono">4:17/km</td><td class="num mono">3:56/km</td><td class="num mono">3:30/km</td></tr>
+              <tr><td class="num mono">8km/h</td><td class="num mono">7:50/km</td><td class="num mono">7:11/km</td><td class="num mono">6:24/km</td></tr>
+              <tr><td class="num mono">10km/h</td><td class="num mono">6:16/km</td><td class="num mono">5:45/km</td><td class="num mono">5:07/km</td></tr>
+              <tr><td class="num mono">12km/h</td><td class="num mono">5:13/km</td><td class="num mono">4:48/km</td><td class="num mono">4:16/km</td></tr>
+              <tr><td class="num mono">14km/h</td><td class="num mono">4:29/km</td><td class="num mono">4:07/km</td><td class="num mono">3:39/km</td></tr>
             </tbody>
           </table>
         </div>
@@ -340,7 +357,7 @@
     <div class="faq">
         <details open>
           <summary>트레드밀 12km/h는 야외 몇 페이스인가요?</summary>
-          <div class="faq-body"><p>경사 0%라면 속도 환산으로는 5:00/km 그대로입니다. 다만 공기 저항이 없어 체감은 조금 쉽고, 실외 평지와 비슷하게 맞추려면 경사 1%를 주는 것이 표준입니다. 경사 5%라면 같은 12km/h가 야외 4:05/km와 같은 강도가 됩니다.</p></div>
+          <div class="faq-body"><p>경사 0%면 벨트 숫자로는 5:00/km지만 공기 저항이 없어 야외 약 5:13/km 강도이고, 경사 1%를 주면 야외 5:00/km와 같아집니다. 경사 5%면 야외 4:16/km 강도입니다.</p></div>
         </details>
         <details>
           <summary>경사 1%면 정말 야외와 같아지나요?</summary>
@@ -435,7 +452,7 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261214d"></script>
+<script src="../assets/calc.js?v=20261215a"></script>
 <script>
 
 (function () {

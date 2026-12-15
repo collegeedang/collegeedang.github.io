@@ -713,6 +713,8 @@
   // 미국스포츠의학회(ACSM) 러닝 대사 방정식
   //   VO2(ml/kg/min) = 0.2·v + 0.9·v·grade + 3.5
   // v 는 분당 이동 거리(m/min), grade 는 경사도 소수(5% → 0.05).
+  // 야외 평지 = 경사 1% 트레드밀로 환산한다(공기 저항 보정).
+  var OUTDOOR_EQ_GRADE = 1; // Jones & Doust 1996: 경사 1% ≈ 야외 평지
   var TREADMILL_GRADES = [0, 1, 2, 3, 4, 5, 7, 10];
   var TREADMILL_TIMES = [
     { key: '5k', label: '5K', km: 5 },
@@ -748,12 +750,12 @@
       speedKmh = isNum(opts.speedKmh) ? opts.speedKmh : 0;
       if (speedKmh <= 0) return emptyTreadmillSummary(mode, inclinePct);
       vo2 = treadmillVo2(speedKmh, inclinePct);
-      var flatSpeed = treadmillSpeedForVo2(vo2, 0);
+      var flatSpeed = treadmillSpeedForVo2(vo2, OUTDOOR_EQ_GRADE);
       eqPaceSec = flatSpeed > 0 ? 3600 / flatSpeed : 0;
     } else {
       var targetPace = isNum(opts.paceSecPerKm) ? opts.paceSecPerKm : 0;
       if (targetPace <= 0) return emptyTreadmillSummary(mode, inclinePct);
-      vo2 = treadmillVo2(3600 / targetPace, 0);
+      vo2 = treadmillVo2(3600 / targetPace, OUTDOOR_EQ_GRADE);
       speedKmh = treadmillSpeedForVo2(vo2, inclinePct);
       eqPaceSec = targetPace;
     }
@@ -767,7 +769,7 @@
     var grades = TREADMILL_GRADES.map(function (g) {
       if (mode === 'tread') {
         var gradedVo2 = treadmillVo2(speedKmh, g);
-        var gradedSpeed = treadmillSpeedForVo2(gradedVo2, 0);
+        var gradedSpeed = treadmillSpeedForVo2(gradedVo2, OUTDOOR_EQ_GRADE);
         return {
           grade: g,
           speedKmh: speedKmh,
