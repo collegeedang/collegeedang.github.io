@@ -2422,3 +2422,20 @@ table.data.fit th {
 @media print {
   .dday-dash { display: none !important; }
 }
+
+/* 홈 첫 화면 단순화 (2026-12-16): 예상 기록 영역 접기, 모바일 히어로 정리 */
+.sim-more { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.sim-more > summary {
+  cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
+  font-size: 13.5px; font-weight: 700; color: var(--accent-text); padding: 4px 0;
+}
+.sim-more > summary::-webkit-details-marker { display: none; }
+.sim-more > summary::after { content: "+"; font-size: 16px; font-weight: 700; }
+.sim-more[open] > summary::after { content: "−"; }
+.sim-more .sim { margin-top: 6px; padding-top: 0; border-top: 0; }
+.dday-dash { margin-top: 28px; }
+@media (max-width: 640px) {
+  .hero .eyebrow, .hero-pills { display: none; }
+  .hero-lede { margin-bottom: 14px; }
+  .hero-actions { margin-bottom: 0; }
+}
