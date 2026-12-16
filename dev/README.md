@@ -160,3 +160,20 @@ python3 dev/ping_indexnow.py --dry-run       # 전송 없이 페이로드만 확
 - `__pycache__`, `node_modules` 같은 생성물은 커밋하지 않습니다.
 - 이 폴더의 스크립트가 사이트 운영의 정본입니다. 개인 작업 사본(`web-tools/`)과 내용이
   갈라지면 이쪽(`dev/`) 기준으로 맞춥니다.
+
+## 8. GA4·서치콘솔 데이터 (`gdata.py`, 2026-12-16 추가)
+
+브라우저 로그인 없이 서비스 계정(`dth-reader@dth-reporting.iam.gserviceaccount.com`)으로
+GA4 Data API와 Search Console API를 **읽기 전용 scope**로 호출합니다.
+
+- 키는 이 저장소에 두지 않습니다. 비공개 저장소 `collegeedang/dth-ops`의 `keys/dth-reader.json`을
+  저장소 루트 옆(`../dth-ops/`)에 clone 하거나 `--key` / 환경변수 `DTH_KEY`로 지정합니다.
+- 패키지: `pip install google-auth requests lxml`
+- 허용 도메인: `oauth2.googleapis.com`, `analyticsdata.googleapis.com`, `searchconsole.googleapis.com`, `collegeedang.github.io`
+
+```bash
+python3 dev/gdata.py weekly        # 지난 7일 vs 직전 7일 마크다운 (GA4 요약·페이지·이벤트·도구별, 서치콘솔 요약·검색어·페이지, 사이트맵, URL별 색인 상태)
+python3 dev/gdata.py daily         # 일일 점검: 사이트 응답·404·ads.txt, GA4 수집, 사이트맵 오류, 색인 상태 (이상 시 종료코드 1)
+```
+
+애드센스 상태와 서치콘솔 수동 조치는 API로 확인할 수 없습니다(애드센스 승인·거절은 메일로 옵니다).
