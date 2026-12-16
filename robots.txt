@@ -3,3 +3,5 @@ Allow: /
 Disallow: /dev/
 
 Sitemap: https://collegeedang.github.io/sitemap.xml
+
+#DaumWebMasterTool:3b53da499c51eeef014e758f49c77bdee5e96e73b7e8845ca91c137d1bd10834:q1NETlRFWibVKaVco+1Bow==
