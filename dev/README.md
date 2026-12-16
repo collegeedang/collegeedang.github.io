@@ -176,4 +176,6 @@ python3 dev/gdata.py weekly        # 지난 7일 vs 직전 7일 마크다운 (GA
 python3 dev/gdata.py daily         # 일일 점검: 사이트 응답·404·ads.txt, GA4 수집, 사이트맵 오류, 색인 상태 (이상 시 종료코드 1)
 ```
 
+티스토리(collegee.tistory.com)도 같은 GA4 속성(G-900WF6FKQ9, 플러그인)으로 수집되며, weekly 출력에서 사이트와 블로그를 hostName으로 나눠 보여 줍니다(2026-12-16부터).
+
 애드센스 상태와 서치콘솔 수동 조치는 API로 확인할 수 없습니다(애드센스 승인·거절은 메일로 옵니다).

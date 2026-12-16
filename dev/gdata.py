@@ -31,6 +31,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_KEY = os.path.join(os.path.dirname(ROOT), "dth-ops", "keys", "dth-reader.json")
 GA4_PROPERTY = "569502651"
 SITE = "https://collegeedang.github.io/"
+SITE_HOST = "collegeedang.github.io"
+BLOG_HOST = "collegee.tistory.com"
 GA_SCOPE = "https://www.googleapis.com/auth/analytics.readonly"
 GSC_SCOPE = "https://www.googleapis.com/auth/webmasters.readonly"
 TIMEOUT = 30
@@ -78,6 +80,13 @@ def ga_rows(resp):
     return out
 
 
+def host_filter(host, extra=None):
+    f = {"filter": {"fieldName": "hostName", "stringFilter": {"value": host}}}
+    if extra:
+        return {"andGroup": {"expressions": [f, extra]}}
+    return f
+
+
 def ga_range(start, end):
     return {"startDate": str(start), "endDate": str(end)}
 
@@ -108,11 +117,12 @@ def weekly(cl, days):
 
     # GA4 totals
     tot = cl.ga({"dateRanges": [ga_range(ga_start, ga_end), ga_range(ga_prev_start, ga_prev_end)],
+                 "dimensionFilter": host_filter(SITE_HOST),
                  "metrics": [{"name": n} for n in ("activeUsers", "sessions", "screenPageViews", "engagementRate")]})
     vals = {r[0][0] if r[0] else "": r[1] for r in ga_rows(tot)}
     cur = vals.get("date_range_0", ["0"] * 4)
     prev = vals.get("date_range_1", ["0"] * 4)
-    L += ["## GA4 요약", "", "| 지표 | 이번 기간 | 직전 기간 |", "| --- | --- | --- |"]
+    L += ["## GA4 요약 (사이트 collegeedang.github.io)", "", "| 지표 | 이번 기간 | 직전 기간 |", "| --- | --- | --- |"]
     for i, name in enumerate(("활성 사용자", "세션", "페이지뷰", "참여율")):
         c, p = cur[i], prev[i]
         if name == "참여율":
@@ -120,13 +130,14 @@ def weekly(cl, days):
         L.append(f"| {name} | {c} | {p} |")
     L.append("")
 
-    def table(title, dims, metrics, limit=15, order_metric=None, filt=None, headers=None):
+    def table(title, dims, metrics, limit=15, order_metric=None, filt=None, headers=None, host=SITE_HOST):
         body = {"dateRanges": [ga_range(ga_start, ga_end)],
                 "dimensions": [{"name": d} for d in dims],
                 "metrics": [{"name": m} for m in metrics], "limit": limit,
                 "orderBys": [{"metric": {"metricName": order_metric or metrics[0]}, "desc": True}]}
-        if filt:
-            body["dimensionFilter"] = filt
+        body["dimensionFilter"] = host_filter(host, filt) if host else filt
+        if not body["dimensionFilter"]:
+            del body["dimensionFilter"]
         rows = ga_rows(cl.ga(body))
         hs = headers or (dims + metrics)
         L.extend([f"## {title}", "", "| " + " | ".join(hs) + " |", "|" + " --- |" * len(hs)])
@@ -145,6 +156,28 @@ def weekly(cl, days):
     table("card_download", ["customEvent:tool_name"], ["eventCount"], filt=ev("card_download"), headers=["도구", "횟수"])
     table("race_pin", ["customEvent:race_id"], ["eventCount"], filt=ev("race_pin"), headers=["대회", "횟수"])
     table("유입 경로", ["sessionDefaultChannelGroup", "sessionSource"], ["sessions"], headers=["채널", "소스", "세션"])
+    table("사이트 유입 중 티스토리에서 온 세션", ["sessionSource", "landingPage"], ["sessions"],
+          filt={"filter": {"fieldName": "sessionSource", "stringFilter": {"matchType": "CONTAINS", "value": "tistory"}}},
+          headers=["소스", "도착 페이지", "세션"])
+
+    # 티스토리 블로그 (같은 GA4 속성, 2026-12-16 플러그인 연결)
+    btot = ga_rows(cl.ga({"dateRanges": [ga_range(ga_start, ga_end), ga_range(ga_prev_start, ga_prev_end)],
+                          "dimensionFilter": host_filter(BLOG_HOST),
+                          "metrics": [{"name": n} for n in ("activeUsers", "sessions", "screenPageViews")]}))
+    bv = {r[0][0] if r[0] else "": r[1] for r in btot}
+    bc, bp = bv.get("date_range_0", ["0"] * 3), bv.get("date_range_1", ["0"] * 3)
+    L += ["## 티스토리 요약 (collegee.tistory.com, GA4 연결 2026-12-16부터)", "",
+          "| 지표 | 이번 기간 | 직전 기간 |", "| --- | --- | --- |"]
+    for i, name in enumerate(("활성 사용자", "세션", "페이지뷰")):
+        L.append(f"| {name} | {bc[i]} | {bp[i]} |")
+    L.append("")
+    table("티스토리 글별 조회", ["pagePath", "pageTitle"], ["screenPageViews", "activeUsers"],
+          headers=["경로", "제목", "조회수", "사용자"], host=BLOG_HOST)
+    table("티스토리 유입 경로", ["sessionDefaultChannelGroup", "sessionSource"], ["sessions"],
+          headers=["채널", "소스", "세션"], host=BLOG_HOST)
+    table("티스토리 → 외부 링크 클릭 (사이트로 넘어간 클릭 포함)", ["linkUrl"], ["eventCount"],
+          filt={"filter": {"fieldName": "eventName", "stringFilter": {"value": "click"}}},
+          headers=["링크", "클릭"], host=BLOG_HOST)
 
     # Search Console
     sp = site_path()
