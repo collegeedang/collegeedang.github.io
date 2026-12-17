@@ -66,7 +66,7 @@
   "operatingSystem": "Web",
   "inLanguage": "ko-KR",
   "description": "런닝머신(트레드밀) 속도·경사도와 야외 평지 페이스를 ACSM 대사 방정식으로 양방향 환산하는 무료 도구",
-  "dateModified": "2026-12-15",
+  "dateModified": "2026-12-17",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -344,6 +344,98 @@
           트레드밀에서 잰 5km 기록을 그대로 야외 5km 기록으로 옮기는 것입니다. 경사 0%에서도 공기 저항이 없어 몇 초에서 수십 초
           차이가 나고, 실내 온도·습도와 벨트 쿠션까지 더해지면 실제 차이는 더 커집니다. 반대로 경사를 5%로 고정해 놓고
           “트레드밀에서는 12km/h가 편한데 야외에서는 왜 이렇게 힘들지”라고 느끼는 것도 같은 이유입니다.
+        </p>
+
+        <h3>야외 목표 페이스별 트레드밀 설정표</h3>
+        <p>
+          대회 목표 페이스나 훈련 페이스를 정해 두었다면, 아래 표에서 경사에 맞는 벨트 속도를 바로 찾을 수 있습니다.
+          경사 1%는 야외 평지와 같은 부담, 3%와 5%는 같은 강도를 더 느린 벨트 속도로 만드는 설정입니다.
+          값은 위 계산기와 같은 ACSM 러닝식으로 계산했고, 소수 첫째 자리까지 반올림했습니다.
+        </p>
+        <div class="table-wrap" style="margin:16px 0 22px">
+          <table class="data fit">
+            <caption>야외 평지 목표 페이스 → 같은 강도의 벨트 속도</caption>
+            <thead><tr><th class="num">야외 페이스</th><th class="num">경사 1%</th><th class="num">경사 3%</th><th class="num">경사 5%</th></tr></thead>
+            <tbody>
+              <tr><td class="num mono">4:30/km</td><td class="num mono">13.3km/h</td><td class="num mono">12.3km/h</td><td class="num mono">11.4km/h</td></tr>
+              <tr><td class="num mono">5:00/km</td><td class="num mono">12.0km/h</td><td class="num mono">11.0km/h</td><td class="num mono">10.2km/h</td></tr>
+              <tr><td class="num mono">5:30/km</td><td class="num mono">10.9km/h</td><td class="num mono">10.0km/h</td><td class="num mono">9.3km/h</td></tr>
+              <tr><td class="num mono">5:41/km</td><td class="num mono">10.6km/h</td><td class="num mono">9.7km/h</td><td class="num mono">9.0km/h</td></tr>
+              <tr><td class="num mono">6:00/km</td><td class="num mono">10.0km/h</td><td class="num mono">9.2km/h</td><td class="num mono">8.5km/h</td></tr>
+              <tr><td class="num mono">6:30/km</td><td class="num mono">9.2km/h</td><td class="num mono">8.5km/h</td><td class="num mono">7.9km/h</td></tr>
+              <tr><td class="num mono">7:00/km</td><td class="num mono">8.6km/h</td><td class="num mono">7.9km/h</td><td class="num mono">7.3km/h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          5:41/km는 풀코스 4시간 완주에 필요한 평균 페이스입니다. 서브4를 준비하는 러너라면 경사 1%에서 10.6km/h가
+          대회 페이스 훈련의 기준이 됩니다. 표에서 보듯 경사를 2%포인트 올릴 때마다 같은 강도에 필요한 벨트 속도는
+          대략 0.6~1km/h씩 내려갑니다. 빠른 벨트 속도가 부담스럽거나 기기의 최고 속도가 낮을 때 경사를 쓰는 이유입니다.
+        </p>
+
+        <h3>mph 단위 트레드밀이라면</h3>
+        <p>
+          해외 브랜드 기기나 호텔 피트니스 센터에는 속도가 mph로만 표시되는 트레드밀이 있습니다. 1mph는 1.609km/h이므로,
+          자주 쓰는 숫자만 외워 두면 계산 없이 설정할 수 있습니다. 오른쪽 열은 경사 0%로 달렸을 때 야외 평지에서 같은
+          부담이 되는 페이스입니다. 경사 0%는 공기 저항이 없어 벨트에 찍힌 페이스보다 야외 환산 페이스가 12~21초 느리고, 느린 속도일수록 차이가 커집니다.
+        </p>
+        <div class="table-wrap" style="margin:16px 0 22px">
+          <table class="data fit">
+            <caption>mph 표시값 → km/h와 페이스 (경사 0% 기준)</caption>
+            <thead><tr><th class="num">mph</th><th class="num">km/h</th><th class="num">벨트 페이스</th><th class="num">야외 환산</th></tr></thead>
+            <tbody>
+              <tr><td class="num mono">5.0</td><td class="num mono">8.0</td><td class="num mono">7:27/km</td><td class="num mono">7:48/km</td></tr>
+              <tr><td class="num mono">6.0</td><td class="num mono">9.7</td><td class="num mono">6:13/km</td><td class="num mono">6:30/km</td></tr>
+              <tr><td class="num mono">7.0</td><td class="num mono">11.3</td><td class="num mono">5:20/km</td><td class="num mono">5:34/km</td></tr>
+              <tr><td class="num mono">8.0</td><td class="num mono">12.9</td><td class="num mono">4:40/km</td><td class="num mono">4:52/km</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>트레드밀로 짜는 한 주 예시 (VDOT 45 러너)</h3>
+        <p>
+          10K 약 45분, 풀코스 약 3시간 28분 수준의 VDOT 45 러너가 날씨 때문에 한 주를 실내에서 보낸다고 가정해 보겠습니다.
+          훈련 페이스는 <a href="../vdot/">VDOT 훈련 존 계산기</a>의 값(이지 5:19~6:22, 역치 4:38~4:51, 인터벌 4:11~4:21)을 쓰고,
+          각 페이스를 이 계산기로 벨트 속도로 바꿨습니다.
+        </p>
+        <ul>
+          <li><strong>이지런 40분:</strong> 야외 6:30/km는 경사 1%에서 9.2km/h입니다. 이지 존 범위보다 조금 느린 쪽에 맞춰 실내 열기를 감안했습니다.</li>
+          <li><strong>템포런 20분:</strong> 역치 페이스 4:45/km는 경사 1%에서 12.6km/h, 경사 3%에서 11.6km/h입니다. 앞뒤로 이지 10분씩 워밍업과 쿨다운을 붙입니다.</li>
+          <li><strong>언덕 인터벌 3분 × 5회:</strong> 인터벌 페이스 4:15/km는 경사 5%에서 12.0km/h입니다. 평지 0%라면 14.8km/h가 필요한 강도를 벨트 속도를 약 2.7km/h 낮춰 만드는 셈입니다. 반복 사이에는 경사를 0%로 내리고 2~3분 천천히 조깅합니다.</li>
+        </ul>
+        <p>
+          언덕 인터벌은 종아리와 아킬레스건 부담이 크므로 주 1회를 넘기지 않는 것이 좋습니다. 처음이라면 경사 3%, 3회부터
+          시작하고 다음 날 종아리 상태를 확인한 뒤 늘리세요. 같은 주에 실외 언덕 훈련까지 겹치지 않게 조절해야 합니다. 주말 장거리런은 실내에서 90분 넘게 이어 가면 지루함과 열기 때문에 자세와 페이스가 흐트러지기 쉽습니다. 실내에서는 60~75분 정도로 끊고, 남은 거리는 날씨가 풀린 날 실외에서 채우거나 다음 주 장거리런에 나눠 넣는 편이 현실적입니다.
+        </p>
+
+        <h3>벨트 속도가 정확한지 확인하는 방법</h3>
+        <p>
+          계산이 아무리 정확해도 기기에 표시된 속도가 실제와 다르면 결과도 어긋납니다. 오래 쓴 기기나 관리가 덜 된
+          기기라면 한 번쯤 직접 재 보는 것이 좋습니다. 벨트 한쪽에 테이프로 표시를 붙이고, 기기를 멈춘 상태에서 벨트를
+          손으로 돌려 한 바퀴 길이를 잽니다. 그다음 원하는 속도로 벨트를 돌리고 1분 동안 표시가 몇 번 지나가는지 셉니다.
+        </p>
+        <div class="callout">
+          <strong>실제 속도(km/h) = 벨트 한 바퀴 길이(m) × 1분 회전 수 × 60 ÷ 1000</strong><br>
+          예: 벨트 길이 3.2m, 1분에 62바퀴 → 3.2 × 62 × 60 ÷ 1000 = 11.9km/h (5:02/km)
+        </div>
+        <p>
+          표시가 12.0km/h인데 실제가 11.9km/h라면 차이는 1% 안쪽이라 무시해도 됩니다. 표시와 실제가 3% 이상 차이 나면
+          설정 속도를 그만큼 보정해서 넣거나, 다른 기기를 쓰는 편이 정확합니다. 재는 동안에는 벨트 위에 올라서지 말고
+          옆 발판에 서서 안전하게 세세요.
+        </p>
+
+        <h3>같은 강도인지 몸으로 확인하기</h3>
+        <p>
+          계산으로 맞춘 설정이 실제로 같은 강도인지는 심박수와 호흡으로 확인합니다. 실내에는 바람이 없어 땀이 잘 마르지
+          않고 체온이 빨리 오르기 때문에, 같은 설정이라도 30분이 넘어가면 심박수가 서서히 올라가는 심박 표류가
+          실외보다 크게 나타납니다. 이지런과 장거리 훈련은 벨트 속도보다 심박 존을 우선하고, 심박수가 존 상한을 넘으면
+          속도를 0.3~0.5km/h 낮추세요. 선풍기를 정면에 두면 표류를 줄이는 데 도움이 됩니다. 존 기준은
+          <a href="../hr-zone/">심박수 존 계산기</a>에서, 실내 온도가 높은 날의 보정은 <a href="../weather-pace/">날씨 페이스 보정 계산기</a>에서
+          확인할 수 있습니다.
+        </p>
+        <p>
+          반대로 템포런이나 인터벌처럼 짧고 강한 훈련은 심박수가 늦게 따라오므로 벨트 속도와 경사 설정을 기준으로 삼습니다.
+          반복 후반에 호흡이 지나치게 거칠어진다면 속도는 그대로 두고 경사를 1% 낮춰 강도를 조금 덜어내는 것이 좋습니다.
         </p>
       </div>
     </div>
