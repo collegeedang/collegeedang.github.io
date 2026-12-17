@@ -2,16 +2,16 @@
 """데일리 툴 허브 전 페이지의 공용 자산 캐시 버전(?v=)을 한 값으로 올린다(멱등).
 
 2026-12-15 트레드밀 경사 1% 이중 보정 수정 배포에서 calc.js 를 고쳤으므로
-22개 HTML 의 ?v= 를 20261214d → 20261215a 로 올린다.
+23개 HTML 의 ?v= 를 20261214d → 20261215a 로 올린다.
 (2026-12-14 커밋 5425cb7 도 같은 방식으로 22개 페이지의 모든 ?v= 를 한 번에 올렸다.)
 
-- 대상: 저장소 루트의 HTML 22개 (Search Console 소유권 확인용 google*.html 제외)
+- 대상: 저장소 루트의 HTML 23개 (Search Console 소유권 확인용 google*.html 제외)
 - style.css / site.js / calc.js 의 ?v= 를 모두 같은 값으로 맞춘다(페이지마다 값이 갈리지 않게).
-- 사후 조건: 22개 페이지 모두 ?v= 토큰이 전부 --to 값 하나뿐 → 두 번 실행해도 22/22 로 같다.
+- 사후 조건: 23개 페이지 모두 ?v= 토큰이 전부 --to 값 하나뿐 → 두 번 실행해도 23/23 로 같다.
 
 사용: python3 dev/bump_asset_version.py --to 20261215a [--check]
   --check : 파일을 고치지 않고, --to 값이 아닌 ?v= 가 남은 페이지만 보고(0/1)
-실행 후 '적용된 파일 수 / 대상 파일 수'를 출력하고 22/22 가 아니면 exit 1.
+실행 후 '적용된 파일 수 / 대상 파일 수'를 출력하고 23/23 가 아니면 exit 1.
 """
 import os
 import re
@@ -20,7 +20,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, os.pardir))  # 저장소 루트 (= dev/ 의 상위)
 
-EXPECTED_FILES = 22
+EXPECTED_FILES = 23
 VERIFICATION_RE = re.compile(r"^google[0-9a-zA-Z]+\.html$")
 VERSION_RE = re.compile(r"\?v=(?P<v>[0-9A-Za-z]+)")
 

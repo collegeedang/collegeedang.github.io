@@ -681,7 +681,7 @@ def main():
             ("제목 종목", "document.getElementById('list-title').textContent", "풀코스"),
             ("제목 접미", "document.getElementById('list-title').textContent", "준비물"),
             ("진행 표시", "document.getElementById('progress-label').textContent", "0 / "),
-            ("젤 문구", "document.getElementById('checklist').innerHTML", "에너지젤 5~9개"),
+            ("젤 문구", "document.getElementById('checklist').innerHTML", "에너지젤 7~11개"),
             ("대회 선택 옵션", "document.getElementById('race-select').innerHTML", "서울마라톤"),
             ("확정 그룹", "document.getElementById('race-select').innerHTML", "2027 일정 확정"),
             ("예상 그룹", "document.getElementById('race-select').innerHTML", "일정 미확정"),
@@ -694,7 +694,7 @@ def main():
         os.path.join(SITE, "checklist", "index.html"),
         [
             ("제목", "document.getElementById('list-title').textContent", "하프 · 여름 준비물"),
-            ("젤 2~3개", "document.getElementById('checklist').innerHTML", "에너지젤 2~3개"),
+            ("젤 3~6개", "document.getElementById('checklist').innerHTML", "에너지젤 3~6개"),
             ("여름 항목", "document.getElementById('checklist').innerHTML", "쿨링 타월"),
         ],
         clicks=(("dist", "half"), ("season", "summer")),

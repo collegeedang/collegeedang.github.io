@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=20261216a">
+<link rel="stylesheet" href="../assets/style.css?v=20261217a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -32,7 +32,7 @@
 <meta property="og:image:alt" content="데일리 툴 허브 — 러닝·마라톤 계산기 11종">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://collegeedang.github.io/assets/og-image.png">
-<script src="../assets/site.js?v=20261216a" defer></script>
+<script src="../assets/site.js?v=20261217a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,7 +43,7 @@
   "operatingSystem": "Web",
   "inLanguage": "ko-KR",
   "description": "거리·완주 시간·체중·기온으로 시간당 탄수화물과 수분, 젤 개수, 섭취 타이밍을 계산하는 무료 보급 플래너",
-  "dateModified": "2026-12-14",
+  "dateModified": "2026-12-17",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
 }
 </script>
@@ -57,7 +57,7 @@
       "name": "풀코스에서 에너지젤은 몇 개가 적당한가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "4시간 완주 기준으로 시간당 탄수화물 60g을 목표로 하면 총 240g이 필요하고, 젤 1개당 25g이라면 약 9~10개가 됩니다. 다만 한 번에 많이 먹으면 위가 불편하므로 30~35분 간격으로 나누어 먹고, 대회 보급소의 스포츠음료와 바나나 등으로 일부를 대체하면 젤 개수를 줄일 수 있습니다."
+        "text": "4시간 완주 기준으로 시간당 탄수화물 60g을 목표로 하면 총 240g이 필요하고, 젤 1개당 25g이라면 약 9~10개가 됩니다. 다만 한 번에 많이 먹으면 위가 불편하므로 20~25분 간격으로 나누어 먹고, 대회 보급소의 스포츠음료와 바나나 등으로 일부를 대체하면 젤 개수를 줄일 수 있습니다."
       }
     },
     {
@@ -358,13 +358,48 @@
   <section class="section">
     <div class="container">
       <div class="prose">
+        <h2>완주 시간별 젤 개수와 간격</h2>
+        <p>
+          젤 개수는 거리가 아니라 달리는 시간으로 정해집니다. 아래 표는 이 계산기에 풀코스, 체중 65kg, 선선한 날씨를 넣고 완주 시간만 바꿔 본 결과입니다.
+          첫 젤은 모두 출발 25분 뒤이고, 마지막 젤은 결승 약 15분 전입니다.
+        </p>
+        <div class="table-wrap" style="margin:16px 0 22px">
+          <table class="data fit">
+            <caption>풀코스 완주 시간별 젤 계획 (65kg · 젤 1개 25g)</caption>
+            <thead><tr><th class="num">완주 시간</th><th class="num">젤 개수</th><th class="num">간격</th><th class="num">시간당 탄수화물</th></tr></thead>
+            <tbody>
+              <tr><td class="num mono">3:00</td><td class="num mono">7개</td><td class="num mono">약 23분</td><td class="num mono">약 58g</td></tr>
+              <tr><td class="num mono">3:30</td><td class="num mono">8개</td><td class="num mono">약 24분</td><td class="num mono">약 57g</td></tr>
+              <tr><td class="num mono">4:00</td><td class="num mono">10개</td><td class="num mono">약 22분</td><td class="num mono">약 63g</td></tr>
+              <tr><td class="num mono">4:30</td><td class="num mono">11개</td><td class="num mono">약 23분</td><td class="num mono">약 61g</td></tr>
+              <tr><td class="num mono">5:00</td><td class="num mono">12개</td><td class="num mono">약 24분</td><td class="num mono">약 60g</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          느린 러너일수록 젤이 더 많이 필요하다는 점이 눈에 띕니다. 시간당 필요한 양은 비슷한데 달리는 시간이 길기 때문입니다.
+          5시간 완주를 목표로 하는 러너가 “빠른 사람들이 7개 먹는다”는 말만 듣고 따라 하면 후반에 에너지가 바닥나기 쉽습니다.
+          젤 12개가 부담스럽다면 보급소의 스포츠음료, 바나나, 초코파이 같은 대회 간식으로 일부를 채우세요.
+        </p>
+
+        <h2>기온이 오르면 물과 나트륨을 늘립니다</h2>
+        <p>
+          이 계산기는 체중 1kg당 시간당 약 7ml를 기본으로 하고, 기온 구간에 따라 수분량을 늘립니다. 나트륨은 수분 1L당 500mg,
+          25℃ 이상에서는 600mg으로 계산합니다. 체중 65kg, 풀코스 4시간 기준으로 보면 선선한 18℃에서는 시간당 450ml·나트륨 250mg이지만,
+          27℃에서는 550ml·350mg, 32℃에서는 600ml·350mg으로 늘어납니다. 4시간 동안 마시는 총량은 1.8L에서 2.4L까지 차이가 납니다.
+        </p>
+        <p>
+          이 값은 출발점일 뿐입니다. 땀을 많이 흘리는 체질이라면 1시간 러닝 전후 체중을 재어 내 땀량을 구하고, 체중 감소가 2%를 넘지 않는 선에서
+          계획을 조정하세요. 반대로 대회를 마쳤을 때 체중이 출발 때보다 늘었다면 너무 많이 마신 것이므로 다음에는 양을 줄여야 합니다.
+        </p>
+
         <h2>보급 실수를 줄이는 다섯 가지</h2>
         <ol>
           <li><strong>대회 당일에 처음 먹는 젤은 금지.</strong> 위장은 훈련되지 않은 제품과 농도를 받아들이지 않습니다.
             4~6주 전부터 대회와 같은 젤을 롱런에서 시험하세요.</li>
           <li><strong>보급소를 ‘지나치지’ 마세요.</strong> 앞 사람을 따라가다 보면 보급소 입구를 놓칩니다.
             보급소 100m 전부터 코스 가장자리로 붙고, 받을 손을 미리 정해 두세요.</li>
-          <li><strong>한 번에 많이 먹지 마세요.</strong> 30분 간격으로 나눠 먹는 것이 흡수에 유리합니다.
+          <li><strong>한 번에 많이 먹지 마세요.</strong> 20~25분 간격으로 나눠 먹는 것이 흡수에 유리합니다.
             배가 고프다고 젤 두 개를 연달아 먹으면 위가 무거워집니다.</li>
           <li><strong>물과 젤의 순서를 정하세요.</strong> 젤 → 물 → 30초 호흡 정리 순서를 훈련에서 몸에 익히면
             대회에서도 자연스럽게 나옵니다.</li>
@@ -391,7 +426,7 @@
           <summary>풀코스에서 에너지젤은 몇 개가 적당한가요?</summary>
           <div class="faq-body">
             <p>4시간 완주 기준으로 시간당 탄수화물 60g을 목표로 하면 총 240g이 필요하고, 젤 1개당 25g이라면 약 9~10개가 됩니다.
-              다만 한 번에 많이 먹으면 위가 불편하므로 30~35분 간격으로 나누어 먹고, 대회 보급소의 스포츠음료와 바나나 등으로
+              다만 한 번에 많이 먹으면 위가 불편하므로 20~25분 간격으로 나누어 먹고, 대회 보급소의 스포츠음료와 바나나 등으로
               일부를 대체하면 젤 개수를 줄일 수 있습니다.</p>
           </div>
         </details>
@@ -506,7 +541,7 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261216a"></script>
+<script src="../assets/calc.js?v=20261217a"></script>
 <script>
 (function () {
   'use strict';

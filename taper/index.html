@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=20261216a">
+<link rel="stylesheet" href="../assets/style.css?v=20261217a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -32,7 +32,7 @@
 <meta property="og:image:alt" content="데일리 툴 허브 — 러닝·마라톤 계산기 11종">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://collegeedang.github.io/assets/og-image.png">
-<script src="../assets/site.js?v=20261216a" defer></script>
+<script src="../assets/site.js?v=20261217a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -366,6 +366,30 @@
           <strong>통증은 계획보다 우선합니다.</strong> 증량 중 통증이 3일 이상 이어지거나 걸을 때도 아프면,
           계획을 지키지 말고 거리를 줄이세요. 테이퍼링 중 새로운 훈련을 추가하는 것도 금물입니다.
         </div>
+
+        <h3>피크 거리별 주차 거리 한눈에 보기</h3>
+        <p>
+          계산기에 피크 주간 거리만 넣으면 아래와 같은 숫자가 나옵니다. 3주 계획은 75% → 50% → 30%, 2주 계획은 65% → 35%를 적용하며,
+          대회 주 거리에는 대회 자체가 포함되지 않습니다. 소수점은 실제로 달릴 때 0.5~1km 단위로 반올림해 쓰면 됩니다.
+        </p>
+        <div class="table-wrap" style="margin:16px 0 22px">
+          <table class="data fit">
+            <caption>피크 주간 거리별 테이퍼링 계획 (km)</caption>
+            <thead><tr><th class="num">피크</th><th class="num">3주 계획</th><th class="num">2주 계획</th></tr></thead>
+            <tbody>
+              <tr><td class="num mono">30km</td><td class="num mono">22.5 / 15 / 9</td><td class="num mono">19.5 / 10.5</td></tr>
+              <tr><td class="num mono">40km</td><td class="num mono">30 / 20 / 12</td><td class="num mono">26 / 14</td></tr>
+              <tr><td class="num mono">60km</td><td class="num mono">45 / 30 / 18</td><td class="num mono">39 / 21</td></tr>
+              <tr><td class="num mono">80km</td><td class="num mono">60 / 40 / 24</td><td class="num mono">52 / 28</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          3주와 2주 중 무엇을 고를지는 대회까지 남은 시간과 훈련량으로 정합니다. 주 60km 이상을 몇 주 이어 온 풀코스 러너라면 피로가 깊게 쌓여 3주가
+          안정적이고, 주 30~40km로 하프나 10K를 준비했다면 2주로도 충분합니다. 2주 계획은 첫 주를 65%로 비교적 높게 유지해 감각을 지키는 대신,
+          대회 주를 35%로 크게 줄여 피로를 한 번에 털어 냅니다. 어느 쪽이든 줄어든 거리만큼 수면 시간을 늘리고, 레이스 페이스 자극은 짧게라도
+          남겨 두는 것이 테이퍼링의 효과를 끝까지 살리는 방법입니다.
+        </p>
       </div>
     </div>
   </section>
@@ -519,7 +543,7 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261216a"></script>
+<script src="../assets/calc.js?v=20261217a"></script>
 <script>
 
 (function () {

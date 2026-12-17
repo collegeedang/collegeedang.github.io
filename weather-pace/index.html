@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=20261216a">
+<link rel="stylesheet" href="../assets/style.css?v=20261217a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -32,7 +32,7 @@
 <meta property="og:image:alt" content="데일리 툴 허브 — 러닝·마라톤 계산기 11종">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://collegeedang.github.io/assets/og-image.png">
-<script src="../assets/site.js?v=20261216a" defer></script>
+<script src="../assets/site.js?v=20261217a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,7 +43,7 @@
   "operatingSystem": "Web",
   "inLanguage": "ko-KR",
   "description": "이슬점과 열지수로 더위·습도에 따른 러닝 페이스 저하율과 보정 페이스를 계산하는 무료 도구",
-  "dateModified": "2026-12-14",
+  "dateModified": "2026-12-17",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -323,6 +323,43 @@
           충분히 워밍업하고 첫 2km는 천천히, 이후 목표 페이스로 올리세요. 영하 10℃ 이하에서는 장거리보다 짧은 반복 훈련이 안전합니다.
           옷차림은 <a href="../guides/winter-running-gear/">겨울 러닝 복장·기온별 옷차림 가이드</a>의 표에서 고르면 됩니다.
         </div>
+
+        <h3>30℃·습도 70%면 기록이 얼마나 늘어날까</h3>
+        <p>
+          한여름 아침 대회에서 흔한 30℃, 습도 70%를 넣으면 이슬점은 약 23.9℃, 페이스 저하는 6%가 나옵니다. 같은 6%라도 기준 페이스가 느릴수록
+          km당 늘어나는 초가 커지고, 풀코스에서는 그 차이가 10분 이상으로 벌어집니다. 아래 표는 이 계산기로 기준 페이스만 바꿔 본 결과입니다.
+        </p>
+        <div class="table-wrap" style="margin:16px 0 22px">
+          <table class="data fit">
+            <caption>30℃ · 습도 70% · 저하 6% 적용 결과</caption>
+            <thead><tr><th class="num">기준 페이스</th><th class="num">보정 페이스</th><th class="num">풀코스 기준</th><th class="num">풀코스 보정</th></tr></thead>
+            <tbody>
+              <tr><td class="num mono">4:30</td><td class="num mono">4:46</td><td class="num mono">3:09:53</td><td class="num mono">3:21:16</td></tr>
+              <tr><td class="num mono">5:00</td><td class="num mono">5:18</td><td class="num mono">3:30:59</td><td class="num mono">3:43:38</td></tr>
+              <tr><td class="num mono">5:30</td><td class="num mono">5:50</td><td class="num mono">3:52:04</td><td class="num mono">4:06:00</td></tr>
+              <tr><td class="num mono">6:00</td><td class="num mono">6:22</td><td class="num mono">4:13:10</td><td class="num mono">4:28:22</td></tr>
+              <tr><td class="num mono">6:30</td><td class="num mono">6:53</td><td class="num mono">4:34:16</td><td class="num mono">4:50:43</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          서늘한 날 서브4가 여유 있던 5:30 러너도 이 조건에서는 4시간 6분이 현실적인 기록입니다. 이 계산기는 같은 저하율을 모든 페이스에 적용하지만,
+          실제로는 오래 달릴수록 더위에 노출되는 시간이 길어져 느린 러너가 더 큰 영향을 받는 경향이 있습니다. 4시간 넘게 걸리는 러너라면
+          표의 보정 기록보다 조금 더 여유를 두고 목표를 잡으세요.
+        </p>
+
+        <h3>출발 시각이 3시간만 달라져도 보정이 바뀝니다</h3>
+        <p>
+          여름 대회는 대부분 이른 아침에 출발하지만, 풀코스는 결승할 무렵 해가 높이 떠 있습니다. 예를 들어 오전 7시 24℃·습도 85%에서 출발해
+          10시 무렵 31℃·습도 60%가 된다면, 5:30 기준 페이스의 보정값은 출발 때 5:47(저하 5.0%), 후반에는 5:51(저하 6.4%)로 커집니다.
+          습도는 낮아져도 기온이 올라 부담은 오히려 늘어나는 셈입니다.
+        </p>
+        <p>
+          그래서 대회 전날에는 출발 시각과 예상 결승 시각의 예보를 각각 넣어 보고, 더 큰 저하율을 기준으로 목표를 정하는 것이 안전합니다.
+          보정 결과 아래의 <strong>보정 페이스로 이어서 계산</strong> 링크를 누르면 그 기록으로 <a href="../split/">스플릿 전략표</a>와
+          <a href="../fuel/">보급 플래너</a>가 바로 열리므로, 5km 구간표와 젤·수분 계획까지 같은 기준으로 맞출 수 있습니다.
+          더운 날 보급과 땀량 계산법은 <a href="../guides/weather-running/">기온별 페이스·수분 보급 가이드</a>에 자세히 정리했습니다.
+        </p>
       </div>
     </div>
   </section>
@@ -431,7 +468,7 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261216a"></script>
+<script src="../assets/calc.js?v=20261217a"></script>
 <script>
 
 (function () {
