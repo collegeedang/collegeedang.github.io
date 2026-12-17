@@ -143,7 +143,7 @@
       <p class="lede">같은 체력이라도 30℃에서는 6~8% 느려집니다. 이슬점 기준표, 시간당 수분·나트륨 보충, 열사병 신호와 한파 대비를 계절별로 정리했습니다.</p>
       <div class="article-meta">
         <span>작성 2026년 12월 4일 · 수정 2026년 12월 17일</span>
-        <span>읽는 시간 약 10분</span>
+        <span>읽는 시간 약 14분</span>
         <span>데일리 툴 허브 편집</span>
       </div>
     </div>
@@ -170,7 +170,7 @@
                 <tr><td class="num mono">20℃</td><td class="num mono">2~3%</td><td>수분 조금 더</td></tr>
                 <tr><td class="num mono">25℃</td><td class="num mono">4~5%</td><td>페이스 낮추고 그늘 코스</td></tr>
                 <tr><td class="num mono">30℃</td><td class="num mono">6~8%</td><td>장거리 축소, 이른 시간대</td></tr>
-                <tr><td class="num mono">35℃</td><td class="num mono">10~12%</td><td>실내 운동 권장</td></tr>
+                <tr><td class="num mono">35℃</td><td class="num mono">8% 이상</td><td>실내 운동 권장</td></tr>
               </tbody>
             </table>
           </div>
@@ -181,6 +181,51 @@
             <strong>이슬점</strong>이 러닝 체감을 더 정확히 설명합니다. 이슬점 15℃ 이하는 쾌적, 18℃ 이상은 주의,
             21℃ 이상은 위험, 24℃ 이상은 실내 운동을 권장하는 수준입니다. 본인의 기온·습도로 이슬점과 보정
             페이스를 계산하려면 <a href="../../weather-pace/">날씨 페이스 보정 계산기</a>를 사용하세요.
+          </p>
+          <p>
+            같은 기온에서 습도만 바꿔 보면 이슬점의 영향이 분명해집니다. 아래 표는 날씨 페이스 보정 계산기로 기온과 상대습도별
+            페이스 저하율을 계산한 값입니다. 계산기는 기온 기준 저하율과 이슬점 기준 저하율 중 큰 값을 쓰고, 최대 8%까지 반영합니다.
+          </p>
+          <div class="table-wrap" style="margin:16px 0 22px">
+            <table class="data fit">
+              <caption>기온·상대습도별 페이스 저하율 (날씨 페이스 보정 계산기)</caption>
+              <thead><tr><th class="num">기온</th><th class="num">습도 40%</th><th class="num">습도 70%</th><th class="num">습도 90%</th></tr></thead>
+              <tbody>
+                <tr><td class="num mono">20℃</td><td class="num mono">2.0%</td><td class="num mono">2.0%</td><td class="num mono">3.5%</td></tr>
+                <tr><td class="num mono">25℃</td><td class="num mono">4.0%</td><td class="num mono">4.0%</td><td class="num mono">5.0%</td></tr>
+                <tr><td class="num mono">28℃</td><td class="num mono">5.2%</td><td class="num mono">5.2%</td><td class="num mono">8.0%</td></tr>
+                <tr><td class="num mono">30℃</td><td class="num mono">6.0%</td><td class="num mono">6.0%</td><td class="num mono">8.0%</td></tr>
+                <tr><td class="num mono">35℃</td><td class="num mono">8.0%</td><td class="num mono">8.0%</td><td class="num mono">8.0%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            습도 40%와 70%에서는 기온 기준 저하율이 더 커서 값이 같지만, 습도 90%가 되면 이슬점이 크게 올라 28℃에서도 저하율이
+            8%까지 뛰어오릅니다. 장마철처럼 기온은 아주 높지 않아도 습한 날이 한여름 한낮만큼 힘든 이유입니다.
+            35℃ 이상에서는 실제 저하가 8%보다 클 수 있으므로 기록 훈련보다 실내 운동이나 휴식을 택하세요.
+          </p>
+
+          <h2 id="example">보정 예시: 5:30 페이스 러너의 여름 대회</h2>
+          <p>
+            평소 서늘한 날 5:30/km로 풀코스를 달릴 수 있는 러너가 기온 28℃, 습도 75%인 날 대회에 나간다고 해 보겠습니다.
+            계산기에 넣으면 이슬점은 약 23℃, 열지수는 약 31℃, 페이스 저하는 5.2%입니다. 보정 페이스는 5:47/km가 됩니다.
+          </p>
+          <div class="table-wrap" style="margin:16px 0 22px">
+            <table class="data fit">
+              <caption>기준 5:30/km · 28℃ · 습도 75% 보정 결과</caption>
+              <thead><tr><th>종목</th><th class="num">서늘한 날</th><th class="num">이 날 예상</th></tr></thead>
+              <tbody>
+                <tr><td>10K</td><td class="num mono">55:00</td><td class="num mono">57:52</td></tr>
+                <tr><td>하프</td><td class="num mono">1:56:02</td><td class="num mono">2:02:04</td></tr>
+                <tr><td>풀코스</td><td class="num mono">3:52:04</td><td class="num mono">4:04:08</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            서늘한 날이면 여유 있게 서브4가 가능한 체력이지만, 이 날씨에서는 4시간 4분대가 현실적인 기록입니다.
+            같은 날씨라도 10K는 약 3분, 하프는 약 6분, 풀코스는 약 12분이 늘어나 거리가 길수록 손해가 커집니다.
+            이런 날 5:30을 고집하면 30km 이후 급격히 무너질 가능성이 큽니다. 출발 전에 이 표를 보고 B 목표로 바꾸는 것이
+            오히려 더 좋은 기록을 남기는 길입니다.
           </p>
 
           <h2 id="summer">여름 훈련 6원칙</h2>
@@ -193,6 +238,23 @@
             <li><strong>심박수를 봅니다.</strong> 같은 페이스에서 심박수가 평소보다 10bpm 이상 높으면 페이스를 낮추세요.</li>
           </ol>
 
+          <h2 id="acclim">더위 적응 2주 계획</h2>
+          <p>
+            몸은 10~14일 정도 더위에 꾸준히 노출되면 땀을 더 일찍, 더 많이 흘리고 같은 페이스에서 심박수와 체온이 덜 오르도록 적응합니다.
+            여름 대회를 앞두고 있다면 대회 2~3주 전부터 아래처럼 단계적으로 노출 시간을 늘려 보세요.
+          </p>
+          <ul>
+            <li><strong>1~5일:</strong> 하루 중 덜 더운 시간에 이지 페이스로 30분. 페이스는 신경 쓰지 말고 심박수가 이지 존을 넘지 않게 조절합니다.</li>
+            <li><strong>6~10일:</strong> 조금 더 더운 시간대로 옮겨 이지런 40~45분. 물병을 들고 15~20분마다 마시는 연습을 함께 합니다.</li>
+            <li><strong>11~14일:</strong> 이지런 60분, 또는 이지런 안에 짧은 템포 구간을 넣습니다. 같은 코스의 심박수가 첫 주보다 낮아졌는지 확인합니다.</li>
+          </ul>
+          <p>
+            적응 기간에도 열사병 신호가 보이면 바로 멈추는 것이 원칙입니다. 적응은 대회 직전까지 유지해야 효과가 남고,
+            일주일 넘게 서늘한 곳에서만 지내면 서서히 줄어듭니다.
+            에어컨이 있는 실내에서만 훈련하던 러너가 여름 대회에 나간다면 이 2주가 특히 중요합니다. 적응하면서 땀량도 늘어나므로,
+            아래의 땀량 계산을 적응 전과 후에 한 번씩 해 보면 대회 날 마실 양을 더 정확히 정할 수 있습니다.
+          </p>
+
           <h2 id="water">수분·전해질: 시간당 400~800ml</h2>
           <p>
             땀 배출량은 개인차가 큽니다. 훈련 전후 체중을 재면 대략적인 땀량을 알 수 있습니다.
@@ -200,6 +262,17 @@
             일반적으로 시간당 400~800ml를 15~20분 간격으로 나눠 마시고, 1시간을 넘기면 나트륨 300~600mg/h를
             함께 보충하세요. 물만 과도하게 마시면 저나트륨혈증 위험이 있으니, 갈증과 소변 색을 함께 보는 것이
             안전합니다.
+          </p>
+          <div class="callout">
+            <strong>시간당 땀량(L) = (운동 전 체중 − 운동 후 체중 + 마신 물) ÷ 운동 시간</strong><br>
+            예: 65.0kg → 64.2kg, 1시간 동안 물 300ml → (0.8 + 0.3) ÷ 1 = 시간당 약 1.1L
+          </div>
+          <p>
+            미국스포츠의학회(ACSM)는 운동 중 수분 부족으로 체중이 2% 넘게 줄지 않도록 마시라고 권합니다. 체중 65kg이면 1.3kg입니다.
+            위 예시 러너가 4시간 풀코스에서 체중 감소를 1.3kg 안에서 막으려면 시간당 약 0.33L까지만 잃어야 하므로, 시간당 약 770ml를 마셔야 합니다.
+            반대로 땀량보다 많이 마셔 체중이 늘어난 채로 끝났다면 너무 많이 마신 것입니다. 땀량은 기온에 따라 달라지므로,
+            더운 날과 서늘한 날에 각각 한 번씩 재어 두면 대회 날씨에 맞게 계획하기 좋습니다. 시간대별 보급 계획은
+            <a href="../../fuel/">보급 플래너</a>에서 만들 수 있습니다.
           </p>
 
           <h2 id="warning">열사병 위험 신호</h2>
@@ -223,6 +296,12 @@
             천천히 달린 뒤 목표 페이스로 올리세요. 빙판길에서는 보폭을 줄이고 케이던스를 높이는 것이 안전합니다.
             기온별 상의·하의·장갑 조합과 겨울 준비물은 <a href="../winter-running-gear/">겨울 러닝 복장 가이드</a>에 따로 정리했습니다.
           </p>
+          <p>
+            날씨 페이스 보정 계산기는 0℃ 아래로 내려갈수록 조금씩 저하율을 더해, 영하 5℃에서 1%, 영하 10℃ 이하에서 최대 2%를 적용합니다. 5:30/km 러너라면 영하 10℃에서는 약 5:37/km가
+            같은 노력입니다. 겨울에는 땀이 덜 나 갈증을 잘 느끼지 못하지만 차고 건조한 공기 때문에 호흡으로도 수분이 빠지므로,
+            장거리런에서는 여름보다 적더라도 물을 챙기세요. 길이 얼었거나 미세먼지가 심한 날은 무리하게 나가기보다
+            <a href="../../treadmill/">트레드밀 환산 계산기</a>로 경사 1%에 맞춘 실내 훈련으로 대신하는 편이 안전합니다.
+          </p>
           <div class="callout">
             <strong>대회 당일이 더울 때는 목표를 바꾸세요.</strong> A 목표(기록)와 B 목표(완주)를 미리 나누고,
             출발 전 이슬점이 21℃를 넘으면 B 목표로 전환하는 규칙을 정해 두면 당일 흔들리지 않습니다.
@@ -243,6 +322,19 @@
             앞바람 구간에서 페이스를 낮추고 뒷바람 구간에서 무리하게 올리지 않는 것이 전체 기록에 유리합니다.
           </p>
 
+          <h2 id="raceday">대회 전날과 당일 아침, 날씨 확인 순서</h2>
+          <ol>
+            <li><strong>전날 밤:</strong> 시간대별 예보에서 출발 시각과 예상 결승 시각의 기온·습도를 확인하고, 날씨 페이스 보정 계산기로 두 시각의 저하율을 미리 계산합니다. 풀코스는 결승 무렵 기온이 출발보다 몇 도 높은 경우가 많습니다.</li>
+            <li><strong>목표를 두 개 적습니다:</strong> 서늘할 때의 A 목표와, 보정 페이스로 계산한 B 목표를 스플릿 전략표로 각각 만들어 둡니다.</li>
+            <li><strong>출발 1시간 전:</strong> 현재 기온과 이슬점을 다시 봅니다. 이슬점이 18℃를 넘으면 A 목표 페이스를 2~3% 늦추고, 21℃를 넘으면 B 목표 표로 바꿉니다.</li>
+            <li><strong>레이스 중:</strong> 10km마다 몸 상태를 점검하고, 열사병 신호가 하나라도 보이면 기록보다 멈추는 것을 우선합니다.</li>
+          </ol>
+          <p class="field-note">
+            참고: American College of Sports Medicine, 《Exercise and Fluid Replacement》 포지션 스탠드, Med Sci Sports Exerc 39(2):377–390 (2007) ·
+            <a href="https://pubmed.ncbi.nlm.nih.gov/17277604/" target="_blank" rel="noopener noreferrer">PubMed 17277604</a>.
+            기온·이슬점별 저하율은 날씨 페이스 보정 계산기의 근사 규칙이며, 근거 연구는 계산기 페이지에 정리했습니다.
+          </p>
+
           <h2 id="checklist">계절별 준비 체크리스트</h2>
           <ul class="check-list">
             <li>여름: 전해질 정제 또는 스포츠음료, 쿨링 타월, 모자, 자외선 차단제.</li>
@@ -261,11 +353,14 @@
               <ol>
                 <li><a href="#temp">기온별 페이스 저하</a></li>
 <li><a href="#dew">이슬점 기준</a></li>
+<li><a href="#example">여름 대회 보정 예시</a></li>
 <li><a href="#summer">여름 훈련 6원칙</a></li>
+<li><a href="#acclim">더위 적응 2주</a></li>
 <li><a href="#water">수분·전해질</a></li>
 <li><a href="#warning">열사병 신호</a></li>
 <li><a href="#winter">겨울 한파 러닝</a></li>
 <li><a href="#etc">비·바람·미세먼지</a></li>
+<li><a href="#raceday">대회 날 날씨 확인</a></li>
 <li><a href="#checklist">계절별 체크리스트</a></li>
               </ol>
             </nav>
