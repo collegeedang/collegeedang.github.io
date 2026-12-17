@@ -552,12 +552,92 @@
 
         <p>
           실내 트레드밀은 야외와 달리 바람 저항이 없어 같은 속도가 조금 쉽게 느껴집니다. 대회를 대비한 훈련이라면
-          경사 0.5~1%를 주거나 속도를 1~2% 높여 잡으세요. 반대로 기계의 벨트가 미끄러지면 실제보다 빠른 속도로
+          경사 1%를 주세요. 같은 속도에서 야외 평지와 부담이 비슷해집니다. 경사를 바꿀 수 없는 기기라면 속도를 4~5% 높여 잡으면 됩니다. 반대로 기계의 벨트가 미끄러지면 실제보다 빠른 속도로
           표시될 수 있으니, 한 번은 야외 1km 기록과 비교해 오차를 확인해 두면 좋습니다.
         </p>
         <p>
           경사를 올리면 같은 속도라도 강도가 달라집니다. 경사 5%·10%에서의 야외 환산과, 반대로 야외 목표 페이스에 맞는
           벨트 속도 역산은 <a href="../treadmill/">트레드밀 경사·속도 계산기</a>에서 계산하세요.
+        </p>
+
+        <h2>대회 날 시계 페이스는 계산기보다 1~5초 빨라야 합니다</h2>
+        <p>
+          계산기의 페이스는 공인 코스 거리(42.195km)를 멈추지 않고 달린다는 가정입니다. 실제 대회에서는 두 가지가 더해집니다.
+          첫째, 코너를 크게 돌고 인파를 피하면서 실제로 달리는 거리가 길어집니다. 많은 러너의 GPS 시계에 42.4km 안팎이 찍히는 이유입니다.
+          둘째, 급수대에서 컵을 집거나 화장실에 들르는 정지 시간이 생깁니다.
+          그래서 시계에 보이는 페이스를 계산기 페이스 그대로 맞추면 목표 기록보다 늦게 들어옵니다.
+        </p>
+        <div class="table-wrap" style="margin:18px 0 26px">
+          <table class="data fit">
+            <caption>목표 기록별 시계 페이스 보정 (풀코스)</caption>
+            <thead>
+              <tr><th>목표 기록</th><th class="num">계산기 페이스<br>(42.195km)</th><th class="num">실제 42.4km를<br>달릴 때</th><th class="num">42.4km + 정지 2분</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">3:00:00</td><td class="num mono">4:16</td><td class="num mono">4:15</td><td class="num mono">4:12</td></tr>
+              <tr><td class="mono">3:30:00</td><td class="num mono">4:59</td><td class="num mono">4:57</td><td class="num mono">4:54</td></tr>
+              <tr><td class="mono">4:00:00</td><td class="num mono">5:41</td><td class="num mono">5:40</td><td class="num mono">5:37</td></tr>
+              <tr><td class="mono">4:30:00</td><td class="num mono">6:24</td><td class="num mono">6:22</td><td class="num mono">6:19</td></tr>
+              <tr><td class="mono">5:00:00</td><td class="num mono">7:07</td><td class="num mono">7:05</td><td class="num mono">7:02</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          계산은 단순합니다. 목표 시간에서 정지 시간을 빼고, 실제로 달릴 거리로 나누면 됩니다.
+          서브4를 예로 들면 (14,400초 − 120초) ÷ 42.4km = 336.8초, 즉 5분 37초입니다. 계산기 페이스 5분 41초보다 4초 빠릅니다.
+          GPS 오차는 코스와 시계마다 다르니, 최근 대회나 장거리 훈련에서 시계 거리가 공식 거리보다 몇 % 길게 나왔는지 확인해 두고 그 비율을 쓰세요.
+          급수대를 걸으면서 지나갈 계획이라면 정지 시간을 3~4분까지 넉넉히 잡는 편이 안전합니다.
+        </p>
+
+        <h2>전반에 당긴 시간은 후반에 더 크게 돌아옵니다</h2>
+        <p>
+          "몸이 가벼운 초반에 시간을 벌어 두자"는 전략은 풀코스에서 거의 손해로 끝납니다.
+          같은 서브4 목표로 두 가지 경우를 계산해 보면 차이가 분명합니다.
+        </p>
+        <div class="table-wrap" style="margin:18px 0 26px">
+          <table class="data fit">
+            <caption>서브4 목표의 전반·후반 페이스 배분 예시</caption>
+            <thead>
+              <tr><th>전략</th><th class="num">전반 하프</th><th class="num">후반 하프</th><th class="num">완주 기록</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>이븐 페이스 (5:41 / 5:41)</td><td class="num mono">2:00:00</td><td class="num mono">2:00:00</td><td class="num mono">4:00:00</td></tr>
+              <tr><td>전반 당기기 (5:30 / 6:00)</td><td class="num mono">1:56:02</td><td class="num mono">2:06:35</td><td class="num mono">4:02:37</td></tr>
+              <tr><td>네거티브 스플릿 (5:45 / 5:37)</td><td class="num mono">2:01:19</td><td class="num mono">1:58:30</td><td class="num mono">3:59:48</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          전반에 km당 11초를 당기면 하프 지점에서 약 4분을 벌지만, 후반에 km당 19초만 늦어져도 6분 넘게 잃습니다.
+          후반 페이스가 6분으로 떨어지는 것은 과장된 가정이 아닙니다. 초반에 계획보다 빠르게 달리면 몸 안의 탄수화물(글리코겐)을 더 빨리 쓰게 되고,
+          30km 이후 급격한 감속이 오기 쉽기 때문입니다.
+          반대로 전반을 5초 느리게 들어가 후반에 4초 당기는 네거티브 스플릿은 같은 목표를 더 안전하게 달성합니다.
+          5km 구간별로 이 배분을 나눈 표는 <a href="../split/">스플릿 전략표</a>에서 바로 만들 수 있습니다.
+        </p>
+
+        <h2>10K 기록으로 풀코스 목표를 잡는 예시</h2>
+        <p>
+          아직 풀코스 기록이 없다면 최근 10K 기록에서 출발할 수 있습니다. 자주 쓰이는 리겔(Riegel) 공식 t2 = t1 × (d2 / d1)<sup>1.06</sup>에
+          넣어 보면 다음과 같습니다.
+        </p>
+        <div class="table-wrap" style="margin:18px 0 26px">
+          <table class="data fit">
+            <caption>10K 기록별 리겔 공식 예상 기록</caption>
+            <thead>
+              <tr><th>최근 10K</th><th class="num">하프 예상</th><th class="num">풀코스 예상</th><th class="num">풀코스 페이스</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">45:00</td><td class="num mono">1:39:17</td><td class="num mono">3:27:01</td><td class="num mono">4:54</td></tr>
+              <tr><td class="mono">50:00</td><td class="num mono">1:50:19</td><td class="num mono">3:50:01</td><td class="num mono">5:27</td></tr>
+              <tr><td class="mono">55:00</td><td class="num mono">2:01:21</td><td class="num mono">4:13:01</td><td class="num mono">6:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          다만 이 공식은 그 거리에 맞는 지구력 훈련을 했다는 전제입니다. 주간 거리가 40km에 못 미치거나 30km 이상 롱런 경험이 없다면,
+          풀코스 예상 기록에 10~20분을 더한 값을 첫 목표로 잡는 것이 현실적입니다. 10K 50분 러너가 첫 풀코스에서 3시간 50분 대신
+          4시간~4시간 10분을 목표로 잡으라고 권하는 이유입니다. 기록이 아니라 훈련 상태까지 반영한 예상은
+          <a href="../vdot/">VDOT 계산기</a>로 훈련 페이스를 함께 확인해 보세요.
         </p>
       </div>
     </div>
