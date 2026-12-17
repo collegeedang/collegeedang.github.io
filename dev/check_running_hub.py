@@ -11,7 +11,7 @@
   7. getElementById 로 참조하는 id 의 존재 여부
   8. sitemap.xml / robots.txt 정합성
   9. 전 페이지 애드센스 스크립트 + 루트 ads.txt
- 10. 전 페이지(22개) JetBrains Mono 폰트 preload 2줄 + 서브셋 폰트 파일 존재
+ 10. 전 페이지(23개) JetBrains Mono 폰트 preload 2줄 + 서브셋 폰트 파일 존재
  11. FAQPage 가 있는 15개 페이지의 JSON-LD 파싱 + 본문 <details> FAQ 와
      개수·순서·질문·답변 평문 완전 일치 (2026-12-15 추가)
 
@@ -500,7 +500,7 @@ TOOL_PAGES = [
 GUIDE_PAGES = [
     "guides", "guides/sub4-training", "guides/shoe-rotation",
     "guides/taper-carboloading", "guides/weather-running",
-    "guides/winter-running-gear",
+    "guides/winter-running-gear", "guides/half-marathon-first",
 ]
 INFO_PAGES = ["about", "privacy", "contact"]
 
@@ -783,13 +783,13 @@ STYLE_LINK_RE = re.compile(
 
 
 def check_font_preload(html_files):
-    """전 페이지(22개)에 JetBrains Mono preload 2줄이 style.css 바로 앞에 있는지 확인한다.
+    """전 페이지(23개)에 JetBrains Mono preload 2줄이 style.css 바로 앞에 있는지 확인한다.
 
     2026-12-14 CLS 개선: 폰트를 서브셋(90KB → 9KB)하고 preload 해서 렌더 지연을 줄였다.
     preload 경로 접두사는 그 페이지 style.css 링크의 접두사와 같아야 한다.
     """
     global checks
-    expected_count = 22
+    expected_count = 23
     checks += 1
     if len(html_files) != expected_count:
         err(f"폰트 preload 검사 대상 HTML {len(html_files)}개 != 기대 {expected_count}개")
@@ -820,9 +820,9 @@ def check_font_preload(html_files):
 
 
 def check_common_elements(html_files):
-    """전 페이지(22개) 공통 요소 누락 여부를 검사한다."""
+    """전 페이지(23개) 공통 요소 누락 여부를 검사한다."""
     global checks
-    expected_count = 22
+    expected_count = 23
     checks += 1
     if len(html_files) != expected_count:
         err(f"전체 HTML 수 {len(html_files)}개 != 기대 {expected_count}개")
