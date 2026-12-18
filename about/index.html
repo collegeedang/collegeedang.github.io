@@ -41,13 +41,14 @@
   "url": "https://collegeedang.github.io/about/",
   "inLanguage": "ko-KR",
   "description": "데일리 툴 허브의 운영 목적, 러닝·마라톤 도구 11종의 계산 원리와 참고 기준, 데이터 처리 원칙, 운영자와 문의처를 정리한 소개 페이지.",
-  "dateModified": "2026-12-18",
+  "dateModified": "2026-12-19",
   "isPartOf": { "@type": "WebSite", "name": "데일리 툴 허브", "url": "https://collegeedang.github.io/" },
   "publisher": {
     "@type": "Organization",
     "name": "데일리 툴 허브",
     "url": "https://collegeedang.github.io/",
-    "email": "eogkr960@naver.com"
+    "email": "eogkr960@naver.com",
+    "founder": { "@type": "Person", "name": "칼리지" }
   }
 }
 </script>
@@ -149,7 +150,8 @@
       <div class="meta-row">
         <span class="tag">도구 11종</span>
         <span class="tag">가이드 7편</span>
-        <span class="tag">최종 수정 2026년 12월 14일</span>
+        <span class="tag">운영 칼리지</span>
+        <span class="tag">최종 수정 2026년 12월 19일</span>
       </div>
     </div>
   </section>
@@ -157,9 +159,35 @@
   <section class="section">
     <div class="container">
       <div class="prose">
+        <h2 id="operator">운영자</h2>
+        <p>
+          데일리 툴 허브는 <strong>칼리지</strong>가 혼자 만들고 운영하는 사이트입니다. 일상에서 자주 하는 계산을 한곳에 모으는 것이
+          목표이며, 카테고리마다 그 분야를 직접 해 본 경험과 공개된 공식·연구를 바탕으로 도구와 글을 만듭니다.
+        </p>
+        <div class="table-wrap" style="margin:16px 0 22px">
+          <table class="data">
+            <caption>카테고리별 운영자 경험과 근거 자료</caption>
+            <thead><tr><th>카테고리</th><th>운영자 경험</th><th>주요 근거 자료</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>러닝·마라톤</strong></td>
+                <td>2020년부터 달린 펀런 위주 러너. 주 3회, 주간 약 20km. 10K 55분, 하프 2시간 15분 완주</td>
+                <td>Daniels VDOT 모델, ACSM 러닝 대사 방정식, 다나카·Gellish 최대심박수 식, ACSM 수분 보충 포지션 스탠드(2007) 등</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          운영자는 코치나 의료인이 아닙니다. 계산 결과와 가이드는 공개된 공식과 연구를 바탕으로 계산한 참고 자료이며,
+          통증이나 질환이 있거나 의학적 판단이 필요하면 전문가와 상의하세요. 새 카테고리를 열 때는 위 표에 그 분야의
+          운영자 경험과 근거 자료를 한 줄씩 추가합니다.
+        </p>
+
         <h2>왜 만들었나</h2>
         <p>
-          계산기가 필요한 순간은 생각보다 자주 찾아옵니다. 러닝 앱은 많지만, 정작 필요한 계산은 매번 검색해야 합니다.
+          처음 만든 계기는 러닝이었습니다. 대회를 준비하면서 목표 페이스, VDOT 훈련 페이스, 심박수 존을 구하려고
+          매번 여러 사이트를 헤매며 공식에 숫자를 대입하는 일이 생각보다 번거로웠습니다.
+          러닝 앱은 많지만, 정작 필요한 계산은 매번 검색해야 했습니다.
           목표 기록은 페이스로, 페이스는 스플릿으로, 기록은 훈련 존으로, 완주 시간은 보급 계획으로 이어집니다.
           이 과정이 흩어져 있으면 계산을 하다가 지치고, 결국 감으로 달리게 됩니다.
         </p>
@@ -272,7 +300,8 @@
           </table>
         </div>
         <p>
-          계산기와 함께 읽는 <a href="../guides/">가이드 칼럼</a> 다섯 편도 운영합니다. <a href="../guides/sub4-training/">서브4 12주 훈련 로드맵</a>,
+          계산기와 함께 읽는 <a href="../guides/">가이드 칼럼</a> 일곱 편도 운영합니다. <a href="../guides/half-marathon-first/">하프 마라톤 첫 완주 8주 계획</a>,
+          <a href="../guides/interval-training-basics/">인터벌 훈련 입문</a>, <a href="../guides/sub4-training/">서브4 12주 훈련 로드맵</a>,
           <a href="../guides/shoe-rotation/">러닝화 로테이션과 교체 기준</a>, <a href="../guides/taper-carboloading/">테이퍼링·카보로딩</a>,
           <a href="../guides/weather-running/">기온별 페이스와 수분 보급</a>, <a href="../guides/winter-running-gear/">겨울 러닝 복장</a>을 표와 체크리스트로 정리했습니다.
         </p>
@@ -419,7 +448,19 @@
           <li><strong>공식과 범위를 밝힙니다.</strong> 널리 쓰이는 공식이나 학술·공공기관 자료의 범위를 쓰고, 근사식이면 근사식이라고 적습니다.</li>
           <li><strong>확정치와 참고값을 구분합니다.</strong> 코스 거리처럼 정해진 값과, 개인차가 큰 추정값을 문장에서 구분합니다.</li>
           <li><strong>광고와 내용을 분리합니다.</strong> 광고가 들어가더라도 계산 결과와 가이드 문장은 광고주 요청으로 바꾸지 않습니다.</li>
-          <li><strong>고칠 때 날짜를 남깁니다.</strong> 공식이나 기준을 바꾸면 해당 페이지의 수정일을 갱신합니다.</li>
+          <li><strong>고칠 때 날짜를 남깁니다.</strong> 공식이나 기준을 바꾸면 해당 페이지의 수정일을 갱신하고, 큰 변경은 아래 업데이트 기록에 남깁니다.</li>
+          <li><strong>본문 숫자를 계산기로 다시 검증합니다.</strong> 가이드와 설명 글에 나오는 숫자는 사이트의 계산 코드로 다시 계산해 맞춥니다. 배포 전마다 계산값·화면·링크를 확인하는 자동 검사 세 가지를 돌립니다.</li>
+          <li><strong>경험과 근거를 구분합니다.</strong> 운영자의 경험에서 나온 조언과 연구·공식에서 나온 수치를 문장에서 구분하고, 근거가 되는 자료는 해당 페이지에 출처로 남깁니다.</li>
+          <li><strong>AI 도구는 보조로만 씁니다.</strong> 자료 정리와 계산 검증에 AI 도구를 활용하지만, 모든 글은 운영자가 내용을 확인한 뒤 게시합니다.</li>
+        </ul>
+
+        <h2 id="changelog">업데이트 기록</h2>
+        <ul>
+          <li><strong>2026년 12월 초</strong> · 사이트 공개, 러닝·마라톤 도구 11종과 가이드 칼럼 운영 시작</li>
+          <li><strong>2026년 12월 15일</strong> · 트레드밀 환산 계산기에서 공기 저항이 두 번 반영되던 오류 수정(경사 1% 기준으로 통일)</li>
+          <li><strong>2026년 12월 17일</strong> · 전체 페이지 사실 점검. 본문 숫자와 계산기 결과가 어긋난 곳(테이퍼링 비율, 서브4 구간 시간, 러닝화 수명 비교 등)을 바로잡고, 계산기 11종의 설명을 보강. 「하프 마라톤 첫 완주」 가이드 추가</li>
+          <li><strong>2026년 12월 18일</strong> · 「인터벌 훈련 입문」 가이드 추가. 체크리스트·보급 계산기의 에너지젤 개수와 섭취 간격을 보급 플래너 기준으로 통일</li>
+          <li><strong>2026년 12월 19일</strong> · 이 페이지에 운영자 정보와 업데이트 기록 추가</li>
         </ul>
 
         <h2>이런 분께 맞습니다</h2>
