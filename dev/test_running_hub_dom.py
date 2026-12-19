@@ -434,6 +434,18 @@ def main():
         clicks=(("quick-dist", "full"),),
     )
 
+    # --- 홈: 5K는 5km 구간 대신 400m 랩 ---
+    run_page(
+        "home(5K 400m 랩)",
+        os.path.join(SITE, "index.html"),
+        [
+            ("5K 라벨", "document.getElementById('qp-five-label').textContent", "400m 랩"),
+            ("5K 25분 400m 랩", "document.getElementById('qp-five').textContent", "2:00"),
+            ("5K 25분 페이스", "document.getElementById('qp-pace').textContent", "5:00"),
+        ],
+        clicks=(("preset-dist", "5k"),),
+    )
+
     # --- 홈: 프리셋 칩(하프 2시간) ---
     run_page(
         "home(하프 2시간)",

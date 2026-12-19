@@ -205,7 +205,7 @@
               <div class="qr-value"><span id="qp-pace">5:00</span><small>/km</small></div>
             </div>
             <div class="qr-sub">
-              <div class="qr-label">5km 구간</div>
+              <div class="qr-label" id="qp-five-label">5km 구간</div>
               <div class="qr-value" id="qp-five">25:00</div>
             </div>
             <div class="qr-sub">
@@ -663,6 +663,7 @@
   var el = {
     pace: document.getElementById('qp-pace'),
     five: document.getElementById('qp-five'),
+    fiveLabel: document.getElementById('qp-five-label'),
     speed: document.getElementById('qp-speed'),
     link: document.getElementById('qp-link'),
     h: document.getElementById('qp-h'),
@@ -754,7 +755,10 @@
     var pace = sec > 0 ? sec / km : 0;
 
     el.pace.textContent = RH.formatPace(pace);
-    el.five.textContent = pace > 0 ? RH.formatTime(pace * 5) : '--:--';
+    // 5K는 '5km 구간'이 완주 기록과 같아 의미가 없으므로 트랙에서 쓰는 400m 랩을 보여 준다.
+    var lapKm = state.key === '5k' ? 0.4 : 5;
+    if (el.fiveLabel) el.fiveLabel.textContent = state.key === '5k' ? '400m 랩' : '5km 구간';
+    el.five.textContent = pace > 0 ? RH.formatTime(pace * lapKm) : '--:--';
     el.speed.textContent = pace > 0 ? RH.toKmh(pace).toFixed(1) : '--';
     el.link.setAttribute('href', 'pace/' + RH.buildQuery({ dist: state.key, time: Math.round(sec) }));
     renderSim(km, sec, pace);
