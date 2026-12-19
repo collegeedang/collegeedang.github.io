@@ -1103,6 +1103,13 @@
     return (d.getMonth() + 1) + '/' + d.getDate() + ' (' + WEEKDAYS_KO[d.getDay()] + ')';
   }
 
+  // '2027-03-21' → '2027.3.21 (일)' — 대회 목록처럼 연도가 함께 보여야 하는 곳에 쓴다.
+  function formatDateYmdKo(dateStr) {
+    var d = parseDayStr(dateStr);
+    if (!d) return '';
+    return d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate() + ' (' + WEEKDAYS_KO[d.getDay()] + ')';
+  }
+
   // '2027-03-21' → '2027년 3월 21일 (일)'
   function formatDateLongKo(dateStr) {
     var d = parseDayStr(dateStr);
@@ -1658,6 +1665,7 @@
     parseDayStr: parseDayStr,
     addDaysStr: addDaysStr,
     formatDateKo: formatDateKo,
+    formatDateYmdKo: formatDateYmdKo,
     formatDateLongKo: formatDateLongKo,
     raceSchedule: raceSchedule,
     checklistGroups: checklistGroups,

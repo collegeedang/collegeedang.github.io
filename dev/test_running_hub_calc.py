@@ -273,6 +273,8 @@ def main():
     check("formatDateKo", js("RH.formatDateKo('2027-03-21')"), "3/21 (일)")
     check("formatDateLongKo", js("RH.formatDateLongKo('2027-03-21')"), "2027년 3월 21일 (일)")
     check("formatDateKo 무효", js("RH.formatDateKo('2027-13-40')"), "")
+    check("formatDateYmdKo", js("RH.formatDateYmdKo('2027-03-21')"), "2027.3.21 (일)")
+    check("formatDateYmdKo 무효", js("RH.formatDateYmdKo('2027-13-40')"), "")
     check("addDaysStr 음수", js("RH.addDaysStr('2027-03-21',-3)"), "2027-03-18")
     check("addDaysStr 월 경계", js("RH.addDaysStr('2027-03-01',-1)"), "2027-02-28")
     check("addDaysStr 연 경계", js("RH.addDaysStr('2027-01-01',-1)"), "2026-12-31")

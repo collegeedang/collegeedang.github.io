@@ -1115,6 +1115,86 @@ def main():
         track=True,
     )
 
+    # --- 대회 목록에 연도 표시 (드림보트 강승희 님 피드백) ---
+    for nm, pth in (("home", HOME), ("checklist", CHECK), ("taper", TAPER)):
+        run_page(
+            f"{nm}(대회 목록 연도)",
+            pth,
+            [
+                ("연도 포함 날짜", "document.getElementById('%s').innerHTML" %
+                 ("dday-race-select" if nm == "home" else "race-select"), "서울마라톤 · 2027.3.21 (일)"),
+            ],
+        )
+
+    # --- 홈: 빠른 페이스 결과를 ‘내 대회’ 목표로 저장 (드림보트 강승희 님 피드백) ---
+    run_page(
+        "home(목표 저장: 고정 대회 없음 → 고르고 고정)",
+        HOME,
+        [
+            ("안내 문구", "document.getElementById('qp-goal-note').textContent", "목표 기록 10K 50:00도 함께 저장"),
+        ],
+        clicks=("qp-goal-btn",),
+    )
+    run_page(
+        "home(목표 저장: 고정 대회 없음 → 서울 고정)",
+        HOME,
+        [
+            ("종목은 계산 중인 10K", "RH.readMyRace().dist", "10k"),
+            ("목표 기록 저장", "RH.readMyRace().targetTime", 3000),
+            ("D-Day 목표 기록", "document.getElementById('dday-target').textContent", "10K 50:00"),
+            ("D-Day 목표 페이스", "document.getElementById('dday-pace').textContent", "5:00/km"),
+            ("완료 문구", "document.getElementById('qp-goal-note').textContent", "목표 기록을 저장했어요 · 10K 50:00"),
+        ],
+        clicks=("qp-goal-btn",),
+        selects=(("dday-race-select", "seoul"),),
+        clicks_after=("dday-pin-btn",),
+    )
+    run_page(
+        "home(목표 저장 안 누르면 기존대로 대표 종목)",
+        HOME,
+        [
+            ("대표 종목 full", "RH.readMyRace().dist", "full"),
+            ("목표 미정", "RH.readMyRace().targetTime", None),
+        ],
+        selects=(("dday-race-select", "seoul"),),
+        clicks_after=("dday-pin-btn",),
+    )
+    run_page(
+        "home(목표 저장: 고정한 대구 풀 → 10K 50분)",
+        HOME,
+        [
+            ("종목 변경", "RH.readMyRace().dist", "10k"),
+            ("목표 기록", "RH.readMyRace().targetTime", 3000),
+            ("대회 유지", "RH.readMyRace().id", "daegu"),
+            ("D-Day 목표 기록", "document.getElementById('dday-target').textContent", "50:00"),
+            ("종목 변경 안내", "document.getElementById('qp-goal-note').textContent", "종목도 10K로 바꿨어요"),
+        ],
+        store={"dth_my_race_v1": pinned("daegu", "2027 대구마라톤", "2027-02-28", "full")},
+        clicks=("qp-goal-btn",),
+    )
+    run_page(
+        "home(목표 저장: 서울에 하프 없음)",
+        HOME,
+        [
+            ("저장 안 함", "RH.readMyRace().dist", "full"),
+            ("목표 그대로", "RH.readMyRace().targetTime", 14400),
+            ("안내", "document.getElementById('qp-goal-note').textContent", "하프 종목이 없어요 (풀코스·10K)"),
+        ],
+        store={"dth_my_race_v1": pinned("seoul", "2027 서울마라톤 겸 제97회 동아마라톤", "2027-03-21", "full", target=14400)},
+        clicks=(("preset-dist", "half"),),
+        clicks_after=("qp-goal-btn",),
+    )
+    run_page(
+        "home(목표 저장: 시간 0)",
+        HOME,
+        [
+            ("안내", "document.getElementById('qp-goal-note').textContent", "목표 시간을 먼저 입력하세요"),
+            ("핀 없음", "RH.readMyRace() === null", True),
+        ],
+        inputs=(("qp-m", "0"),),
+        clicks_after=("qp-goal-btn",),
+    )
+
     # --- 홈: 새로고침해도 저장된 대회가 그대로 보인다 ---
     run_page(
         "home(D-Day: 새로고침 유지)",

@@ -1910,6 +1910,26 @@ table.data.fit th {
 
 .qr-sub .qr-value { font-size: 1.02rem; }
 
+/* 빠른 페이스 결과를 ‘내 대회’ 목표 기록으로 바로 저장 */
+.qp-goal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 10px;
+}
+
+.qp-goal-note {
+  flex: 1 1 180px;
+  min-width: 0;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted-2);
+}
+
+.qp-goal-note:empty { display: none; }
+
 .quick-cta {
   display: flex;
   justify-content: center;
