@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NRJ52KLJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>목표 기록별 마라톤·하프 페이스 차트와 필요한 체력 | 데일리 툴 허브</title>
+<meta name="description" content="풀코스 3시간~5시간 30분, 하프 1시간 20분~2시간 30분 목표별 페이스, km/h, 필요한 10K·하프 기록, 훈련 페이스를 VDOT 계산기로 정리했습니다. 마라톤 2시간 페이스도 함께 설명합니다.">
+<meta name="keywords" content="마라톤 페이스 차트, 마라톤 2시간 페이스, 하프마라톤 페이스, 서브4 페이스, 목표 기록 페이스, 마라톤 페이스표">
+<meta name="theme-color" content="#0f9d6b">
+<link rel="canonical" href="https://collegeedang.github.io/guides/marathon-pace-chart/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css?v=20261219a">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="데일리 툴 허브">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="목표 기록별 마라톤·하프 페이스 차트와 필요한 체력">
+<meta property="og:description" content="풀코스 3시간~5시간 30분, 하프 1시간 20분~2시간 30분 목표별 페이스, km/h, 필요한 10K·하프 기록, 훈련 페이스를 VDOT 계산기로 정리했습니다. 마라톤 2시간 페이스도 함께 설명합니다.">
+<meta property="og:url" content="https://collegeedang.github.io/guides/marathon-pace-chart/">
+<meta property="og:image" content="https://collegeedang.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="데일리 툴 허브 — 러닝·마라톤 계산기 11종">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://collegeedang.github.io/assets/og-image.png">
+<script src="../../assets/site.js?v=20261219a" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "목표 기록별 마라톤·하프 페이스 차트와 필요한 체력",
+  "url": "https://collegeedang.github.io/guides/marathon-pace-chart/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://collegeedang.github.io/guides/marathon-pace-chart/"
+  },
+  "inLanguage": "ko-KR",
+  "description": "목표 기록별 풀코스·하프 페이스와 그 기록에 필요한 10K·하프 기록, 훈련 페이스를 정리한 페이스 차트 가이드.",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "author": {
+    "@type": "Organization",
+    "name": "데일리 툴 허브",
+    "url": "https://collegeedang.github.io/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "데일리 툴 허브",
+    "url": "https://collegeedang.github.io/about/"
+  }
+}
+</script>
+
+  <style>
+    .article-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+    @media (min-width: 1000px) {
+      .article-layout { grid-template-columns: minmax(0, 1fr) 280px; }
+      .article-side { position: sticky; top: calc(var(--header-h) + 16px); }
+    }
+    .article-side > .card + .card { margin-top: 16px; }
+    .article-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: 13.5px; margin-top: 12px; }
+    .article-body { max-width: none; }
+    .article-body h2 { margin-top: 2.1em; scroll-margin-top: calc(var(--header-h) + 16px); }
+    .article-body h2:first-child { margin-top: 0; }
+    .article-body p { line-height: 1.8; }
+    .article-body li { line-height: 1.75; }
+    .toc ol { margin: 0; padding-left: 20px; display: grid; gap: 9px; }
+    .toc a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .toc a:hover { color: var(--accent-text); }
+    .tool-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .tool-links a { display: block; font-weight: 700; color: var(--accent-text); text-decoration: none; font-size: 14px; }
+    .tool-links a:hover { text-decoration: underline; }
+    .tool-links span { display: block; color: var(--muted); font-size: 13px; font-weight: 500; margin-top: 2px; }
+    .check-list { list-style: none; padding-left: 0; }
+    .check-list li { position: relative; padding-left: 26px; margin: 0.5em 0; }
+    .check-list li::before { content: "☑"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  </style><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://collegeedang.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "가이드",
+      "item": "https://collegeedang.github.io/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "목표 기록별 마라톤·하프 페이스 차트와 필요한 체력",
+      "item": "https://collegeedang.github.io/guides/marathon-pace-chart/"
+    }
+  ]
+}
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1105494992511341" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../">
+      <span class="brand-mark" aria-hidden="true"><svg width="34" height="34" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14.5" fill="#0f9d6b"/><rect x="11" y="11" width="19.3" height="19.3" rx="4.55" fill="#ffffff"/><rect x="11" y="33.7" width="19.3" height="19.3" rx="4.55" fill="#ffffff"/><rect x="33.7" y="33.7" width="19.3" height="19.3" rx="4.55" fill="#ffffff"/><path d="M48.6 7 Q49.656 12.632 57.4 13.4 Q49.656 14.912 48.6 26 Q47.544 14.912 39.8 13.4 Q47.544 12.632 48.6 7 Z" fill="#ffffff"/><path d="M46.6 14.6L35.9 27.6" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/></svg></span>
+      <span class="brand-text">데일리 툴 허브<small>Daily Tool Hub</small></span>
+    </a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="../../">홈</a>
+      <a href="../../#tools">도구</a>
+      <a href="../../guides/" aria-current="page">가이드</a>
+      <a href="../../about/">소개</a>
+      <a href="../../contact/">문의</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="다크 모드로 전환">🌙</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="container">
+      <ol class="breadcrumb">
+        <li><a href="../../">홈</a></li>
+        <li><a href="../../guides/">가이드</a></li>
+        <li>목표 기록별 마라톤·하프 페이스 차트와 필요한 체력</li>
+      </ol>
+      <h1>목표 기록별 마라톤·하프 페이스 차트와 필요한 체력</h1>
+      <p class="lede">목표 기록을 페이스로 바꾸는 데서 끝나지 않고, 그 기록을 내려면 지금 10K를 몇 분에 달려야 하는지까지 한 표에 담았습니다. 풀코스와 하프 차트, 목표별 훈련 페이스, 마라톤 2시간 페이스 이야기를 VDOT 계산기 결과로 정리했습니다.</p>
+      <div class="article-meta">
+        <span>작성 2026년 12월 21일</span>
+        <span>읽는 시간 약 12분</span>
+        <span>데일리 툴 허브 편집</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:26px">
+    <div class="container">
+      <div class="article-layout">
+        <article class="prose article-body">
+
+          <h2 id="read">이 차트는 ‘페이스’와 ‘필요한 체력’을 함께 봅니다</h2>
+          <p>
+            목표 기록을 정하면 1km당 몇 분으로 달려야 하는지는 나눗셈 한 번으로 나옵니다. 정작 어려운 질문은 그다음입니다.
+            지금 내 몸으로 그 페이스를 42km, 21km 동안 유지할 수 있는가? 이 글의 차트는 목표 기록마다 페이스와 함께,
+            그 기록을 낼 수 있는 러너가 짧은 거리에서 보통 어느 정도 기록을 내는지를 나란히 적었습니다.
+          </p>
+          <p>
+            짧은 거리 기록은 <a href="../../vdot/">VDOT 계산기</a>로 계산했습니다. VDOT는 Jack Daniels가 만든 지표로,
+            한 거리의 기록에서 다른 거리의 예상 기록과 훈련 페이스를 함께 끌어낼 수 있습니다. 그래서 차트를 거꾸로 읽으면
+            최근 10K 기록만으로 내 마라톤 목표가 현실적인지 가늠할 수 있습니다. 단순히 목표를 페이스로 바꾼 표는
+            <a href="../../pace/">페이스 계산기</a> 페이지에, 5km마다 통과 시간은 <a href="../../split/">스플릿 계산기</a> 페이지에 따로 정리되어 있습니다.
+          </p>
+
+          <h2 id="full">풀코스 목표 기록별 페이스 차트</h2>
+          <p>
+            풀코스 42.195km를 같은 속도로 달린다고 가정한 값입니다. ‘필요한 10K’와 ‘필요한 하프’는 같은 VDOT를 가진 러너의
+            예상 기록이므로, 목표에 맞는 체력이 있는지 확인할 때 기준으로 씁니다.
+          </p>
+          <div class="table-wrap" style="margin:16px 0 22px">
+            <table class="data fit">
+              <caption>풀코스 목표 기록별 페이스와 필요한 기록 (VDOT 계산기)</caption>
+              <thead><tr><th class="num">목표</th><th class="num">페이스/km</th><th class="num">km/h</th><th class="num">VDOT</th><th class="num">필요한 10K</th><th class="num">필요한 하프</th></tr></thead>
+              <tbody>
+                <tr><td class="num mono">3:00:00</td><td class="num mono">4:16</td><td class="num mono">14.1</td><td class="num mono">53.5</td><td class="num mono">38:59</td><td class="num mono">1:26:16</td></tr>
+                <tr><td class="num mono">3:15:00</td><td class="num mono">4:37</td><td class="num mono">13.0</td><td class="num mono">48.7</td><td class="num mono">42:17</td><td class="num mono">1:33:40</td></tr>
+                <tr><td class="num mono">3:30:00</td><td class="num mono">4:59</td><td class="num mono">12.1</td><td class="num mono">44.6</td><td class="num mono">45:37</td><td class="num mono">1:41:06</td></tr>
+                <tr><td class="num mono">3:45:00</td><td class="num mono">5:20</td><td class="num mono">11.3</td><td class="num mono">41.0</td><td class="num mono">48:58</td><td class="num mono">1:48:35</td></tr>
+                <tr><td class="num mono">4:00:00</td><td class="num mono">5:41</td><td class="num mono">10.5</td><td class="num mono">37.9</td><td class="num mono">52:22</td><td class="num mono">1:56:06</td></tr>
+                <tr><td class="num mono">4:15:00</td><td class="num mono">6:03</td><td class="num mono">9.9</td><td class="num mono">35.2</td><td class="num mono">55:47</td><td class="num mono">2:03:40</td></tr>
+                <tr><td class="num mono">4:30:00</td><td class="num mono">6:24</td><td class="num mono">9.4</td><td class="num mono">32.8</td><td class="num mono">59:13</td><td class="num mono">2:11:14</td></tr>
+                <tr><td class="num mono">5:00:00</td><td class="num mono">7:07</td><td class="num mono">8.4</td><td class="num mono">28.7</td><td class="num mono">1:06:11</td><td class="num mono">2:26:28</td></tr>
+                <tr><td class="num mono">5:30:00</td><td class="num mono">7:49</td><td class="num mono">7.7</td><td class="num mono">25.4</td><td class="num mono">1:13:15</td><td class="num mono">2:41:45</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            표에서 눈여겨볼 점은 목표가 15분 늦어질 때마다 페이스가 약 21초씩 느려진다는 것입니다. 서브4(5:41)와 3시간 45분(5:20)의 차이는
+            1km에 21초뿐이지만, 필요한 10K 기록은 3분 넘게 차이 납니다. 목표를 한 단계 올리는 일이 생각보다 큰 체력 차이를 요구한다는 뜻입니다.
+          </p>
+          <p>
+            한 가지 주의할 점이 있습니다. VDOT의 풀코스 예상 기록은 그 거리에 맞는 장거리 훈련을 충분히 했다는 전제에서 나옵니다.
+            10K 기록이 표를 만족해도 주간 거리가 적고 30km 이상의 장거리런 경험이 없다면, 실제 풀코스 기록은 예상보다 늦게 나오는 경우가 많습니다.
+            풀코스 목표는 10K 기록과 함께 최근 두세 달의 훈련량을 같이 보고 정하세요.
+          </p>
+
+          <h2 id="half">하프 목표 기록별 페이스 차트</h2>
+          <p>
+            하프 21.0975km를 같은 속도로 달릴 때의 값입니다. 마지막 열은 같은 체력으로 풀코스를 달렸을 때의 예상 기록이라,
+            하프를 마친 뒤 다음 목표를 정할 때 참고할 수 있습니다.
+          </p>
+          <div class="table-wrap" style="margin:16px 0 22px">
+            <table class="data fit">
+              <caption>하프 목표 기록별 페이스와 필요한 기록 (VDOT 계산기)</caption>
+              <thead><tr><th class="num">목표</th><th class="num">페이스/km</th><th class="num">km/h</th><th class="num">VDOT</th><th class="num">필요한 5K</th><th class="num">필요한 10K</th><th class="num">풀코스 예상</th></tr></thead>
+              <tbody>
+                <tr><td class="num mono">1:20:00</td><td class="num mono">3:48</td><td class="num mono">15.8</td><td class="num mono">58.4</td><td class="num mono">17:27</td><td class="num mono">36:11</td><td class="num mono">2:47:11</td></tr>
+                <tr><td class="num mono">1:30:00</td><td class="num mono">4:16</td><td class="num mono">14.1</td><td class="num mono">51.0</td><td class="num mono">19:36</td><td class="num mono">40:39</td><td class="num mono">3:07:35</td></tr>
+                <tr><td class="num mono">1:40:00</td><td class="num mono">4:44</td><td class="num mono">12.7</td><td class="num mono">45.1</td><td class="num mono">21:46</td><td class="num mono">45:07</td><td class="num mono">3:27:47</td></tr>
+                <tr><td class="num mono">1:50:00</td><td class="num mono">5:13</td><td class="num mono">11.5</td><td class="num mono">40.4</td><td class="num mono">23:55</td><td class="num mono">49:37</td><td class="num mono">3:47:50</td></tr>
+                <tr><td class="num mono">2:00:00</td><td class="num mono">5:41</td><td class="num mono">10.5</td><td class="num mono">36.5</td><td class="num mono">26:04</td><td class="num mono">54:07</td><td class="num mono">4:07:45</td></tr>
+                <tr><td class="num mono">2:10:00</td><td class="num mono">6:10</td><td class="num mono">9.7</td><td class="num mono">33.2</td><td class="num mono">28:14</td><td class="num mono">58:40</td><td class="num mono">4:27:33</td></tr>
+                <tr><td class="num mono">2:15:00</td><td class="num mono">6:24</td><td class="num mono">9.4</td><td class="num mono">31.7</td><td class="num mono">29:19</td><td class="num mono">1:00:56</td><td class="num mono">4:37:25</td></tr>
+                <tr><td class="num mono">2:30:00</td><td class="num mono">7:07</td><td class="num mono">8.4</td><td class="num mono">27.9</td><td class="num mono">32:35</td><td class="num mono">1:07:49</td><td class="num mono">5:06:57</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            하프 기록을 두 배로 늘리면 풀코스 기록이 될 것 같지만, 표를 보면 어느 기록대에서나 하프 기록의 두 배에 7~8분이 더 붙습니다.
+            두 배 오래 달리는 만큼 몸이 유지할 수 있는 강도가 낮아지기 때문입니다. 하프 2시간 러너의 풀코스 예상이 4시간이 아니라
+            4시간 7분대로 나오는 이유가 여기에 있습니다. 이 값은 풀코스에 맞는 장거리 훈련을 했을 때 기준이라, 첫 풀코스라면 여기에 몇 분을 더 얹어 두는 편이 안전합니다.
+          </p>
+
+          <h2 id="two-hours">‘마라톤 2시간 페이스’는 두 가지 뜻입니다</h2>
+          <p>
+            검색창에 마라톤 2시간 페이스를 묻는 분들은 대부분 둘 중 하나를 궁금해합니다. 하프를 2시간 안에 들어오는 페이스, 아니면
+            풀코스를 2시간에 달리는 엘리트 선수들의 페이스입니다.
+          </p>
+          <p>
+            <strong>하프 2시간</strong>은 1km 5분 41초, 시속 10.5km입니다. 공교롭게도 풀코스 서브4와 같은 페이스입니다. 하지만 같은 페이스를
+            21km만 유지하면 되는지, 42km를 유지해야 하는지는 완전히 다른 문제입니다. 위 두 표를 비교하면 하프 2시간에 필요한 10K는 54분 7초,
+            풀코스 4시간에 필요한 10K는 52분 22초입니다. 같은 5분 41초를 두 배 거리만큼 버티려면 10K 기록이 약 1분 45초 더 빨라야 한다는 뜻입니다.
+            하프 2시간을 이룬 다음 목표로 서브4를 잡는다면, 이 차이를 채우는 데 한 시즌 정도를 잡는 것이 현실적입니다.
+          </p>
+          <p>
+            <strong>풀코스 2시간</strong>은 오랫동안 인간의 한계로 불린 벽입니다. 2026년 4월 런던 마라톤에서 케냐의 사바스티안 사웨가
+            1시간 59분 30초로 우승하며 공식 대회에서 처음 2시간 벽을 넘었습니다. 이 기록을 페이스로 바꾸면 1km 2분 50초, 시속 21.2km이고
+            100m를 17초에 달리는 속도를 두 시간 가까이 유지한 셈입니다. 같은 기록을 하프로 나누면 21km를 약 59분 45초에 두 번 연속 달린 것과 같습니다.
+            우리에게는 비교 대상이라기보다, 페이스라는 숫자가 얼마나 넓은 범위에 걸쳐 있는지 보여 주는 기준점 정도로 보면 충분합니다.
+          </p>
+
+          <h2 id="training">목표별 훈련 페이스: 대회 페이스로만 달리지 마세요</h2>
+          <p>
+            차트의 페이스는 대회 날의 속도입니다. 훈련은 대부분 이보다 느리게, 일부만 조금 빠르게 해야 합니다. 아래 표는 풀코스 목표별로
+            VDOT 계산기가 내놓는 세 가지 훈련 페이스입니다. E는 대화가 가능한 이지런, M은 마라톤 목표 페이스 주변의 지구력 훈련,
+            T는 20~30분 정도 유지하는 템포런의 속도입니다.
+          </p>
+          <div class="table-wrap" style="margin:16px 0 22px">
+            <table class="data fit">
+              <caption>풀코스 목표별 훈련 페이스 (분:초/km · VDOT 계산기)</caption>
+              <thead><tr><th class="num">목표</th><th class="num">E 이지런</th><th class="num">M 마라톤</th><th class="num">T 템포</th></tr></thead>
+              <tbody>
+                <tr><td class="num mono">3:00:00</td><td class="num mono">4:38~5:33</td><td class="num mono">4:11~4:35</td><td class="num mono">4:01~4:13</td></tr>
+                <tr><td class="num mono">3:30:00</td><td class="num mono">5:22~6:25</td><td class="num mono">4:51~5:19</td><td class="num mono">4:40~4:54</td></tr>
+                <tr><td class="num mono">4:00:00</td><td class="num mono">6:06~7:17</td><td class="num mono">5:31~6:02</td><td class="num mono">5:19~5:34</td></tr>
+                <tr><td class="num mono">4:30:00</td><td class="num mono">6:51~8:09</td><td class="num mono">6:12~6:46</td><td class="num mono">5:58~6:15</td></tr>
+                <tr><td class="num mono">5:00:00</td><td class="num mono">7:35~9:00</td><td class="num mono">6:52~7:30</td><td class="num mono">6:38~6:56</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            서브4를 노리는 러너라면 평소 이지런은 6분 6초보다 느리게, 대부분 6분 30초 이후로 달리는 것이 맞습니다. 많은 러너가 목표 페이스 5분 41초에
+            익숙해지려고 매일 5분 50초 안팎으로 달리는데, 이 속도는 회복하기엔 빠르고 체력을 끌어올리기엔 애매합니다. 주 4회 달린다면 이지런 2회,
+            템포런 또는 인터벌 1회, M 페이스 구간을 넣은 장거리런 1회 정도로 나누고, 나머지 날은 쉬는 편이 기록에 더 도움이 됩니다.
+          </p>
+
+          <h2 id="check">내 목표가 현실적인지 3단계로 확인하기</h2>
+          <ol>
+            <li><strong>최근 10K 기록과 비교합니다.</strong> 최근 6주 안에 전력으로 달린 10K 기록을 차트의 ‘필요한 10K’와 비교합니다. 내 기록이 표보다 1분 이상 느리다면 목표를 한 단계 낮추거나, 대회까지 남은 기간 동안 10K 기록을 끌어올리는 것부터 시작하세요.</li>
+            <li><strong>훈련량을 확인합니다.</strong> 풀코스라면 대회 전 8~10주 동안 주간 거리가 꾸준히 유지됐는지, 30km 이상 장거리런을 두세 번 해 봤는지 봅니다. 기록은 표를 만족해도 이 부분이 비어 있으면 30km 이후에 페이스가 무너지기 쉽습니다.</li>
+            <li><strong>M 페이스로 리허설합니다.</strong> 대회 4~6주 전 장거리런 안에 목표 페이스 구간을 넣어 봅니다. 서브4라면 25km 장거리런 중 마지막 10~12km를 5:41 안팎으로 달려 보고, 끝난 뒤에도 몇 km 더 갈 수 있을 것 같다면 목표가 맞습니다. 이 구간에서 심박이 계속 오르고 자세가 무너진다면 목표를 5~10분 늦추는 것이 안전합니다.</li>
+          </ol>
+          <p>
+            세 단계를 모두 통과하지 못했다고 실망할 필요는 없습니다. 그보다 한 단계 느린 목표로 첫 대회를 안정적으로 마치고, 그 기록으로
+            VDOT를 다시 계산해 다음 시즌 목표를 올리는 편이 결과적으로 더 빨리 원하는 기록에 닿습니다.
+          </p>
+          <p class="field-note">
+            운영자 메모: 저(칼리지)의 10K 기록 55분을 VDOT 계산기에 넣으면 하프 예상은 2시간 1분대인데, 실제 하프 기록은 2시간 15분이었습니다.
+            14분 가까운 차이는 컨디션 관리와 레이스 중 페이스 조절에 실패한 탓이었습니다. 차트의 예상 기록은 몸 상태가 갖춰지고 페이스를 고르게 지켰을 때의 값이니,
+            목표 페이스만큼 대회 전 컨디션과 초반 페이스 조절에도 신경 쓰시길 권합니다.
+          </p>
+
+          <h2 id="conditions">차트대로 달리지 못하는 날</h2>
+          <ul>
+            <li><strong>기온과 습도:</strong> 차트는 선선한 날 기준입니다. 기온이 15℃를 넘고 습도가 높아지면 같은 노력에도 페이스가 느려지므로, 대회 날 예보를 <a href="../../weather-pace/">날씨 페이스 보정 계산기</a>에 넣어 목표 페이스를 조정하세요.</li>
+            <li><strong>코스의 오르내림:</strong> 오르막이 많은 코스에서는 오르막에서 페이스를 지키려 하지 말고 노력의 크기를 지키세요. 내리막에서 잃은 시간을 한꺼번에 되찾으려 하면 다리가 먼저 지칩니다.</li>
+            <li><strong>시계의 거리 오차:</strong> 대회에서는 코너와 인파 때문에 실제로 달리는 거리가 공식 거리보다 길어지고, 시계 페이스도 그만큼 달라집니다. 시계에 맞출 페이스는 <a href="../../pace/">페이스 계산기</a> 페이지의 시계 페이스 보정표를 참고하세요.</li>
+            <li><strong>컨디션:</strong> 대회 전 일주일 동안 잠을 잘 못 잤거나 감기 기운이 있다면 첫 5km를 목표보다 10초 느리게 시작하고, 몸이 풀리는 것을 확인한 뒤 목표 페이스로 올리세요.</li>
+          </ul>
+
+          <h2 id="memorize">페이스를 쉽게 기억하는 요령</h2>
+          <p>
+            대회 중에 복잡한 계산을 할 수는 없습니다. 몇 가지 기준점만 외워 두면 차트 없이도 대부분의 목표 페이스를 떠올릴 수 있습니다.
+          </p>
+          <ul>
+            <li>풀코스 서브4는 5분 41초, 하프 2시간도 같은 5분 41초입니다.</li>
+            <li>풀코스 3시간 30분은 4분 59초로, ‘5분 페이스면 3시간 반’이라고 기억하면 됩니다.</li>
+            <li>풀코스 3시간과 하프 1시간 30분은 둘 다 4분 16초입니다.</li>
+            <li>목표를 15분 늘리거나 줄일 때마다 풀코스 페이스는 약 21초, 하프는 10분마다 약 28초씩 바뀝니다.</li>
+            <li>5km 통과 시간은 페이스에 5를 곱하면 됩니다. 5분 41초라면 5km마다 약 28분 25초입니다.</li>
+          </ul>
+          <p>
+            시계에 목표 페이스 알림을 설정해 두는 것도 좋지만, 대회 초반에는 GPS가 흔들려 알림이 자주 울립니다. 첫 3km는 알림보다
+            몸의 느낌과 주변 페이스메이커를 기준으로 삼고, 그 뒤부터 시계 페이스를 확인하는 편이 편합니다.
+          </p>
+
+          <h2 id="mistakes">페이스 차트를 쓸 때 흔한 실수 다섯 가지</h2>
+          <ol>
+            <li><strong>희망 기록으로 차트를 읽기.</strong> 차트는 목표를 정하는 도구가 아니라 확인하는 도구입니다. 최근 기록부터 넣어 보세요.</li>
+            <li><strong>하프 기록 × 2로 풀코스 목표 잡기.</strong> 위 하프 표에서 보듯 예상 기록은 두 배보다 7~8분 늦고, 첫 풀코스라면 차이가 더 벌어집니다.</li>
+            <li><strong>모든 훈련을 목표 페이스 근처로.</strong> 이지런이 너무 빠르면 정작 중요한 장거리런과 템포런의 질이 떨어집니다.</li>
+            <li><strong>날씨를 무시하기.</strong> 더운 봄 대회에서 겨울 훈련 페이스를 그대로 쓰면 후반에 크게 무너집니다.</li>
+            <li><strong>전반에 시간 벌기.</strong> 초반에 당긴 1~2분은 30km 이후에 몇 배로 돌아옵니다. 차트의 페이스를 처음부터 끝까지 고르게 지키는 것이 가장 빠릅니다.</li>
+          </ol>
+          <p class="field-note">
+            참고: 예상 기록, VDOT, 훈련 페이스(E·M·T)는 Jack Daniels 《Daniels' Running Formula》의 VDOT 체계를 따르며 이 사이트의 VDOT 계산기로 계산했습니다.
+            풀코스 2시간 벽 돌파 기록은 2026년 4월 런던 마라톤 결과 보도를 참고했습니다. 실제 기록은 훈련량, 날씨, 코스에 따라 달라집니다.
+          </p>
+
+          <h2 id="checklist">목표 기록을 정하기 전 체크리스트</h2>
+          <ul class="check-list">
+            <li>최근 6주 안의 10K(또는 5K) 기록을 VDOT 계산기에 넣어 예상 기록을 확인했다.</li>
+            <li>차트의 ‘필요한 10K’와 내 기록의 차이를 확인했다.</li>
+            <li>목표 페이스와 함께 이지런·템포런 페이스도 적어 두었다.</li>
+            <li>대회 4~6주 전 장거리런에서 목표 페이스 구간을 리허설할 날을 정했다.</li>
+            <li>대회 날 예보로 날씨 보정 페이스를 다시 계산할 계획이다.</li>
+          </ul>
+
+
+        </article>
+
+        <aside class="article-side">
+          <div class="card">
+            <h2 class="card-title">목차</h2>
+            <nav class="toc" aria-label="목차">
+              <ol>
+<li><a href="#read">차트 보는 법</a></li>
+<li><a href="#full">풀코스 페이스 차트</a></li>
+<li><a href="#half">하프 페이스 차트</a></li>
+<li><a href="#two-hours">마라톤 2시간 페이스</a></li>
+<li><a href="#training">목표별 훈련 페이스</a></li>
+<li><a href="#check">목표 확인 3단계</a></li>
+<li><a href="#conditions">차트대로 못 달리는 날</a></li>
+<li><a href="#memorize">페이스 기억 요령</a></li>
+<li><a href="#mistakes">흔한 실수 다섯 가지</a></li>
+<li><a href="#checklist">체크리스트</a></li>
+              </ol>
+            </nav>
+          </div>
+          <div class="card">
+            <h2 class="card-title">이 글에 나온 도구</h2>
+            <ul class="tool-links">
+<li><a href="../../vdot/">VDOT 계산기<span>내 기록으로 예상 기록·훈련 페이스</span></a></li>
+<li><a href="../../pace/">페이스 계산기<span>목표 기록 ↔ 페이스 변환</span></a></li>
+<li><a href="../../split/">스플릿 계산기<span>5km마다 통과 시간</span></a></li>
+<li><a href="../../weather-pace/">날씨 페이스 보정<span>기온·습도로 목표 페이스 조정</span></a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>함께 쓰면 좋은 도구</h2>
+    </div>
+    <div class="related-grid">
+        <a class="related-card" href="../../vdot/">
+          <span class="rc-icon" aria-hidden="true">📈</span>
+          <span class="rc-title">VDOT 계산기</span>
+          <span class="rc-desc">내 기록으로 예상 기록·훈련 페이스</span>
+        </a><a class="related-card" href="../../pace/">
+          <span class="rc-icon" aria-hidden="true">⏱️</span>
+          <span class="rc-title">페이스 계산기</span>
+          <span class="rc-desc">목표 기록 ↔ 페이스 변환</span>
+        </a><a class="related-card" href="../../split/">
+          <span class="rc-icon" aria-hidden="true">🧭</span>
+          <span class="rc-title">스플릿 계산기</span>
+          <span class="rc-desc">5km마다 통과 시간</span>
+        </a><a class="related-card" href="../../weather-pace/">
+          <span class="rc-icon" aria-hidden="true">🌡️</span>
+          <span class="rc-title">날씨 페이스 보정</span>
+          <span class="rc-desc">기온·습도로 목표 페이스 조정</span>
+        </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand"><span class="footer-mark" aria-hidden="true"><svg width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14.5" fill="#0f9d6b"/><rect x="11" y="11" width="19.3" height="19.3" rx="4.55" fill="#ffffff"/><rect x="11" y="33.7" width="19.3" height="19.3" rx="4.55" fill="#ffffff"/><rect x="33.7" y="33.7" width="19.3" height="19.3" rx="4.55" fill="#ffffff"/><path d="M48.6 7 Q49.656 12.632 57.4 13.4 Q49.656 14.912 48.6 26 Q47.544 14.912 39.8 13.4 Q47.544 12.632 48.6 7 Z" fill="#ffffff"/><path d="M46.6 14.6L35.9 27.6" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/></svg></span> 데일리 툴 허브</div>
+        <p>일상에 꼭 필요한 계산기·플래너를 카테고리별로 모으는 도구 허브입니다. 러닝·마라톤 도구 11종과 가이드 칼럼을 운영 중이며, 모든 계산은 브라우저에서 바로 끝납니다.</p>
+        <nav class="footer-links" aria-label="사이트 정보">
+          <a href="../../about/">사이트 소개</a>
+          <a href="../../privacy/">개인정보처리방침</a>
+          <a href="../../contact/">문의</a>
+          <a href="https://dreamboat.kr/discover/daily-tool-hub-running-calculator" target="_blank" rel="noopener">드림보트 소개</a>
+          <a href="mailto:eogkr960@naver.com">eogkr960@naver.com</a>
+        </nav>
+      </div>
+      <div>
+        <p><strong>도구 바로가기</strong></p>
+        <nav class="footer-links" aria-label="도구 목록">
+          <a href="../../pace/">페이스 계산기</a>
+          <a href="../../vdot/">VDOT 훈련 존</a>
+          <a href="../../hr-zone/">심박수 존</a>
+          <a href="../../cadence/">케이던스·보폭</a>
+          <a href="../../weather-pace/">날씨 페이스 보정</a>
+          <a href="../../treadmill/">트레드밀 환산</a>
+          <a href="../../shoe-life/">러닝화 수명</a>
+          <a href="../../taper/">테이퍼링·증량</a>
+          <a href="../../fuel/">보급 플래너</a>
+          <a href="../../split/">스플릿 전략표</a>
+          <a href="../../checklist/">준비물 체크리스트</a>
+        </nav>
+        <p><strong>가이드</strong></p>
+        <nav class="footer-links" aria-label="가이드 목록">
+          <a href="../../guides/sub4-training/">서브4 12주 훈련 로드맵</a>
+          <a href="../../guides/shoe-rotation/">러닝화 로테이션·교체 기준</a>
+          <a href="../../guides/taper-carboloading/">테이퍼링·카보로딩 실전</a>
+          <a href="../../guides/weather-running/">기온별 페이스·수분 보급</a>
+          <a href="../../guides/winter-running-gear/">겨울 러닝 복장·기온별 옷차림</a>
+          <a href="../../guides/half-marathon-first/">하프 마라톤 첫 완주 8주</a>
+          <a href="../../guides/interval-training-basics/">인터벌 훈련 입문</a>
+          <a href="../../guides/marathon-pace-chart/" aria-current="page">목표 기록별 페이스 차트</a>
+        </nav>
+      </div>
+    </div>
+    <p class="copyright">© 2026 데일리 툴 허브 · 모든 계산은 사용자의 브라우저에서 실행되며, 입력한 기록은 서버로 전송되지 않습니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>
