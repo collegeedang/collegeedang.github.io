@@ -502,6 +502,7 @@ GUIDE_PAGES = [
     "guides/taper-carboloading", "guides/weather-running",
     "guides/winter-running-gear", "guides/half-marathon-first", "guides/interval-training-basics",
     "guides/marathon-pace-chart",
+    "guides/spring-race-12-weeks",
 ]
 INFO_PAGES = ["about", "privacy", "contact"]
 
@@ -790,7 +791,7 @@ def check_font_preload(html_files):
     preload 경로 접두사는 그 페이지 style.css 링크의 접두사와 같아야 한다.
     """
     global checks
-    expected_count = 25
+    expected_count = 26
     checks += 1
     if len(html_files) != expected_count:
         err(f"폰트 preload 검사 대상 HTML {len(html_files)}개 != 기대 {expected_count}개")
@@ -823,7 +824,7 @@ def check_font_preload(html_files):
 def check_common_elements(html_files):
     """전 페이지(24개) 공통 요소 누락 여부를 검사한다."""
     global checks
-    expected_count = 25
+    expected_count = 26
     checks += 1
     if len(html_files) != expected_count:
         err(f"전체 HTML 수 {len(html_files)}개 != 기대 {expected_count}개")

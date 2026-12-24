@@ -20,7 +20,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, os.pardir))  # 저장소 루트 (= dev/ 의 상위)
 
-EXPECTED_FILES = 25
+EXPECTED_FILES = 26
 VERIFICATION_RE = re.compile(r"^google[0-9a-zA-Z]+\.html$")
 VERSION_RE = re.compile(r"\?v=(?P<v>[0-9A-Za-z]+)")
 
