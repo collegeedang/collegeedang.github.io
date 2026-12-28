@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=20261219a">
+<link rel="stylesheet" href="../assets/style.css?v=20261228a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -32,7 +32,7 @@
 <meta property="og:image:alt" content="데일리 툴 허브 — 러닝·마라톤 계산기 11종">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://collegeedang.github.io/assets/og-image.png">
-<script src="../assets/site.js?v=20261219a" defer></script>
+<script src="../assets/site.js?v=20261228a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -258,10 +258,25 @@
     </div>
   </section>
 
+  <nav class="page-jump" aria-label="이 페이지 설명 바로가기">
+    <div class="container">
+      <span class="pj-label">설명 바로가기</span>
+      <div class="pj-row">
+        <a href="#sec-1">더우면 느린 이유</a>
+        <a href="#sec-2">이슬점</a>
+        <a href="#sec-3">계산 원리</a>
+        <a href="#sec-4">여름 대회 팁</a>
+        <a href="#sec-5">30℃ 예시</a>
+        <a href="#sec-6">출발 시각</a>
+        <a href="#sec-7">자주 묻는 질문</a>
+      </div>
+    </div>
+  </nav>
+
   <section class="section alt">
     <div class="container">
       <div class="prose">
-        <h2>더우면 왜 같은 페이스가 더 힘들까</h2>
+        <h2 id="sec-1">더우면 왜 같은 페이스가 더 힘들까</h2>
         <p>
           기온이 오르면 몸은 피부 혈관을 열어 열을 내보내고, 땀을 증발시킵니다. 이 과정에서 근육으로 가는 혈액이 줄고
           심박수가 올라갑니다. 같은 5:30/km를 달려도 심박수는 10~20bpm 높아지고, 탈수까지 겹치면 혈액량이 줄어
@@ -269,7 +284,7 @@
           같은 생리적 부하를 유지하는 일</strong>입니다.
         </p>
 
-        <h3>습도보다 이슬점이 중요한 이유</h3>
+        <h3 id="sec-2">습도보다 이슬점이 중요한 이유</h3>
         <p>
           상대습도 70%라는 숫자는 기온에 따라 전혀 다른 의미입니다. 15℃에서 70%는 쾌적하지만, 30℃에서 70%는
           땀이 거의 증발하지 않아 위험합니다. 이슬점은 공기 중 수증기의 절대량을 나타내므로, 기온과 습도를 하나로 묶어
@@ -291,7 +306,7 @@
           </table>
         </div>
 
-        <h3>계산 원리</h3>
+        <h3 id="sec-3">계산 원리</h3>
         <p>
           기온이 15℃를 넘으면 1℃당 0.4%의 저하를 적용하고, 이슬점 구간별 저하율(10~15℃ 1%, 15~18℃ 2%,
           18~21℃ 3.5%, 21~24℃ 5%, 24℃ 이상 7~8%)과 비교해 <strong>더 큰 값</strong>을 씁니다. 두 요소를 단순히
@@ -309,7 +324,7 @@
           <a href="https://pubmed.ncbi.nlm.nih.gov/22649525/" target="_blank" rel="noopener noreferrer">PubMed 22649525</a>
         </p>
 
-        <h3>여름 대회를 위한 다섯 가지</h3>
+        <h3 id="sec-4">여름 대회를 위한 다섯 가지</h3>
         <ol>
           <li><strong>2주 전부터 더위에 적응합니다.</strong> 같은 페이스로 30~60분씩, 가능하면 하루 중 더운 시간대에 짧게 노출합니다.</li>
           <li><strong>대회 전날부터 수분을 미리 채웁니다.</strong> 소변 색이 연한 노란색이 되도록 물과 전해질을 나눠 마시세요.</li>
@@ -324,7 +339,7 @@
           옷차림은 <a href="../guides/winter-running-gear/">겨울 러닝 복장·기온별 옷차림 가이드</a>의 표에서 고르면 됩니다.
         </div>
 
-        <h3>30℃·습도 70%면 기록이 얼마나 늘어날까</h3>
+        <h3 id="sec-5">30℃·습도 70%면 기록이 얼마나 늘어날까</h3>
         <p>
           한여름 아침 대회에서 흔한 30℃, 습도 70%를 넣으면 이슬점은 약 23.9℃, 페이스 저하는 6%가 나옵니다. 같은 6%라도 기준 페이스가 느릴수록
           km당 늘어나는 초가 커지고, 풀코스에서는 그 차이가 10분 이상으로 벌어집니다. 아래 표는 이 계산기로 기준 페이스만 바꿔 본 결과입니다.
@@ -348,7 +363,7 @@
           표의 보정 기록보다 조금 더 여유를 두고 목표를 잡으세요.
         </p>
 
-        <h3>출발 시각이 3시간만 달라져도 보정이 바뀝니다</h3>
+        <h3 id="sec-6">출발 시각이 3시간만 달라져도 보정이 바뀝니다</h3>
         <p>
           여름 대회는 대부분 이른 아침에 출발하지만, 풀코스는 결승할 무렵 해가 높이 떠 있습니다. 예를 들어 오전 7시 24℃·습도 85%에서 출발해
           10시 무렵 31℃·습도 60%가 된다면, 5:30 기준 페이스의 보정값은 출발 때 5:47(저하 5.0%), 후반에는 5:51(저하 6.4%)로 커집니다.
@@ -367,7 +382,7 @@
   <div class="container">
     <div class="section-head">
       <span class="section-kicker">FAQ</span>
-      <h2>자주 묻는 질문</h2>
+      <h2 id="sec-7">자주 묻는 질문</h2>
     </div>
     <div class="faq">
         <details open>
@@ -471,7 +486,7 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261219a"></script>
+<script src="../assets/calc.js?v=20261228a"></script>
 <script>
 
 (function () {

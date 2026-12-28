@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=20261219a">
+<link rel="stylesheet" href="../assets/style.css?v=20261228a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -32,7 +32,7 @@
 <meta property="og:image:alt" content="데일리 툴 허브 — 러닝·마라톤 계산기 11종">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://collegeedang.github.io/assets/og-image.png">
-<script src="../assets/site.js?v=20261219a" defer></script>
+<script src="../assets/site.js?v=20261228a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -309,10 +309,23 @@
     </div>
   </section>
 
+  <nav class="page-jump" aria-label="이 페이지 설명 바로가기">
+    <div class="container">
+      <span class="pj-label">설명 바로가기</span>
+      <div class="pj-row">
+        <a href="#sec-1">기본 원칙</a>
+        <a href="#sec-2">젤 개수·간격</a>
+        <a href="#sec-3">더운 날 보급</a>
+        <a href="#sec-4">보급 실수</a>
+        <a href="#sec-5">자주 묻는 질문</a>
+      </div>
+    </div>
+  </nav>
+
   <section class="section alt">
     <div class="container">
       <div class="prose">
-        <h2>마라톤 보급의 기본 원칙</h2>
+        <h2 id="sec-1">마라톤 보급의 기본 원칙</h2>
         <p>
           풀코스에서 몸이 쓰는 에너지는 대부분 탄수화물과 지방입니다. 문제는 저장된 탄수화물(글리코겐)이
           90분~2시간이면 바닥난다는 점입니다. 그래서 90분을 넘는 대회에서는 <strong>먹는 것도 훈련의 일부</strong>가 됩니다.
@@ -358,7 +371,7 @@
   <section class="section">
     <div class="container">
       <div class="prose">
-        <h2>완주 시간별 젤 개수와 간격</h2>
+        <h2 id="sec-2">완주 시간별 젤 개수와 간격</h2>
         <p>
           젤 개수는 거리가 아니라 달리는 시간으로 정해집니다. 아래 표는 이 계산기에 풀코스, 체중 65kg, 선선한 날씨를 넣고 완주 시간만 바꿔 본 결과입니다.
           첫 젤은 모두 출발 25분 뒤이고, 마지막 젤은 결승 약 15분 전입니다.
@@ -382,7 +395,7 @@
           젤 12개가 부담스럽다면 보급소의 스포츠음료, 바나나, 초코파이 같은 대회 간식으로 일부를 채우세요.
         </p>
 
-        <h2>기온이 오르면 물과 나트륨을 늘립니다</h2>
+        <h2 id="sec-3">기온이 오르면 물과 나트륨을 늘립니다</h2>
         <p>
           이 계산기는 체중 1kg당 시간당 약 7ml를 기본으로 하고, 기온 구간에 따라 수분량을 늘립니다. 나트륨은 수분 1L당 500mg,
           25℃ 이상에서는 600mg으로 계산합니다. 체중 65kg, 풀코스 4시간 기준으로 보면 선선한 18℃에서는 시간당 450ml·나트륨 250mg이지만,
@@ -393,7 +406,7 @@
           계획을 조정하세요. 반대로 대회를 마쳤을 때 체중이 출발 때보다 늘었다면 너무 많이 마신 것이므로 다음에는 양을 줄여야 합니다.
         </p>
 
-        <h2>보급 실수를 줄이는 다섯 가지</h2>
+        <h2 id="sec-4">보급 실수를 줄이는 다섯 가지</h2>
         <ol>
           <li><strong>대회 당일에 처음 먹는 젤은 금지.</strong> 위장은 훈련되지 않은 제품과 농도를 받아들이지 않습니다.
             4~6주 전부터 대회와 같은 젤을 롱런에서 시험하세요.</li>
@@ -419,7 +432,7 @@
     <div class="container">
       <div class="section-head">
         <span class="section-kicker">FAQ</span>
-        <h2>자주 묻는 질문</h2>
+        <h2 id="sec-5">자주 묻는 질문</h2>
       </div>
       <div class="faq">
         <details open>
@@ -544,7 +557,7 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261219a"></script>
+<script src="../assets/calc.js?v=20261228a"></script>
 <script>
 (function () {
   'use strict';

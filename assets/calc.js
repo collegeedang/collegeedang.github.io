@@ -1595,6 +1595,39 @@
     return s;
   }
 
+
+  /* 미니 막대그래프 SVG 문자열. items: [{label, value, text, dim}]
+     value 가 클수록 막대가 높다. width 는 그릴 상자의 실제 폭(px), height 는 고정 높이. */
+  function miniBarChartSVG(items, opts) {
+    opts = opts || {};
+    var W = Math.max(240, Math.round(opts.width || 600));
+    var H = opts.height || 196;
+    var n = items.length;
+    if (!n) return '';
+    var top = 20, bottom = 24, left = 4, right = 4;
+    var plotH = H - top - bottom;
+    var vals = items.map(function (d) { return Number(d.value) || 0; });
+    var max = Math.max.apply(null, vals);
+    var min = opts.min != null ? opts.min : 0;
+    if (max <= min) max = min + 1;
+    var slot = (W - left - right) / n;
+    var bw = Math.min(56, slot * 0.62);
+    var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    var out = ['<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(opts.label || '그래프') + '">'];
+    out.push('<line class="mc-axis" x1="' + left + '" y1="' + (H - bottom) + '" x2="' + (W - right) + '" y2="' + (H - bottom) + '"/>');
+    items.forEach(function (d, i) {
+      var v = Math.max(min, Number(d.value) || 0);
+      var h = Math.max(3, (v - min) / (max - min) * plotH);
+      var cx = left + slot * i + slot / 2;
+      var x = cx - bw / 2, y = H - bottom - h;
+      out.push('<rect class="mc-bar' + (d.dim ? ' dim' : '') + '" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="4"/>');
+      out.push('<text class="mc-val" x="' + cx.toFixed(1) + '" y="' + (y - 5).toFixed(1) + '" text-anchor="middle">' + esc(d.text != null ? d.text : v) + '</text>');
+      out.push('<text class="mc-lab" x="' + cx.toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle">' + esc(d.label) + '</text>');
+    });
+    out.push('</svg>');
+    return out.join('');
+  }
+
   return {
     KM_PER_MILE: KM_PER_MILE,
     DISTANCES: DISTANCES,
@@ -1686,6 +1719,7 @@
     vdotCardSpec: vdotCardSpec,
     splitCardSpec: splitCardSpec,
     sum: sum,
+    miniBarChartSVG: miniBarChartSVG,
     DEFAULT_GEL_CARBS: DEFAULT_GEL_CARBS
   };
 });

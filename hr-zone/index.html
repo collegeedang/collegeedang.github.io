@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=20261219a">
+<link rel="stylesheet" href="../assets/style.css?v=20261228a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -32,7 +32,7 @@
 <meta property="og:image:alt" content="데일리 툴 허브 — 러닝·마라톤 계산기 11종">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://collegeedang.github.io/assets/og-image.png">
-<script src="../assets/site.js?v=20261219a" defer></script>
+<script src="../assets/site.js?v=20261228a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -277,10 +277,26 @@
     </div>
   </section>
 
+  <nav class="page-jump" aria-label="이 페이지 설명 바로가기">
+    <div class="container">
+      <span class="pj-label">설명 바로가기</span>
+      <div class="pj-row">
+        <a href="#sec-1">존 계산 방식</a>
+        <a href="#sec-2">존별 훈련 비중</a>
+        <a href="#sec-3">나이별 존 예시</a>
+        <a href="#sec-4">최대심박수 공식</a>
+        <a href="#sec-5">시계 설정 예시</a>
+        <a href="#sec-6">심박 드리프트</a>
+        <a href="#sec-7">Zone 2 점검</a>
+        <a href="#sec-8">자주 묻는 질문</a>
+      </div>
+    </div>
+  </nav>
+
   <section class="section alt">
     <div class="container">
       <div class="prose">
-        <h2>심박수 존은 ‘절대 숫자’가 아니라 ‘나의 기준’입니다</h2>
+        <h2 id="sec-1">심박수 존은 ‘절대 숫자’가 아니라 ‘나의 기준’입니다</h2>
         <p>
           같은 150bpm이라도 최대심박수 200인 20대 러너에게는 이지 강도이고, 최대심박수 170인 50대 러너에게는
           역치에 가까운 강도입니다. 그래서 심박수 훈련은 bpm 자체가 아니라 <strong>최대심박수와 안정시심박수로 만든 비율</strong>로
@@ -308,7 +324,7 @@
           “대화가 가능한가, 코로 숨쉴 수 있는가”라는 감각을 우선하면 안전합니다.
         </div>
 
-        <h3>존별 훈련 목적과 주간 비중</h3>
+        <h3 id="sec-2">존별 훈련 목적과 주간 비중</h3>
         <div class="table-wrap" style="margin:16px 0 22px">
           <table class="data">
             <caption>일반적인 마라톤 준비기의 존 활용 예시</caption>
@@ -343,7 +359,7 @@
   <section class="section">
     <div class="container">
       <div class="prose">
-        <h2>나이·안정시 심박수별 심박수 존 예시 (카르보넨 공식)</h2>
+        <h2 id="sec-3">나이·안정시 심박수별 심박수 존 예시 (카르보넨 공식)</h2>
         <p>
           내 나이와 안정시 심박수를 넣기 전에, 대략적인 감을 잡아 볼 수 있는 예시표입니다.
           최대심박수는 Tanaka 등(2001)의 식(208 − 0.7 × 나이)으로 추정했고, 각 존은 카르보넨 공식
@@ -378,7 +394,7 @@
           기준값이 다르다는 뜻에 가깝습니다. 시계·앱의 존 설정이 %HRmax로 되어 있으면 카르보넨 값보다 15~30bpm 낮게
           표시될 수 있으니, 훈련할 때는 두 값을 함께 보면서 몸의 감각으로 확인하세요.
         </p>
-        <h2>최대심박수 공식 비교: 220 − 나이는 언제 틀리나</h2>
+        <h2 id="sec-4">최대심박수 공식 비교: 220 − 나이는 언제 틀리나</h2>
         <p>
           최대심박수(HRmax)를 나이로 추정하는 식은 여러 개가 있습니다. 가장 널리 알려진 220 − 나이와, 대규모 자료로 다시 만든
           Tanaka 식(208 − 0.7 × 나이), 같은 사람을 수십 년 추적해서 만든 Gellish 식(207 − 0.7 × 나이)을 나이별로 나란히 계산하면 이렇습니다.
@@ -405,7 +421,7 @@
           가능하면 위에서 설명한 방법으로 실측한 값을 넣으세요.
         </p>
 
-        <h2>시계에 존을 넣는 예시: 45세, 안정시 심박수 55bpm</h2>
+        <h2 id="sec-5">시계에 존을 넣는 예시: 45세, 안정시 심박수 55bpm</h2>
         <p>
           계산기 결과를 시계나 앱에 옮길 때 많이 헷갈리는 부분이 "어느 숫자를 넣느냐"입니다. 45세, 안정시 심박수 55bpm 러너를 예로 들면,
           Tanaka 식 최대심박수 176.5bpm에서 두 방식의 존은 이렇게 나옵니다.
@@ -432,7 +448,7 @@
           존이 내 몸에 맞는지는 템포런으로 확인할 수 있습니다. 숨이 차지만 유지할 수 있는 20분 템포의 마지막 5분 평균 심박수가 Zone 4 범위(이 예시에서는 152~164bpm) 안에 들어오면 설정이 잘 맞는 것입니다. 이 범위보다 한참 높거나 낮다면 나이로 추정한 최대심박수가 실제와 다를 가능성이 크니, 실측한 값으로 다시 계산해 보세요.
         </p>
 
-        <h2>같은 페이스인데 심박수가 계속 오를 때</h2>
+        <h2 id="sec-6">같은 페이스인데 심박수가 계속 오를 때</h2>
         <p>
           더운 날이나 1시간 넘게 달릴 때는 페이스가 그대로여도 심박수가 조금씩 올라갑니다. 땀으로 수분이 빠지고 체온이 오르면서
           심장이 같은 일을 하는 데 더 많이 뛰어야 하기 때문입니다. 이것을 심박 드리프트라고 부릅니다. 겨울보다 여름, 짧은 거리보다 장거리에서 훨씬 크게 나타납니다.
@@ -444,7 +460,7 @@
           <li><strong>매번 같은 코스에서 드리프트가 크다면:</strong> 출발 전 수분 섭취와 달리는 중 급수를 먼저 점검하세요. 기온에 따른 페이스 조정은 <a href="../weather-pace/">기온·습도 페이스 보정</a>에서 계산할 수 있습니다.</li>
         </ul>
 
-        <h2>Zone 2로 달리니 너무 느릴 때, 그리고 좋아지고 있는지 확인하는 법</h2>
+        <h2 id="sec-7">Zone 2로 달리니 너무 느릴 때, 그리고 좋아지고 있는지 확인하는 법</h2>
         <p>
           심박수 존을 처음 지키기 시작하면 "이렇게 느리게 뛰어도 되나" 싶을 만큼 페이스가 떨어지는 경우가 많습니다.
           특히 그동안 이지런을 Zone 3에서 뛰어 왔다면, Zone 2를 지키려면 걷기 직전까지 속도를 줄여야 할 수도 있습니다.
@@ -473,7 +489,7 @@
   <div class="container">
     <div class="section-head">
       <span class="section-kicker">FAQ</span>
-      <h2>자주 묻는 질문</h2>
+      <h2 id="sec-8">자주 묻는 질문</h2>
     </div>
     <div class="faq">
         <details open>
@@ -581,7 +597,7 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261219a"></script>
+<script src="../assets/calc.js?v=20261228a"></script>
 <script>
 
 (function () {

@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=20261219a">
+<link rel="stylesheet" href="../assets/style.css?v=20261228a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -34,7 +34,7 @@
 <meta name="twitter:image" content="https://collegeedang.github.io/assets/og-image.png">
 <meta name="twitter:title" content="마라톤 페이스 계산기 · 목표 기록 페이스표">
 <meta name="twitter:description" content="목표 기록에 맞는 마라톤 페이스와 5km 구간 통과 시간표를 바로 계산합니다.">
-<script src="../assets/site.js?v=20261219a" defer></script>
+<script src="../assets/site.js?v=20261228a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -367,10 +367,26 @@
     </div>
   </section>
 
+  <nav class="page-jump" aria-label="이 페이지 설명 바로가기">
+    <div class="container">
+      <span class="pj-label">설명 바로가기</span>
+      <div class="pj-row">
+        <a href="#sec-1">계산 원리</a>
+        <a href="#sec-2">거리별 목표 팁</a>
+        <a href="#sec-3">완주 시간표</a>
+        <a href="#sec-4">트레드밀 환산표</a>
+        <a href="#sec-5">시계 페이스 보정</a>
+        <a href="#sec-6">전반 오버페이스</a>
+        <a href="#sec-7">10K→풀코스 예시</a>
+        <a href="#sec-8">자주 묻는 질문</a>
+      </div>
+    </div>
+  </nav>
+
   <section class="section alt">
     <div class="container">
       <div class="prose">
-        <h2>이븐 페이스 계산 원리</h2>
+        <h2 id="sec-1">이븐 페이스 계산 원리</h2>
         <p>
           페이스 계산은 어렵지 않습니다. 목표 기록을 초로 바꾸고 거리로 나누면 끝입니다.
           식으로 쓰면 <strong>페이스(초/km) = 완주 기록(초) ÷ 거리(km)</strong>이고, 다시 분·초로 바꾸면 우리가 쓰는
@@ -406,7 +422,7 @@
   <section class="section">
     <div class="container">
       <div class="prose">
-        <h2>거리별 목표 페이스 설정 팁</h2>
+        <h2 id="sec-2">거리별 목표 페이스 설정 팁</h2>
         <p>
           목표 기록은 ‘희망’이 아니라 ‘현재 체력에서 가능한 범위’로 잡아야 대회에서 무너지지 않습니다.
           아래 표는 자주 쓰는 목표 기록을 페이스로 바꾼 것이고, 그 아래에는 거리별로 목표를 정할 때의 기준을 정리했습니다.
@@ -475,7 +491,7 @@
   <section class="section alt">
     <div class="container">
       <div class="prose">
-        <h2>페이스별 완주 시간표: 러닝 페이스 6분은 몇 시간일까</h2>
+        <h2 id="sec-3">페이스별 완주 시간표: 러닝 페이스 6분은 몇 시간일까</h2>
         <p>
           “러닝 페이스 6분”이 어느 정도 기록인지 감이 오지 않을 때 쓰는 표입니다. 1km당 페이스를 그대로 유지했을 때
           5km·10km·하프(21.0975km)·풀코스(42.195km)를 몇 시간에 들어오는지 보여 줍니다.
@@ -517,7 +533,7 @@
   <section class="section">
     <div class="container">
       <div class="prose">
-        <h2>트레드밀(런닝머신) 속도별 페이스 환산표</h2>
+        <h2 id="sec-4">트레드밀(런닝머신) 속도별 페이스 환산표</h2>
         <p>
           런닝머신은 속도를 시속(km/h)으로만 보여 주는 경우가 많아 야외 페이스와 바로 비교하기 어렵습니다.
           환산은 <span class="mono">페이스(초/km) = 3,600 ÷ 속도(km/h)</span> 하나면 끝입니다.
@@ -560,7 +576,7 @@
           벨트 속도 역산은 <a href="../treadmill/">트레드밀 경사·속도 계산기</a>에서 계산하세요.
         </p>
 
-        <h2>대회 날 시계 페이스는 계산기보다 1~5초 빨라야 합니다</h2>
+        <h2 id="sec-5">대회 날 시계 페이스는 계산기보다 1~5초 빨라야 합니다</h2>
         <p>
           계산기의 페이스는 공인 코스 거리(42.195km)를 멈추지 않고 달린다는 가정입니다. 실제 대회에서는 두 가지가 더해집니다.
           첫째, 코너를 크게 돌고 인파를 피하면서 실제로 달리는 거리가 길어집니다. 많은 러너의 GPS 시계에 42.4km 안팎이 찍히는 이유입니다.
@@ -589,7 +605,7 @@
           급수대를 걸으면서 지나갈 계획이라면 정지 시간을 3~4분까지 넉넉히 잡는 편이 안전합니다.
         </p>
 
-        <h2>전반에 당긴 시간은 후반에 더 크게 돌아옵니다</h2>
+        <h2 id="sec-6">전반에 당긴 시간은 후반에 더 크게 돌아옵니다</h2>
         <p>
           "몸이 가벼운 초반에 시간을 벌어 두자"는 전략은 풀코스에서 거의 손해로 끝납니다.
           같은 서브4 목표로 두 가지 경우를 계산해 보면 차이가 분명합니다.
@@ -615,7 +631,7 @@
           5km 구간별로 이 배분을 나눈 표는 <a href="../split/">스플릿 전략표</a>에서 바로 만들 수 있습니다.
         </p>
 
-        <h2>10K 기록으로 풀코스 목표를 잡는 예시</h2>
+        <h2 id="sec-7">10K 기록으로 풀코스 목표를 잡는 예시</h2>
         <p>
           아직 풀코스 기록이 없다면 최근 10K 기록에서 출발할 수 있습니다. 자주 쓰이는 리겔(Riegel) 공식 t2 = t1 × (d2 / d1)<sup>1.06</sup>에
           넣어 보면 다음과 같습니다.
@@ -647,7 +663,7 @@
     <div class="container">
       <div class="section-head">
         <span class="section-kicker">FAQ</span>
-        <h2>자주 묻는 질문</h2>
+        <h2 id="sec-8">자주 묻는 질문</h2>
       </div>
       <div class="faq">
         <details open>
@@ -790,8 +806,8 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261219a"></script>
-<script src="../assets/card.js?v=20261219a"></script>
+<script src="../assets/calc.js?v=20261228a"></script>
+<script src="../assets/card.js?v=20261228a"></script>
 <script>
 (function () {
   'use strict';

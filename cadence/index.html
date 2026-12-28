@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=20261219a">
+<link rel="stylesheet" href="../assets/style.css?v=20261228a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -32,7 +32,7 @@
 <meta property="og:image:alt" content="데일리 툴 허브 — 러닝·마라톤 계산기 11종">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://collegeedang.github.io/assets/og-image.png">
-<script src="../assets/site.js?v=20261219a" defer></script>
+<script src="../assets/site.js?v=20261228a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -255,6 +255,21 @@
     </div>
   </section>
 
+  <nav class="page-jump" aria-label="이 페이지 설명 바로가기">
+    <div class="container">
+      <span class="pj-label">설명 바로가기</span>
+      <div class="pj-row">
+        <a href="#sec-1">계산 원리</a>
+        <a href="#sec-2">키 대비 보폭</a>
+        <a href="#sec-3">180spm 신화</a>
+        <a href="#sec-4">올리는 순서</a>
+        <a href="#sec-5">페이스별 보폭</a>
+        <a href="#sec-6">4주 실전 예시</a>
+        <a href="#sec-7">자주 묻는 질문</a>
+      </div>
+    </div>
+  </nav>
+
   <section class="section alt">
     <div class="container">
       <div class="prose">
@@ -265,7 +280,7 @@
           90cm면 6:10/km이고, 120cm면 4:38/km입니다.
         </p>
 
-        <h3>계산 원리</h3>
+        <h3 id="sec-1">계산 원리</h3>
         <div class="callout">
           <strong>보폭(cm) = (60,000 ÷ 페이스 초) ÷ 케이던스 × 100</strong><br>
           예: 5:30/km(330초), 180spm → (60,000 ÷ 330) ÷ 180 × 100 = 101cm<br>
@@ -276,7 +291,7 @@
           즉 보폭이 나옵니다. 단위를 cm로 바꾸려면 100을 곱합니다.
         </p>
 
-        <h3>키 대비 보폭은 어느 정도가 적당한가</h3>
+        <h3 id="sec-2">키 대비 보폭은 어느 정도가 적당한가</h3>
         <p>
           절대적인 정답은 없지만, 이지 페이스에서 보폭이 키의 55~70% 안에 있으면 무리한 오버스트라이딩은 아닙니다.
           키 170cm 러너라면 94~119cm가 이 범위입니다. 75%를 넘으면 발이 몸 중심보다 앞에 착지할 가능성이 커지고,
@@ -297,14 +312,14 @@
           </table>
         </div>
 
-        <h3>180spm 신화</h3>
+        <h3 id="sec-3">180spm 신화</h3>
         <p>
           180spm은 잭 대니얼스가 1984년 올림픽 엘리트 러너들을 관찰하며 기록한 값입니다(《Daniels' Running Formula》). 엘리트의 평균이지
           모든 러너의 목표가 아닙니다. 키가 작은 러너는 190~200spm이 자연스럽고, 키가 큰 러너는 160~170spm에서
           효율이 좋을 수 있습니다. 중요한 것은 숫자 자체보다 <strong>착지점이 몸 아래에 있는지, 상체가 흔들리지 않는지</strong>입니다.
         </p>
 
-        <h3>케이던스를 올리는 현실적인 순서</h3>
+        <h3 id="sec-4">케이던스를 올리는 현실적인 순서</h3>
         <ol>
           <li><strong>현재 케이던스를 측정합니다.</strong> 시계의 평균 케이던스를 보거나, 1분간 한쪽 발 디딤 수를 세어 2배로 합니다.</li>
           <li><strong>한 번에 5~10%만 올립니다.</strong> 160spm이라면 168~176을 4~6주에 걸쳐 목표로 합니다.</li>
@@ -318,7 +333,7 @@
           반면 180spm은 잭 대니얼스의 관찰(Daniels' Running Formula)에서 나온 엘리트 평균값입니다.
         </p>
 
-        <h3>같은 5:30/km라도 케이던스에 따라 보폭이 달라집니다</h3>
+        <h3 id="sec-5">같은 5:30/km라도 케이던스에 따라 보폭이 달라집니다</h3>
         <p>
           페이스를 고정하면 케이던스와 보폭은 서로 반비례합니다. 아래 표는 같은 5:30/km(분당 181.8m)를 케이던스별로 나눠 본 값입니다.
           케이던스가 160에서 180으로 12.5% 오르면, 보폭은 114cm에서 101cm로 약 11% 줄어듭니다.
@@ -352,7 +367,7 @@
           몇 주에 걸쳐 기록해 변화를 보는 것이 정확합니다.
         </p>
 
-        <h3>160spm 러너의 4주 실전 예시</h3>
+        <h3 id="sec-6">160spm 러너의 4주 실전 예시</h3>
         <p>
           6:00/km 이지런에서 케이던스 160spm, 보폭 104cm인 러너가 5% 올린 168spm을 목표로 한다고 해 보겠습니다. 같은 페이스라면 보폭은 99cm로
           약 5cm만 줄어들면 됩니다. 스마트폰 메트로놈 앱을 168bpm에 맞추고 아래 순서로 진행합니다.
@@ -375,7 +390,7 @@
   <div class="container">
     <div class="section-head">
       <span class="section-kicker">FAQ</span>
-      <h2>자주 묻는 질문</h2>
+      <h2 id="sec-7">자주 묻는 질문</h2>
     </div>
     <div class="faq">
         <details open>
@@ -475,7 +490,7 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261219a"></script>
+<script src="../assets/calc.js?v=20261228a"></script>
 <script>
 
 (function () {

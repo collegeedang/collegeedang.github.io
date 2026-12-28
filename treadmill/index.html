@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=20261219a">
+<link rel="stylesheet" href="../assets/style.css?v=20261228a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -54,7 +54,7 @@
 }
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1105494992511341" crossorigin="anonymous"></script>
-<script src="../assets/site.js?v=20261219a" defer></script>
+<script src="../assets/site.js?v=20261228a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -275,6 +275,22 @@
     </div>
   </section>
 
+  <nav class="page-jump" aria-label="이 페이지 설명 바로가기">
+    <div class="container">
+      <span class="pj-label">설명 바로가기</span>
+      <div class="pj-row">
+        <a href="#sec-1">계산 원리</a>
+        <a href="#sec-2">경사 1%</a>
+        <a href="#sec-3">실전 활용</a>
+        <a href="#sec-4">설정표</a>
+        <a href="#sec-5">mph 표</a>
+        <a href="#sec-6">한 주 예시</a>
+        <a href="#sec-7">벨트 속도 확인</a>
+        <a href="#sec-8">자주 묻는 질문</a>
+      </div>
+    </div>
+  </nav>
+
   <section class="section alt">
     <div class="container">
       <div class="prose">
@@ -295,7 +311,7 @@
           그리고 대회 거리(5K·10K·하프·풀) 기록으로 비교할 때 씁니다.
         </p>
 
-        <h3>계산 원리</h3>
+        <h3 id="sec-1">계산 원리</h3>
         <div class="callout">
           <strong>VO2(ml/kg/min) = 0.2 × v + 0.9 × v × grade + 3.5</strong><br>
           v는 분당 이동 거리(m/min), grade는 경사도 소수(5% → 0.05). 미국스포츠의학회(ACSM) 《ACSM's Guidelines for Exercise Testing and Prescription》에 실린 러닝 대사 방정식입니다.<br>
@@ -309,7 +325,7 @@
           경사를 올릴수록 같은 강도에 필요한 벨트 속도는 낮아집니다.
         </p>
 
-        <h3>경사 1% 이야기는 어디서 왔나</h3>
+        <h3 id="sec-2">경사 1% 이야기는 어디서 왔나</h3>
         <p>
           실내 트레드밀에는 공기 저항이 없어 같은 속도라도 실외보다 쉽습니다. 1996년 <a href="https://pubmed.ncbi.nlm.nih.gov/8887211/" target="_blank" rel="noopener noreferrer">Jones와 Doust의 연구</a> 이후
           <strong>경사 1%를 주면 실외 평지와 대사 비용이 비슷해진다</strong>는 것이 표준처럼 쓰입니다. 위 계산으로도 12km/h에서 경사 1%는
@@ -331,7 +347,7 @@
           </table>
         </div>
 
-        <h3>실전에서 이렇게 씁니다</h3>
+        <h3 id="sec-3">실전에서 이렇게 씁니다</h3>
         <ol>
           <li><strong>겨울·미세먼지 날 대회 페이스 감각 유지:</strong> 목표 페이스를 넣고 경사 1%로 맞추면 실외와 비슷한 부담이 됩니다. 실외 훈련을 줄인 주에는 이 설정으로 템포런을 대신하세요. 실내 훈련 복장과 빙판길 대체 계획은 <a href="../guides/winter-running-gear/">겨울 러닝 복장 가이드</a>에서 확인할 수 있습니다.</li>
           <li><strong>인터벌 부하 올리기:</strong> 속도를 더 올리는 대신 경사를 2~3% 올려도 같은 강도를 만들 수 있습니다. 무릎 충격은 줄이고 심폐 부하는 유지하는 방법입니다.</li>
@@ -346,7 +362,7 @@
           “트레드밀에서는 12km/h가 편한데 야외에서는 왜 이렇게 힘들지”라고 느끼는 것도 같은 이유입니다.
         </p>
 
-        <h3>야외 목표 페이스별 트레드밀 설정표</h3>
+        <h3 id="sec-4">야외 목표 페이스별 트레드밀 설정표</h3>
         <p>
           대회 목표 페이스나 훈련 페이스를 정해 두었다면, 아래 표에서 경사에 맞는 벨트 속도를 바로 찾을 수 있습니다.
           경사 1%는 야외 평지와 같은 부담, 3%와 5%는 같은 강도를 더 느린 벨트 속도로 만드는 설정입니다.
@@ -373,7 +389,7 @@
           대략 0.6~1km/h씩 내려갑니다. 빠른 벨트 속도가 부담스럽거나 기기의 최고 속도가 낮을 때 경사를 쓰는 이유입니다.
         </p>
 
-        <h3>mph 단위 트레드밀이라면</h3>
+        <h3 id="sec-5">mph 단위 트레드밀이라면</h3>
         <p>
           해외 브랜드 기기나 호텔 피트니스 센터에는 속도가 mph로만 표시되는 트레드밀이 있습니다. 1mph는 1.609km/h이므로,
           자주 쓰는 숫자만 외워 두면 계산 없이 설정할 수 있습니다. 오른쪽 열은 경사 0%로 달렸을 때 야외 평지에서 같은
@@ -392,7 +408,7 @@
           </table>
         </div>
 
-        <h3>트레드밀로 짜는 한 주 예시 (VDOT 45 러너)</h3>
+        <h3 id="sec-6">트레드밀로 짜는 한 주 예시 (VDOT 45 러너)</h3>
         <p>
           10K 약 45분, 풀코스 약 3시간 28분 수준의 VDOT 45 러너가 날씨 때문에 한 주를 실내에서 보낸다고 가정해 보겠습니다.
           훈련 페이스는 <a href="../vdot/">VDOT 훈련 존 계산기</a>의 값(이지 5:19~6:22, 역치 4:38~4:51, 인터벌 4:11~4:21)을 쓰고,
@@ -408,7 +424,7 @@
           시작하고 다음 날 종아리 상태를 확인한 뒤 늘리세요. 같은 주에 실외 언덕 훈련까지 겹치지 않게 조절해야 합니다. 주말 장거리런은 실내에서 90분 넘게 이어 가면 지루함과 열기 때문에 자세와 페이스가 흐트러지기 쉽습니다. 실내에서는 60~75분 정도로 끊고, 남은 거리는 날씨가 풀린 날 실외에서 채우거나 다음 주 장거리런에 나눠 넣는 편이 현실적입니다.
         </p>
 
-        <h3>벨트 속도가 정확한지 확인하는 방법</h3>
+        <h3 id="sec-7">벨트 속도가 정확한지 확인하는 방법</h3>
         <p>
           계산이 아무리 정확해도 기기에 표시된 속도가 실제와 다르면 결과도 어긋납니다. 오래 쓴 기기나 관리가 덜 된
           기기라면 한 번쯤 직접 재 보는 것이 좋습니다. 벨트 한쪽에 테이프로 표시를 붙이고, 기기를 멈춘 상태에서 벨트를
@@ -444,7 +460,7 @@
   <div class="container">
     <div class="section-head">
       <span class="section-kicker">FAQ</span>
-      <h2>자주 묻는 질문</h2>
+      <h2 id="sec-8">자주 묻는 질문</h2>
     </div>
     <div class="faq">
         <details open>
@@ -548,7 +564,7 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261219a"></script>
+<script src="../assets/calc.js?v=20261228a"></script>
 <script>
 
 (function () {

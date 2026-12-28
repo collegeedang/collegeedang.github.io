@@ -116,7 +116,30 @@
     }
   }
 
+
+  /* ---------------- 계산기로 돌아가기 버튼 ----------------
+     계산기가 화면 밖으로 나가면 오른쪽 아래에 버튼을 띄운다(고정 위치라 화면 밀림 없음). */
+  function initFabCalc() {
+    var calc = document.querySelector('.calc-layout');
+    if (!calc || !('IntersectionObserver' in window)) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'fab-calc';
+    btn.textContent = '계산기로 ↑';
+    btn.setAttribute('aria-label', '계산기로 돌아가기');
+    btn.addEventListener('click', function () {
+      var top = calc.getBoundingClientRect().top + window.pageYOffset - 72;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    });
+    document.body.appendChild(btn);
+    new IntersectionObserver(function (entries) {
+      var e = entries[0];
+      btn.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0);
+    }).observe(calc);
+  }
+
   function init() {
+    try { initFabCalc(); } catch (e) {}
     initTracking();
 
     var btn = document.querySelector('.theme-toggle');

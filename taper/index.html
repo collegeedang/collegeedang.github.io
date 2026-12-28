@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=20261219a">
+<link rel="stylesheet" href="../assets/style.css?v=20261228a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -32,7 +32,7 @@
 <meta property="og:image:alt" content="데일리 툴 허브 — 러닝·마라톤 계산기 11종">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://collegeedang.github.io/assets/og-image.png">
-<script src="../assets/site.js?v=20261219a" defer></script>
+<script src="../assets/site.js?v=20261228a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -307,6 +307,8 @@
               <span>주차별 계획</span>
               <small id="table-sub">테이퍼링</small>
             </h2>
+            <div class="mini-chart" id="plan-chart" aria-hidden="true"></div>
+            <p class="mini-chart-cap" id="plan-chart-cap">주간 거리(km) · 연한 막대가 기준 주입니다.</p>
             <div class="table-wrap">
               <table class="data">
                 <thead id="table-head"></thead>
@@ -320,17 +322,31 @@
     </div>
   </section>
 
+  <nav class="page-jump" aria-label="이 페이지 설명 바로가기">
+    <div class="container">
+      <span class="pj-label">설명 바로가기</span>
+      <div class="pj-row">
+        <a href="#sec-1">테이퍼링 원리</a>
+        <a href="#sec-2">3주 예시</a>
+        <a href="#sec-3">10% 룰</a>
+        <a href="#sec-4">피크별 거리표</a>
+        <a href="#sec-5">D-14 요약</a>
+        <a href="#sec-6">자주 묻는 질문</a>
+      </div>
+    </div>
+  </nav>
+
   <section class="section alt">
     <div class="container">
       <div class="prose">
-        <h2>테이퍼링: 덜 뛰어서 더 빨라지는 2~3주</h2>
+        <h2 id="sec-1">테이퍼링: 덜 뛰어서 더 빨라지는 2~3주</h2>
         <p>
           테이퍼링은 대회 전에 훈련량을 의도적으로 줄여 피로를 풀고, 그동안 쌓인 적응을 끌어올리는 과정입니다.
           많은 러너가 “줄이면 체력이 떨어진다”는 불안에 마지막까지 뛰다가, 대회 당일 무거운 다리로 출발합니다.
           연구들은 2~3주간 볼륨을 40~60% 줄여도 최대산소섭취량과 근력은 거의 유지된다고 보고합니다.
         </p>
 
-        <h3>3주 테이퍼링 예시 (피크 50km 기준)</h3>
+        <h3 id="sec-2">3주 테이퍼링 예시 (피크 50km 기준)</h3>
         <div class="table-wrap" style="margin:16px 0 22px">
           <table class="data">
             <thead><tr><th>주차</th><th class="num">주간 거리</th><th class="num">피크 대비</th><th>핵심 훈련</th></tr></thead>
@@ -347,7 +363,7 @@
           <strong>대회 주에 새로운 훈련을 하지 않는 것</strong>입니다.
         </p>
 
-        <h3>10% 룰: 늘리는 것보다 멈추는 것이 어렵습니다</h3>
+        <h3 id="sec-3">10% 룰: 늘리는 것보다 멈추는 것이 어렵습니다</h3>
         <p>
           주간 거리를 한 번에 10% 이상 늘리면 힘줄·뼈·근육이 적응할 시간이 부족해 부상 위험이 커집니다.
           이 계산기는 현재 거리에서 매주 10%씩 늘린 4·6·8주 계획과, 주간 거리의 약 32%에 해당하는
@@ -367,7 +383,7 @@
           계획을 지키지 말고 거리를 줄이세요. 테이퍼링 중 새로운 훈련을 추가하는 것도 금물입니다.
         </div>
 
-        <h3>피크 거리별 주차 거리 한눈에 보기</h3>
+        <h3 id="sec-4">피크 거리별 주차 거리 한눈에 보기</h3>
         <p>
           계산기에 피크 주간 거리만 넣으면 아래와 같은 숫자가 나옵니다. 3주 계획은 75% → 50% → 30%, 2주 계획은 65% → 35%를 적용하며,
           대회 주 거리에는 대회 자체가 포함되지 않습니다. 소수점은 실제로 달릴 때 0.5~1km 단위로 반올림해 쓰면 됩니다.
@@ -397,7 +413,7 @@
   <section class="section">
     <div class="container">
       <div class="prose">
-        <h2>풀·하프코스 D-14 ~ D-Day 테이퍼링과 탄수화물 로딩 요약</h2>
+        <h2 id="sec-5">풀·하프코스 D-14 ~ D-Day 테이퍼링과 탄수화물 로딩 요약</h2>
         <p>
           대회 2주 전부터 당일까지, 주간 거리를 얼마나 줄이고 탄수화물을 언제 늘릴지 한 표로 정리했습니다.
           비율은 피크 주간 거리(대회 3~4주 전 가장 많이 뛴 주)를 100%로 본 값입니다.
@@ -446,7 +462,7 @@
   <div class="container">
     <div class="section-head">
       <span class="section-kicker">FAQ</span>
-      <h2>자주 묻는 질문</h2>
+      <h2 id="sec-6">자주 묻는 질문</h2>
     </div>
     <div class="faq">
         <details open>
@@ -546,7 +562,7 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261219a"></script>
+<script src="../assets/calc.js?v=20261228a"></script>
 <script>
 
 (function () {
@@ -648,6 +664,7 @@
     tableSub: document.getElementById('table-sub'),
     tableHead: document.getElementById('table-head'),
     body: document.getElementById('plan-body'),
+    chart: document.getElementById('plan-chart'),
     tableNote: document.getElementById('table-note'),
     linkChecklist: document.getElementById('link-checklist'),
     linkChecklistVal: document.getElementById('link-checklist-val'),
@@ -754,6 +771,14 @@
     el.racePlanNote.textContent = note;
   }
 
+  var lastBars = [];
+  function drawPlanChart(bars) {
+    if (bars) lastBars = bars;
+    if (!el.chart) return;
+    el.chart.innerHTML = lastBars.length ? RH.miniBarChartSVG(lastBars, { width: el.chart.clientWidth || 600, height: 196, label: '주간 거리 그래프' }) : '';
+  }
+  window.addEventListener('resize', function () { drawPlanChart(); });
+
   function renderTaper() {
     var weeks = RH.weeksUntilRace(state.raceDate, todayStr());
     var planWeeks = weeks >= 3 ? 3 : weeks;
@@ -774,6 +799,7 @@
       el.body.innerHTML = '<tr><td colspan="4" class="muted">대회 날짜가 지났거나 이미 대회 주입니다. 날짜를 다시 확인하세요.</td></tr>';
       el.mRace.innerHTML = '--'; el.mCut.innerHTML = '--'; el.mLen.innerHTML = '--';
       el.modeNote.textContent = '대회 날짜를 미래로 설정하면 계획이 표시됩니다.';
+      drawPlanChart([]);
       return;
     }
 
@@ -784,6 +810,10 @@
       return '<tr><td>' + label + '</td><td class="mono">' + md(start) + '~' + md(end) + '</td>' +
         '<td class="num mono">' + r.km + 'km</td><td class="num mono">' + r.pct + '%</td></tr>';
     }).join('');
+
+    drawPlanChart([{ label: '피크', value: state.peak, text: state.peak + 'km', dim: true }].concat(rows.map(function (r) {
+      return { label: r.weeksBefore === 1 ? '대회 주' : r.weeksBefore + '주 전', value: r.km, text: r.km + 'km' };
+    })));
 
     var last = rows[rows.length - 1];
     el.mRaceLabel.textContent = '레이스 주';
@@ -817,6 +847,10 @@
       return '<tr><td>' + r.week + '주차</td><td class="num mono">' + r.km + 'km</td>' +
         '<td class="num mono">' + r.longRunKm + 'km</td><td class="num mono">+' + inc + '%</td></tr>';
     }).join('');
+
+    drawPlanChart([{ label: '현재', value: state.current, text: state.current + 'km', dim: true }].concat(rows.map(function (r) {
+      return { label: r.week + '주차', value: r.km, text: r.km + 'km' };
+    })));
 
     el.mRaceLabel.textContent = state.weeks + '주 후';
     el.mCutLabel.textContent = '총 증가';

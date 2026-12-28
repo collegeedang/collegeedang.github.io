@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=20261219a">
+<link rel="stylesheet" href="../assets/style.css?v=20261228a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -32,7 +32,7 @@
 <meta property="og:image:alt" content="데일리 툴 허브 — 러닝·마라톤 계산기 11종">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://collegeedang.github.io/assets/og-image.png">
-<script src="../assets/site.js?v=20261219a" defer></script>
+<script src="../assets/site.js?v=20261228a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -242,11 +242,27 @@
     </div>
   </section>
 
+  <nav class="page-jump" aria-label="이 페이지 설명 바로가기">
+    <div class="container">
+      <span class="pj-label">설명 바로가기</span>
+      <div class="pj-row">
+        <a href="#sec-1">전날 루틴</a>
+        <a href="#sec-2">당일 아침</a>
+        <a href="#sec-3">계절별 주의</a>
+        <a href="#sec-4">짐 보관·보급</a>
+        <a href="#sec-5">젤 개수</a>
+        <a href="#sec-6">D-7 순서</a>
+        <a href="#sec-7">자주 빠뜨리는 것</a>
+        <a href="#sec-8">자주 묻는 질문</a>
+      </div>
+    </div>
+  </nav>
+
   <section class="section alt">
     <div class="container">
       <div class="guide-grid">
         <article class="card">
-          <h2>대회 전날 루틴</h2>
+          <h2 id="sec-1">대회 전날 루틴</h2>
           <ul class="note-list">
             <li><strong>오후 2~4시 · 짐 싸기.</strong> 체크리스트를 보며 가방을 완성합니다. 번호표·핀·타이머는 따로 작은 파우치에 넣으세요.</li>
             <li><strong>저녁 · 탄수화물 위주 식사.</strong> 평소 먹던 음식으로, 과식하지 않습니다. 술과 기름진 음식은 피하세요.</li>
@@ -257,7 +273,7 @@
         </article>
 
         <article class="card">
-          <h2>당일 아침 루틴</h2>
+          <h2 id="sec-2">당일 아침 루틴</h2>
           <ul class="note-list">
             <li><strong>출발 3시간 전 · 기상과 식사.</strong> 평소 먹던 탄수화물 위주의 가벼운 식사. 처음 먹는 음식은 금지.</li>
             <li><strong>출발 2시간 전 · 현장 도착.</strong> 짐 보관, 화장실, 워밍업 공간을 미리 파악합니다.</li>
@@ -268,14 +284,14 @@
         </article>
 
         <article class="card">
-          <h2>계절별 주의사항</h2>
+          <h2 id="sec-3">계절별 주의사항</h2>
           <p><strong>여름</strong> — 더운 날에는 <a href="../weather-pace/">날씨 페이스 보정 계산기</a>로 오늘의 보정 페이스를 먼저 확인하고, 수분·염분을 늘리세요. 목 뒤에 아이스팩이나 쿨링 타월을 두면 체감 온도가 크게 내려갑니다.</p>
           <p><strong>겨울</strong> — 출발 직전까지 몸을 따뜻하게 유지하는 것이 핵심입니다. 버릴 옷(오래된 긴팔)을 입고 출발하고 달리면서 벗어 버리는 방법도 널리 쓰입니다. 장갑과 귀마개는 필수에 가깝습니다. 기온별 옷차림과 레이어링 기준은 <a href="../guides/winter-running-gear/">겨울 러닝 복장 가이드</a>의 표를 참고하세요.</p>
           <p><strong>봄·가을</strong> — 아침과 낮의 기온 차가 큽니다. 바람막이나 팔토시를 챙기고, 출발 후 더워지면 벗어 허리에 묶거나 버릴 수 있게 하세요.</p>
         </article>
 
         <article class="card">
-          <h2>짐 보관과 보급</h2>
+          <h2 id="sec-4">짐 보관과 보급</h2>
           <p>
             풀코스는 짐 보관소에 여분 옷과 수건을 맡깁니다. 젖은 옷을 담을 비닐봉지와 보온 담요(또는 우비)를 꼭 넣으세요.
             도착 후 체온이 급격히 떨어지면 면역력이 흔들립니다.
@@ -287,7 +303,7 @@
         </article>
 
         <article class="card">
-          <h2>종목별로 젤 개수가 다른 이유</h2>
+          <h2 id="sec-5">종목별로 젤 개수가 다른 이유</h2>
           <p>
             필요한 탄수화물은 거리보다 <strong>달리는 시간</strong>에 따라 정해집니다. <a href="../fuel/">보급 플래너</a>는 1시간 안팎이면
             시간당 30g 정도, 2시간 이상이면 시간당 60g을 목표로 잡습니다. 그래서 체중 65kg 기준으로 10K 50~65분은 젤 1개면 충분하고,
@@ -300,7 +316,7 @@
         </article>
 
         <article class="card">
-          <h2>D-7부터 준비하는 순서</h2>
+          <h2 id="sec-6">D-7부터 준비하는 순서</h2>
           <ul class="note-list">
             <li><strong>D-7 · 장비 점검.</strong> 대회용 신발, 양말, 옷을 이번 주 훈련에서 한 번 더 입어 보고, 젤을 미리 사 둡니다.</li>
             <li><strong>D-5 · 대회 요강 확인.</strong> 번호표 수령 방법, 출발 시간, 짐 보관 마감, 교통 통제와 셔틀버스를 확인합니다.</li>
@@ -315,7 +331,7 @@
         </article>
 
         <article class="card">
-          <h2>가장 자주 빠뜨리는 다섯 가지</h2>
+          <h2 id="sec-7">가장 자주 빠뜨리는 다섯 가지</h2>
           <ul class="note-list">
             <li><strong>번호표 고정 핀.</strong> 번호표만 챙기고 핀을 두고 오는 경우가 가장 많습니다. 번호표와 같은 봉투에 넣으세요.</li>
             <li><strong>쓸림 방지 크림.</strong> 겨드랑이, 허벅지 안쪽, 발가락처럼 쓸리기 쉬운 곳에 출발 전에 바릅니다.</li>
@@ -332,7 +348,7 @@
     <div class="container">
       <div class="section-head">
         <span class="section-kicker">FAQ</span>
-        <h2>자주 묻는 질문</h2>
+        <h2 id="sec-8">자주 묻는 질문</h2>
       </div>
       <div class="faq">
         <details open>
@@ -460,7 +476,7 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261219a"></script>
+<script src="../assets/calc.js?v=20261228a"></script>
 <script>
 (function () {
   'use strict';
@@ -470,7 +486,7 @@
   var DIST_LABEL = { '10k': '10K', 'half': '하프', 'full': '풀코스' };
   var SEASON_LABEL = { 'mild': '봄가을', 'summer': '여름', 'winter': '겨울' };
 
-  // 준비물 목록은 assets/calc.js?v=20261219a 의 RH.checklistGroups 가 단일 원본이다.
+  // 준비물 목록은 assets/calc.js?v=20261228a 의 RH.checklistGroups 가 단일 원본이다.
   // (홈 D-Day 대시보드도 같은 목록으로 진행률을 계산한다.)
   function groups(dist, season) {
     return RH.checklistGroups(dist, season);

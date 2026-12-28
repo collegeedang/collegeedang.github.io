@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=20261219a">
+<link rel="stylesheet" href="../assets/style.css?v=20261228a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
@@ -32,7 +32,7 @@
 <meta property="og:image:alt" content="데일리 툴 허브 — 러닝·마라톤 계산기 11종">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://collegeedang.github.io/assets/og-image.png">
-<script src="../assets/site.js?v=20261219a" defer></script>
+<script src="../assets/site.js?v=20261228a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -298,10 +298,26 @@
     </div>
   </section>
 
+  <nav class="page-jump" aria-label="이 페이지 설명 바로가기">
+    <div class="container">
+      <span class="pj-label">설명 바로가기</span>
+      <div class="pj-row">
+        <a href="#sec-1">VDOT이란</a>
+        <a href="#sec-2">훈련 존 활용</a>
+        <a href="#sec-3">참고표</a>
+        <a href="#sec-4">35~60 기준표</a>
+        <a href="#sec-5">1점당 기록 변화</a>
+        <a href="#sec-6">거리별 VDOT 차이</a>
+        <a href="#sec-7">한 주 훈련 예시</a>
+        <a href="#sec-8">자주 묻는 질문</a>
+      </div>
+    </div>
+  </nav>
+
   <section class="section alt">
     <div class="container">
       <div class="prose">
-        <h2>VDOT이란 무엇인가</h2>
+        <h2 id="sec-1">VDOT이란 무엇인가</h2>
         <p>
           VDOT은 잭 대니얼스(Jack Daniels)가 《Daniels' Running Formula》에서 제시한 훈련 강도 지표입니다.
           이름은 VO2max에서 왔지만, 실제 의미는 ‘최대산소섭취량’ 그 자체가 아니라
@@ -337,7 +353,7 @@
   <section class="section">
     <div class="container">
       <div class="prose" style="max-width:none">
-        <h2>훈련 존별 활용법</h2>
+        <h2 id="sec-2">훈련 존별 활용법</h2>
         <p class="muted" style="max-width:74ch">
           다섯 구간은 ‘빠른 순서’가 아니라 ‘역할’이 다릅니다. 아래 표의 주간 비중은 일반적인 마라톤 준비기의 예시이며,
           개인의 훈련 경력과 목표에 따라 달라집니다.
@@ -436,7 +452,7 @@
   <section class="section alt">
     <div class="container">
       <div class="prose">
-        <h2>VDOT 참고표 (5K~풀코스)</h2>
+        <h2 id="sec-3">VDOT 참고표 (5K~풀코스)</h2>
         <p>
           기록이 없을 때 대략적인 위치를 가늠하거나, 목표 기록이 어느 VDOT에 해당하는지 확인할 때 쓰는 표입니다.
           같은 VDOT에서도 지구력 훈련량에 따라 장거리 기록은 달라집니다.
@@ -471,7 +487,7 @@
   <section class="section">
     <div class="container">
       <div class="prose">
-        <h2>VDOT 기준표: 35~60 구간 예상 기록과 훈련 페이스</h2>
+        <h2 id="sec-4">VDOT 기준표: 35~60 구간 예상 기록과 훈련 페이스</h2>
         <p>
           VDOT 기준표를 찾는 이유는 대개 두 가지입니다. 내 수준이 어느 정도인지 가늠하거나,
           마라톤 훈련 페이스(이지·마라톤·역치·인터벌·리피티션)를 한 번에 확인하려는 경우입니다.
@@ -510,7 +526,7 @@
           주 40km 미만으로 준비한 러너라면 표의 풀코스 기록보다 1~2단계 낮은 VDOT으로 훈련 페이스를 잡는 편이 안전합니다.
         </p>
 
-        <h2>VDOT 1이 오르면 기록은 얼마나 줄어들까</h2>
+        <h2 id="sec-5">VDOT 1이 오르면 기록은 얼마나 줄어들까</h2>
         <p>
           목표를 세울 때 가장 쓸모 있는 질문은 "VDOT을 1 올리면 기록이 얼마나 줄어드나"입니다. 이 계산기와 같은 식으로 계산하면,
           VDOT이 낮을수록 1점당 줄어드는 시간이 큽니다. 같은 1점이라도 초보 러너에게는 몇 분, 상급 러너에게는 몇십 초의 차이입니다. 풀코스로 보면 VDOT 40 러너는 3시간 49분 37초에서 3시간 45분으로, VDOT 50 러너는 3시간 10분 40초에서 3시간 7분 30초로 줄어듭니다.
@@ -534,7 +550,7 @@
           반대로 10K 50분 러너가 다음 대회에서 1분을 줄이는 것은 VDOT 1점 정도의 변화라 충분히 노려 볼 만합니다.
         </p>
 
-        <h2>짧은 거리와 긴 거리의 VDOT이 다를 때</h2>
+        <h2 id="sec-6">짧은 거리와 긴 거리의 VDOT이 다를 때</h2>
         <p>
           기록이 여러 개 있다면 각각 계산기에 넣어 보세요. 거리마다 VDOT이 다르게 나오는 경우가 많고, 그 차이가 지금 무엇이 부족한지 알려 줍니다.
           예를 들어 5K 22분 30초는 VDOT 43.4인데, 같은 러너의 풀코스 3시간 50분은 39.9입니다. 3.5점의 차이는 스피드에 비해 지구력이 덜 만들어졌다는 신호입니다.
@@ -548,7 +564,7 @@
           2점이라는 기준은 실전에서 쓰는 어림값이지 정해진 규칙은 아닙니다. 다만 기록이 6~8주보다 오래됐다면 지금 체력과 거리가 있으니, 가장 최근 기록을 우선하세요.
         </p>
 
-        <h2>VDOT 45 러너의 한 주 훈련 예시</h2>
+        <h2 id="sec-7">VDOT 45 러너의 한 주 훈련 예시</h2>
         <p>
           계산기가 주는 다섯 개의 페이스를 실제 한 주에 어떻게 쓰는지, 10K 약 45분(VDOT 45) 러너를 예로 들면 다음과 같습니다.
           페이스는 이 계산기에 VDOT 45를 넣었을 때의 범위입니다.
@@ -587,7 +603,7 @@
     <div class="container">
       <div class="section-head">
         <span class="section-kicker">FAQ</span>
-        <h2>자주 묻는 질문</h2>
+        <h2 id="sec-8">자주 묻는 질문</h2>
       </div>
       <div class="faq">
         <details open>
@@ -713,8 +729,8 @@
   </div>
 </footer>
 
-<script src="../assets/calc.js?v=20261219a"></script>
-<script src="../assets/card.js?v=20261219a"></script>
+<script src="../assets/calc.js?v=20261228a"></script>
+<script src="../assets/card.js?v=20261228a"></script>
 <script>
 (function () {
   'use strict';
