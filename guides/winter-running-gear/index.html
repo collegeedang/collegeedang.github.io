@@ -1,11 +1,25 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NRJ52KLJ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  // internal visit opt-out: open any page with ?internal=1 once (undo with ?internal=0)
+  (function () {
+    try {
+      var q = location.search, ls = window.localStorage;
+      if (/[?&]internal=1(&|$)/.test(q)) ls.setItem('dth_internal', '1');
+      if (/[?&]internal=0(&|$)/.test(q)) ls.removeItem('dth_internal');
+      if (ls.getItem('dth_internal') === '1') { window.dthInternal = true; return; }
+    } catch (e) {}
+    try {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NRJ52KLJ';
+      (document.head || document.getElementsByTagName('head')[0]).appendChild(s);
+    } catch (e) {}
+  })();
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

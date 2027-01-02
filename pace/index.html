@@ -1,11 +1,25 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NRJ52KLJ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  // internal visit opt-out: open any page with ?internal=1 once (undo with ?internal=0)
+  (function () {
+    try {
+      var q = location.search, ls = window.localStorage;
+      if (/[?&]internal=1(&|$)/.test(q)) ls.setItem('dth_internal', '1');
+      if (/[?&]internal=0(&|$)/.test(q)) ls.removeItem('dth_internal');
+      if (ls.getItem('dth_internal') === '1') { window.dthInternal = true; return; }
+    } catch (e) {}
+    try {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NRJ52KLJ';
+      (document.head || document.getElementsByTagName('head')[0]).appendChild(s);
+    } catch (e) {}
+  })();
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -520,6 +534,12 @@
           예를 들어 <strong>러닝 페이스 6분</strong>이면 5K는 30분, 10K는 1시간, 하프는 2시간 6분, 풀코스는 4시간 13분입니다.
           <strong>서브4</strong>를 노린다면 필요한 페이스는 5분 41초, 서브3:30은 4분 59초, 서브3는 4분 16초입니다.
           표의 시간은 보급소 정지·화장실·코스 병목을 넣지 않은 값이므로, 실제 목표는 1~3분 여유를 두고 잡는 편이 안전합니다.
+        </p>
+        <p>
+          검색에서 자주 나오는 <strong>마라톤 2시간 페이스</strong>는 두 가지 뜻으로 쓰입니다. 하프를 2시간에 달리는 페이스라면
+          km당 5분 41초로, 서브4 풀코스와 같은 속도입니다. 풀코스 42.195km를 2시간에 달리려면 km당 2분 51초가 필요한데,
+          이는 세계 최정상급 엘리트 마라토너의 속도입니다. 대부분의 시민 마라토너에게 ‘2시간 페이스’는 하프 2시간 목표라고 보면 됩니다.
+          목표별 페이스를 한눈에 보고 싶다면 <a href="../guides/marathon-pace-chart/#two-hours">마라톤 페이스 차트 가이드</a>를 참고하세요.
         </p>
         <p class="field-note">
           코스 거리 측정 기준은

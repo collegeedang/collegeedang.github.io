@@ -1,15 +1,29 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NRJ52KLJ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  // internal visit opt-out: open any page with ?internal=1 once (undo with ?internal=0)
+  (function () {
+    try {
+      var q = location.search, ls = window.localStorage;
+      if (/[?&]internal=1(&|$)/.test(q)) ls.setItem('dth_internal', '1');
+      if (/[?&]internal=0(&|$)/.test(q)) ls.removeItem('dth_internal');
+      if (ls.getItem('dth_internal') === '1') { window.dthInternal = true; return; }
+    } catch (e) {}
+    try {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NRJ52KLJ';
+      (document.head || document.getElementsByTagName('head')[0]).appendChild(s);
+    } catch (e) {}
+  })();
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VDOT 훈련 페이스 계산기 · 이지·마라톤·역치·인터벌 존 | 데일리 툴 허브</title>
+<title>VDOT 계산기 · 훈련 페이스와 예상 기록 (이지·역치·인터벌) | 데일리 툴 허브</title>
 <meta name="description" content="최근 5K·10K·하프·풀코스 기록으로 VDOT을 계산하고 이지·마라톤·역치·인터벌·리피티션 다섯 훈련 존의 페이스와 거리별 예상 기록을 확인하세요. 결과는 이미지 카드(PNG)로 저장할 수 있습니다.">
 <meta name="keywords" content="VDOT 계산기, 훈련 페이스, 이지 페이스, 역치 페이스, 인터벌 페이스, 잭 대니얼스, 러닝 훈련 존">
 <meta name="theme-color" content="#0f9d6b">
@@ -23,7 +37,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리 툴 허브">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="VDOT 훈련 페이스 계산기 · 다섯 가지 훈련 존">
+<meta property="og:title" content="VDOT 계산기 · 훈련 페이스와 예상 기록">
 <meta property="og:description" content="최근 기록으로 VDOT을 계산하고 이지·마라톤·역치·인터벌·리피티션 페이스를 확인하세요.">
 <meta property="og:url" content="https://collegeedang.github.io/vdot/">
 <meta property="og:image" content="https://collegeedang.github.io/assets/og-image.png">
@@ -37,7 +51,7 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "VDOT 훈련 페이스 계산기",
+  "name": "VDOT 계산기",
   "url": "https://collegeedang.github.io/vdot/",
   "applicationCategory": "HealthApplication",
   "operatingSystem": "Web",
@@ -144,7 +158,7 @@
         <li><a href="../">홈</a></li>
         <li>VDOT 훈련 존</li>
       </ol>
-      <h1>VDOT 훈련 페이스 계산기</h1>
+      <h1>VDOT 계산기 · 훈련 페이스</h1>
       <p class="lede">
         최근에 뛴 5K·10K·하프·풀코스 기록을 하나 넣으면, 그 체력에 맞는 이지·마라톤·역치·인터벌·리피티션
         다섯 구간의 훈련 페이스가 나옵니다. 같은 기록으로 다른 거리의 예상 기록도 함께 확인하세요.

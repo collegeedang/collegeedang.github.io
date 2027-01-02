@@ -1,11 +1,25 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NRJ52KLJ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  // internal visit opt-out: open any page with ?internal=1 once (undo with ?internal=0)
+  (function () {
+    try {
+      var q = location.search, ls = window.localStorage;
+      if (/[?&]internal=1(&|$)/.test(q)) ls.setItem('dth_internal', '1');
+      if (/[?&]internal=0(&|$)/.test(q)) ls.removeItem('dth_internal');
+      if (ls.getItem('dth_internal') === '1') { window.dthInternal = true; return; }
+    } catch (e) {}
+    try {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NRJ52KLJ';
+      (document.head || document.getElementsByTagName('head')[0]).appendChild(s);
+    } catch (e) {}
+  })();
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -465,6 +479,7 @@
           <li><strong>2026년 12월 24일</strong> · 「봄 대회 12주 준비 캘린더」 가이드 추가</li>
           <li><strong>2026년 12월 28일</strong> · 계산기 11종에 설명 바로가기와 ‘계산기로 돌아가기’ 버튼 추가, 스플릿·테이퍼링 계산기에 결과 그래프 추가(드림보트 사용자 의견 반영)</li>
           <li><strong>2026년 12월 29일</strong> · 「초보 10K 첫 완주 8주 계획」 가이드 추가(가이드 11편)</li>
+          <li><strong>2027년 1월 2일</strong> · VDOT 계산기 제목 정리, 페이스 계산기에 ‘마라톤 2시간 페이스’ 설명 추가, 운영자 방문을 통계에서 빼는 설정 추가</li>
           <li><strong>2027년 1월 2일</strong> · 서브4·마라톤 페이스 차트·첫 10K 가이드에 목표 값이 채워진 계산기 바로가기 버튼 추가</li>
           <li><strong>2027년 1월 1일</strong> · 「케이던스 높이는 러닝 드릴 4주」 가이드 추가</li>
         </ul>
