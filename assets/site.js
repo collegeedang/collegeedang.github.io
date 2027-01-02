@@ -80,6 +80,25 @@
     }, true);
   }
 
+  // guide_cta_click — 가이드 본문의 계산기 바로가기(a.gc-btn) 클릭. 입력값 없이 버튼 id만 보낸다.
+  function initGuideCta() {
+    var path = '/';
+    try { path = window.location.pathname || '/'; } catch (e) {}
+    var parts = String(path).split('/').filter(function (p) { return p; });
+    if (parts[0] !== 'guides' || !parts[1]) return;
+    var guide = parts[1].toLowerCase();
+    document.addEventListener('click', function (event) {
+      try {
+        var t = event && event.target;
+        var link = t && t.closest ? t.closest('a.gc-btn') : null;
+        if (!link) return;
+        var href = String(link.getAttribute('href') || '').replace(/[?#].*$/, '');
+        var toTool = href.split('/').filter(function (p) { return p && p !== '.' && p !== '..'; })[0] || '';
+        hubTrack('guide_cta_click', { guide: guide, to_tool: toTool, cta_id: String(link.getAttribute('data-cta') || '') });
+      } catch (e) { /* 무시 */ }
+    }, true);
+  }
+
   function storedTheme() {
     try {
       var v = localStorage.getItem(KEY);
@@ -141,6 +160,7 @@
   function init() {
     try { initFabCalc(); } catch (e) {}
     initTracking();
+    try { initGuideCta(); } catch (e) {}
 
     var btn = document.querySelector('.theme-toggle');
     if (!btn) return;

@@ -1645,7 +1645,17 @@ def test_site_tracking():
         ctx = ctx_for(path, gtag="ok")
         fire(ctx, "input", trusted=True, value="1")
         ctx.eval("__fire('click', { target: { closest: function () { return __link('../pace/'); } } });")
-        ok_eq(f"site.js: {path} 집계 없음", ctx.eval("__calls.length"), 0)
+        ok_eq(f"site.js: {path} tool_use·tool_chain_click 없음",
+              ctx.eval("__calls.filter(function(c){return c.name==='tool_use'||c.name==='tool_chain_click';}).length"), 0)
+        if not path.startswith("/guides/"):
+            ok_eq(f"site.js: {path} 집계 없음", ctx.eval("__calls.length"), 0)
+
+    # 5-1) guide_cta_click: 가이드의 a.gc-btn 클릭은 가이드·도착 도구·버튼 id만 보낸다(입력값·쿼리 없음)
+    ctx = ctx_for("/guides/sub4-training/", gtag="ok")
+    ctx.eval("__fire('click', { target: { closest: function (sel) { if (sel !== 'a.gc-btn') return null; var l = __link('../../split/?dist=full&time=14400'); var g = l.getAttribute; l.getAttribute = function (k) { return k === 'data-cta' ? 'sub4-split-full' : g(k); }; return l; } } });")
+    ok_eq("site.js: guide_cta_click 이름", ctx.eval("__calls.length && __calls[0].name"), "guide_cta_click")
+    ok_eq("site.js: guide_cta_click 파라미터", ctx.eval("JSON.stringify(__calls[0].params)"),
+          '{"guide":"sub4-training","to_tool":"split","cta_id":"sub4-split-full"}')
 
     # 6) tool_chain_click: a.link-chip 클릭의 도착 도구만(쿼리스트링 제외)
     ctx = ctx_for("/pace/", gtag="ok")
